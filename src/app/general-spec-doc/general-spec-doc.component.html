@@ -1,0 +1,94 @@
+<div class="container mt-5">
+  <h4 class="fw-bold">General Requirements</h4>
+  <!-- <div class="col-md-4 d-flex align-items-center mt-3" *ngIf="roleName !== 'Construction Manager' " >
+    <label for="department" class=" me-2 font-weight-bold fw-bold">Project:</label>
+    <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+      <option value="undefined" selected>Select Project</option>
+      <option *ngFor="let option of projects" [value]="option.projectNumber">{{ option.projectName }}</option>
+    </select>
+  </div> -->
+
+
+  <div class="d-flex justify-content-between align-items-center gap-2 mt-2 my-2">
+    <p class="mt-4 float-left">
+      <strong>Count: </strong>{{count}}
+    </p>
+    <!-- Dropdown -->
+    <!-- <div class="input-group" style="width: 200px;">
+        <select
+          class="form-select"
+          [(ngModel)]="drawing"
+          (change)="selectdrawing()"
+          (click)="$event.stopPropagation()"
+        >
+          <option value="undefined"  selected>Select</option>
+          <option *ngFor="let draw of drawingStatus" [ngValue]="draw">
+            {{ draw | uppercase }}
+          </option>
+        </select>
+      </div>
+    -->
+    <!-- Icon -->
+    <div class="d-flex align-items-center">
+      <input type="text" class="form-control border-none" placeholder="Search ..." [(ngModel)]="searchQuery"
+        (keyup)="filterActivities()">
+      <i class="bi bi-funnel filter-div" (click)="toggleFilter()"></i>
+    </div>
+  </div>
+
+
+  <div class="table-responsive h-300">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th *ngFor="let header of drawingsHeader" (click)="sortData(header)">
+            {{header}}
+            <span *ngIf="sortColumn === header"> <i [ngClass]="{
+          'bi bi-caret-up-fill': sortDirection === 'asc',
+          'bi bi-caret-down-fill': sortDirection === 'desc'
+        }"></i></span>
+            <input *ngIf="displayFilter" type="text" class="form-control form-control-sm mt-1"
+              [(ngModel)]="filters[header]" (input)="applyFilter()" (focus)="isFiltering = true"
+              (blur)="isFiltering = false" placeholder="Filter">
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let drawing of paginatedDetails;let i = index;">
+          <td>{{i+1}}</td>
+          <td>{{ drawing.record_no }}</td>
+          <!-- <td>{{ drawing.description }}</td> -->
+          <td>
+            <ul class="list-unstyled mb-0">
+              <li *ngFor="let path of drawing.documentPath">
+                <a (click)="onFileClick(path)" class="file-link">
+                  {{ path.split('/').pop() }}
+                </a>
+              </li>
+            </ul>
+          </td>
+
+
+        </tr>
+        <tr *ngIf="drawingDetails.length == 0">
+          <td colspan="5" class="text-center">No Data Found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="d-flex justify-content-start align-items-center mb-4" *ngIf="drawingDetails.length > 0">
+    <div class="d-flex align-items-center">
+      <label for="pageSize" class="mt-2 mb-0">Show</label>
+      <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize" (change)="updatePageSize(pageSize)">
+        <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+      </select>
+    </div>
+
+    <div class="ms-2 d-flex align-items-center">
+      <button class="btn btn-outline-secondary" (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+      <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+      <button class="btn btn-outline-secondary" (click)="nextPage()"
+        [disabled]="currentPage === totalPages()">Next</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,201 @@
+.custom-table {
+    width: 100%;
+    // border-collapse: collapse;
+    text-align: center;
+    font-size: 12px;
+}
+
+.custom-table th {
+    border: 1px solid #ccc;
+    padding: 4px 8px;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 600;
+}
+
+// .fixed-wrap {
+//     text-align: center !important;
+//     vertical-align: middle !important;
+// }
+
+// .col-wrap {
+//     white-space: normal !important;
+//     word-wrap: break-word !important;
+//     overflow-wrap: break-word !important;
+// }
+
+// .variance-positive {
+//     background-color: #FFF3CD; 
+//     color: #856404; 
+// }
+
+// .variance-negative {
+//     background-color: #D1E7DD; 
+//     color: #0F5132; 
+// }
+
+// .variance-neutral {
+//     background-color: #E2E3E5;
+//     color: #41464B; 
+// }
+
+.variance-positive {
+    color: green !important;
+    font-weight: 500 !important;
+}
+
+.variance-negative {
+    color: red !important;
+    font-weight: 500 !important;
+
+}
+
+.variance-neutral {
+    color: #41464B !important;
+    font-weight: 500 !important;
+
+}
+
+.align-center {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.variance-cell {
+    height: 100%;
+}
+
+.metric-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 1.25rem 1rem;
+    transition: all 0.25s ease-in-out;
+    border: 1px solid #f1f1f1;
+    cursor: pointer;
+
+    &:hover {
+        // transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    h3 {
+        color: #212529;
+    }
+
+    .progress {
+        background-color: #f3f3f3;
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+}
+
+.clickable-cell {
+  cursor: pointer;
+  color: #0d6efd; 
+  font-weight: 500;
+}
+
+.clickable-cell:hover {
+  text-decoration: underline;
+  color: #0a58ca; 
+}
+
+.table-responsive{
+    min-height: 200px !important;
+    height: auto !important;
+}
+
+.custom-scroll {
+  overflow-x: auto;
+  position: relative;
+}
+
+/* Table base */
+.custom-table {
+  width: max-content;
+  min-width: 100%;
+  font-size: 12px;
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 6px 8px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* ================= FIXED COLUMNS ================= */
+.sticky-col {
+  position: sticky;
+//   background: #fff;
+  z-index: 2;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Column positions */
+.col-1 {
+  left: 0;
+  min-width: 50px;
+  z-index: 4;
+}
+
+.col-2 {
+  left: 50px;
+  min-width: 120px;
+  z-index: 3;
+}
+
+/* FORCE border on the LAST fixed column */
+.col-3 {
+  left: 170px;
+  min-width: 220px;
+  z-index: 3;
+
+  /* RIGHT BORDER FIX */
+  box-shadow: inset -1px 0 0 #dee2e6;
+}
+
+/* Keep header border */
+.custom-table thead th.col-3 {
+  box-shadow: inset -1px 0 0 #adb5bd;
+}
+
+/* Header above body */
+.custom-table thead th.sticky-col {
+//   background: #f8f9fa;
+  z-index: 6;
+}
+
+/* ================= VARIANCE COLORS ================= */
+.variance-positive {
+  color: green;
+  font-weight: 600;
+}
+
+.variance-negative {
+  color: red;
+  font-weight: 600;
+}
+
+.variance-neutral {
+  color: #6c757d;
+  font-weight: 600;
+}
+
+/* ================= CLICKABLE ================= */
+.clickable-cell {
+  cursor: pointer;
+  color: #0d6efd;
+  font-weight: 500;
+}
+
+.clickable-cell:hover {
+  text-decoration: underline;
+  color: #0a58ca;
+}
+
+.highlight-cell td {
+ background-image: linear-gradient(to top, #fff176, #f9a825) !important;
+}
+
+

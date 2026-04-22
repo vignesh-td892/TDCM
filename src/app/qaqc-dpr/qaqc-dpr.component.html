@@ -1,0 +1,150 @@
+<div class="container mt-5">
+
+  <h5 class="fw-bold mb-3">QAQC DPR</h5>
+
+<div class="col-md-4 d-flex align-items-center mt-3 mb-3" *ngIf="roleName == 'QAQC Admin' " >
+    <label for="department" class=" me-2 font-weight-bold fw-bold">Project:</label>
+    <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+      <option value="undefined" selected>Select Project</option>
+      <option *ngFor="let option of projects" [value]="option.projectNumber">{{ option.projectName }}</option>
+    </select>
+  </div>
+  <div class="row">
+    <div class="col-md-4 d-flex justify-content-center card">
+      <h6>Inspected Status</h6>
+      <apx-chart [series]="surveillanceSeries" [chart]="surveillanceChartOptions.chart"
+        [labels]="surveillanceLabels" [dataLabels]="surveillanceChartOptions.dataLabels"
+        [title]="surveillanceChartOptions.title" [plotOptions]="surveillanceChartOptions.plotOptions"
+        [legend]="surveillanceChartOptions.legend" [stroke]="surveillanceChartOptions.stroke">
+      </apx-chart>
+    </div>
+
+    <div class="col-md-4 d-flex justify-content-center card">
+      <h6>Workmanship Status</h6>
+      <apx-chart class="mt-5" [series]="workmanshipSeries" [chart]="workmanshipChartOptions.chart"
+        [xaxis]="workmanshipChartOptions.xaxis" [dataLabels]="workmanshipChartOptions.dataLabels"
+        [title]="workmanshipChartOptions.title" [plotOptions]="workmanshipChartOptions.plotOptions"
+        [legend]="workmanshipChartOptions.legend">
+      </apx-chart>
+    </div>
+
+    <div class="col-md-4 d-flex justify-content-center card">
+      <h6>Material Wastage Status</h6>
+      <apx-chart [series]="wastageSeries" [chart]="wastageChartOptions.chart"
+        [labels]="wastageLabels" [dataLabels]="wastageChartOptions.dataLabels"
+        [title]="wastageChartOptions.title" [plotOptions]="wastageChartOptions.plotOptions"
+        [legend]="wastageChartOptions.legend" [stroke]="wastageChartOptions.stroke">
+      </apx-chart>
+    </div>
+  </div>
+
+<div class=" mt-1">
+  <ul class="nav nav-tabs mt-4 d-flex justify-content-between border-0">
+    <div class="d-flex">
+      <li class="nav-item">
+        <a class="nav-link" [class.active]="activeTab === 'inspected'" (click)="setTab('inspected')">DPR Inspected</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" [class.active]="activeTab === 'uninspected'" (click)="setTab('uninspected')">DPR Un - Inspected</a>
+      </li>
+    </div>
+    <input type="text"  class="form-control w-25" placeholder="Search ..." [(ngModel)]="searchQuery">
+
+  </ul>
+
+  <p class="mt-2"><strong>Count : </strong>{{ count }}</p>
+
+  <div class="table-responsive mt-1">
+    <table class="table table-bordered custom-header">
+      <thead class="">
+        <tr class="custom-header">
+          <th (click)="sortData('dprNo')">DPR No<span *ngIf="sortColumn === 'dprNo'"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span></th>
+          <th (click)="sortData('boQNo')">BOQ No<span *ngIf="sortColumn === 'boQNo'"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span></th>
+          <th (click)="sortData('boQDescription')">BOQ Description<span *ngIf="sortColumn === 'boQDescription'"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span></th>
+          <th (click)="sortData('activityId')">Activity ID<span *ngIf="sortColumn === 'activityId'"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span></th>
+          <th (click)="sortData('activityName')">Activity Name<span *ngIf="sortColumn === 'activityName'"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span></th>
+          <th (click)="sortData('discipline')">Descipline<span *ngIf="sortColumn === 'discipline'"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span></th>
+          <th (click)="sortData('dprDate')">DPR Date<span *ngIf="sortColumn === 'dprDate'"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span></th>
+          <th *ngIf="activeTab === 'inspected'" (click)="sortData('insceptionDate')">Inspection Date<span *ngIf="sortColumn === 'insceptionDate'"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span></th>
+          <th (click)="sortData('workManShip')">Workmanship<span *ngIf="sortColumn === 'workManShip'"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span></th>
+          <th (click)="sortData('materialWastage')">Material Wastage<span *ngIf="sortColumn === 'materialWastage'"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span></th>
+          <th>Photo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filteredEmployees">
+          <td>{{ item.dprNo }}</td>
+          <td>{{ item.boQNo }}</td>
+          <td>{{ item.boQDescription }}</td>
+          <td>{{ item.activityId }}</td>
+          <td>{{ item.activityName }}</td>
+          <td>{{ item.discipline }}</td>
+          <td>{{ item.dprDate | date: 'dd-MM-yyyy' }}</td>
+          <td *ngIf="activeTab === 'inspected'">{{ item.insceptionDate | date: 'dd-MM-yyyy' }}</td>
+          <td>{{ item.workManShip }}</td>
+          <td>{{ item.materialWastage }}</td>
+          <!-- <td><img [src]="item.photo" alt="Photo" width="50"></td> -->
+           <img
+          [src]="getImageUrl(item.photo)"
+          
+          class="img-thumbnail"
+          style="width: 100px; height: auto; cursor: pointer;"
+          (click)="openImage(getImageUrl(item.photo))"
+        />
+        </tr>
+        <tr *ngIf="filteredEmployees.length === 0">
+          <td class="text-center" colspan="12">No Data Found</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="d-flex justify-content-start gap-3 mt-2" *ngIf="tableData.length > 0">
+      <div class="form-group d-flex align-items-center">
+        <label for="entriesPerPage" class="me-2">Show</label>
+        <select id="entriesPerPage" class="form-select entrySelect d-inline" [(ngModel)]="pageSize" (change)="updatePageSize()">
+          <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+
+      <div class="d-flex align-items-center">
+        <button class="btn btn-secondary" [disabled]="currentPage === 1" (click)="prevPage()">Previous</button>
+
+        <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+
+        <button class="btn btn-secondary" [disabled]="currentPage === totalPages()" (click)="nextPage()">Next</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</div>

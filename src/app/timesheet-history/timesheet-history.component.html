@@ -1,0 +1,72 @@
+<div class="timesheet-history-wrapper mt-4">
+  <h4 class="fw-bold mb-3">Time Sheet History</h4>
+
+  <div class="filters-row">
+    <div class="filter">
+      <label>Year</label>
+      <select class="form-select" [(ngModel)]="selectedYear">
+        <option *ngFor="let y of yearOptions" [value]="y">{{ y }}</option>
+      </select>
+    </div>
+    <div class="filter">
+      <label>Month</label>
+      <select class="form-select" [(ngModel)]="selectedMonth">
+        <option *ngFor="let m of monthOptions" [value]="m.value">{{ m.label }}</option>
+      </select>
+    </div>
+    <div class="filter submit-col">
+      <button class="btn btn-success" (click)="onSubmit()">Submit</button>
+    </div>
+  </div>
+
+  <div class="history-card mt-3">
+    <div class="history-header">
+      <div class="count">Count: {{ historyData.length }}</div>
+    </div>
+
+    <ul class="nav nav-tabs history-tabs">
+      <li class="nav-item">
+        <a class="nav-link" [class.active]="selectedTab === 'regular'" (click)="onTabChange('regular')">Regular</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" [class.active]="selectedTab === 'ot'" (click)="onTabChange('ot')">OT</a>
+      </li>
+    </ul>
+
+    <div class="table-responsive mt-3">
+      <table class="table table-bordered history-table" style="    font-size: 13px;">
+        <thead class="table-dark">
+          <tr>
+            <th>S.NO</th>
+            <th>Month</th>
+            <th>Year</th>
+            <th>Project Code</th>
+            <th>Project Name</th>
+            <th>Status</th>
+            <th>Project Manager</th>
+            <th>Projects Director</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of historyData; index as i">
+            <td>{{ i + 1 }}</td>
+            <td>{{ getMonthLabel(row.month) }}</td>
+            <td>{{ row.year }}</td>
+            <td>{{ row.projectCode }}</td>
+            <td>{{ row.projectName }}</td>
+            <td>{{ row.status }}</td>
+            <td [ngClass]="getStatusClass(row.projectManagerStatus)">{{ row.projectManagerStatus }}</td>
+            <td [ngClass]="getStatusClass(row.projectDirectorStatus)">{{ row.projectDirectorStatus }}</td>
+          </tr>
+          <tr *ngIf="!historyData.length && !isLoading">
+            <td class="text-center" colspan="8">No Data Found</td>
+          </tr>
+          <tr *ngIf="isLoading">
+            <td class="text-center" colspan="8">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

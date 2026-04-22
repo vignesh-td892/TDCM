@@ -1,0 +1,50 @@
+<!-- <div class="container mt-5 calender-wrapper">
+<full-calendar [options]="calendarOptions"></full-calendar>
+</div> -->
+<!-- <div class="container mt-5 calender-wrapper">
+<div *ngIf="loading" class="spinner">Loading...</div>
+<full-calendar *ngIf="calendarOptions && !loading" [options]="calendarOptions"></full-calendar>
+</div> -->
+<!-- <div class="container mt-5 calender-wrapper">
+<div *ngIf="loading" class="loading-container">
+  <img src="assets/loading1.gif" alt="Loading..." />
+</div>
+<full-calendar *ngIf="calendarOptions && !loading " [options]="calendarOptions"></full-calendar>
+</div> -->
+<div class="container mt-5 calender-wrapper">
+  <!-- Loading Indicator -->
+  <div *ngIf="loading" class="loading-container">
+    <img src="assets/loading1.gif" alt="Loading..." />
+  </div>
+
+  <!-- Calendar View -->
+  <full-calendar 
+    *ngIf="calendarOptions && !loading && showCalendarView" 
+    [options]="calendarOptions">
+  </full-calendar>
+
+  <!-- Table View -->
+  <div *ngIf="!showCalendarView && !loading">
+    <button class="btn btn-primary mb-3" (click)="goBackToCalendar()">Back to Calendar</button>
+    <h4 class="mb-3">Not Submitted Employees ({{ notSubmittedList.length }})</h4>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Employee Name</th>
+          <th>Project Number</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of notSubmittedList">
+          <td>{{ emp.employeeId }}</td>
+          <td>{{ emp.employeeName }}</td>
+          <td>{{ emp.projectNumber }}</td>
+          <td>{{ emp.isSubmitted }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

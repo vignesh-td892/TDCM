@@ -1,0 +1,22 @@
+.filter-div{
+    font-size: 24px;
+    cursor: pointer;
+}
+.d-flex{
+    width: auto !important;
+    //  justify-self: right;
+    gap: 8px;
+}
+
+.table-responsive{
+  height: auto !important;
+  min-height: 200px !important;
+  max-height: 55vh !important;
+}
+
+.createBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px !important;
+}

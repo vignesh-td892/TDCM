@@ -1,0 +1,88 @@
+<div class="mt-5" >
+
+    <div class="d-flex justify-content-between">
+      <p><strong>Count : </strong>{{count}}</p>
+      <div class="d-flex justify-content-end">
+      <button class="btn btn-primary mb-3">Back</button>
+      </div>
+    </div>
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <!-- <th>
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="selectAll"
+                    (change)="toggleSelectAll()"
+                  />
+                </th> -->
+                <th *ngFor="let header of statusHeaders" (click)="sortStatusData(header)">
+                  {{ header }}
+                  <span *ngIf="sortStatusColumn === header">
+                    <i [ngClass]="{
+                      'bi bi-caret-up-fill': sortStatusDirection === 'asc',
+                      'bi bi-caret-down-fill': sortStatusDirection === 'desc'
+                    }"></i>
+                  </span>
+                  <input
+                    type="text"
+                    class="form-control form-control-sm mt-1"
+                    [(ngModel)]="statusFilters[header]"
+                    (input)="applyStatusFilter()"
+                    (focus)="isFiltering = true"
+                    (blur)="isFiltering = false"
+                    placeholder="Filter">
+                </th>
+  
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of statusDisplayedData; index as i">
+                <!-- <td>
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="row.selected"
+                    (change)="onCheckboxChange()"
+                  />
+                </td> -->
+                <!-- <td>{{ row.id }}</td> -->
+                <td class="wrap-text"><a (click)="navigate(row.id,row.activityID)">
+                   {{ row.activityID
+                ? (row.activityID | slice:0:(truncatedRow[i] ? row.activityID.length : truncateLimit))
+                : 'N/A' }}
+                <span
+                  *ngIf="!truncatedRow[i] && row.activityID && row.activityID.length > truncateLimit">...</span>
+                <span *ngIf="row.activityID && row.activityID.length > truncateLimit"
+                  style="cursor: pointer" class="text-primary" (click)="expandReadmore(i, $event)">
+                  {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+                </a></td>
+                <td>{{ row.createdAt | date : 'd MMM y'}}</td>
+                <td>{{ row.createdBy }}</td>
+                <td>{{ row.updateAt | date : 'd MMM y'}}</td>
+                <td>{{ row.updatedBy}}</td>
+              </tr>
+              <tr *ngIf="statusDisplayedData.length === 0">
+                <td colspan="10" class="text-center">No Data Found</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+  
+        <div class="d-flex justify-content-start align-items-center mt-3" *ngIf="statusDisplayedData.length > 0">
+          <div class="d-flex align-items-center">
+            <label for="statusPageSize" class="mt-2 mb-0">Show</label>
+            <select id="statusPageSize" class="form-select ms-2 mt-2" [(ngModel)]="statusPageSize" (change)="updateStatusPageSize(statusPageSize)">
+              <option *ngFor="let size of statusPageSizes" [value]="size">{{ size }}</option>
+            </select>
+          </div>
+  
+          <div class="ms-2 d-flex align-items-center">
+            <button class="btn btn-outline-secondary" (click)="prevStatusPage()" [disabled]="statusCurrentPage === 1">Previous</button>
+            <span class="mx-2">Page {{ statusCurrentPage }} of {{ totalStatusPages() }}</span>
+            <button class="btn btn-outline-secondary" (click)="nextStatusPage()" [disabled]="statusCurrentPage === totalStatusPages()">Next</button>
+          </div>
+        </div>
+  
+      </div>

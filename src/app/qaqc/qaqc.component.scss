@@ -1,0 +1,168 @@
+// .card {
+//     --bs-card-border-color: transparent;
+//     border: none;  /* Removes the actual border */
+//   }
+
+//   .dprCount {
+//     color: #5f4bff;
+//     font-weight: bold;
+//   }
+
+//   .mirCount {
+//     color: #00436a;
+//     font-weight: bold;
+//   }
+
+//   .firCount {
+//     color: #9bed0b;
+//     font-weight: bold;
+//   }
+
+//   .employeeCount {
+//     color: #725C7D;
+//     font-weight: bold;
+//   }
+
+//   .equal-height-chart {
+//     height: 330px; /* Set the same height for both charts */
+//   }
+
+//   .pie-chart {
+//     height: 292px;
+//   }
+
+//   .count-number {
+//     font-size: 3rem;
+//     font-weight: bold;
+//     animation: scaleUp 0.8s ease-in-out forwards;
+//   }
+
+//   select {
+//     margin-left: 50%;
+//   }
+
+//   @keyframes scaleUp {
+//     0% {
+//       transform: scale(0.8);
+//       opacity: 0.5;
+//     }
+//     100% {
+//       transform: scale(1);
+//       opacity: 1;
+//     }
+//   }
+//   .width-dashboard{
+//     width: 42%;
+//     height: 93%;
+//   }
+//   .row.mt-n2{
+//     justify-content: space-between !important;
+//   }
+//   .col-md-3.col-sm-12.mb-3 {
+//     width: 22% !important;
+//   }
+//   h6{
+//     font-size: 14px !important;
+//   }
+//   ::ng-deep .tooltip-arrow {
+//     display: none !important;
+//   }
+//   .text-start{
+//     width: fit-content;
+//     padding:10px 20px;
+//   }
+//   .d-flex.flex-wrap.mt-2 {
+//     background: #fff;
+//     border-radius: 20px;
+//     padding: 20px 30px 20px 100px;
+//     gap: 16px;
+//     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+//   }
+//   .over-view {
+//     padding: 20px;
+//     border-radius: 20px;
+//     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+
+//   }
+
+//   ::ng-deep.apexcharts-menu-icon {
+//     display: none !important;
+//   }
+//   .margin-left{
+//     margin-left: -80px;
+//   }
+//   .card{
+//     // width: 100%;
+//   }
+//   .shadow-container {
+//     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+//     border-radius: 10px;
+//   }
+
+.ng-select {
+  width: 25%;
+}
+
+.header-chart-container {
+  height: 250px;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.header-chart-container .chart-header {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.header-chart-container .chart-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.main-chart-container {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  min-height: 300px;
+}
+
+.main-chart-container h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #444;
+}
+
+.title-border{
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.main-chart-container .form-select{
+  padding: 4px 28px !important;
+}
+
+.cursor-pointer{
+  cursor: pointer !important;
+}

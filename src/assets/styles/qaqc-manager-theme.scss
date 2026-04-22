@@ -1,0 +1,195 @@
+@mixin qaqcManagerTheme {
+  // Define color variables for better maintenance
+  // $primary-yellow: #D97706;      // Main theme color (darker yellow)
+  // $secondary-yellow: #F59E0B;    // Secondary color for emphasis
+  // $hover-yellow: #FBBF24;        // Lighter yellow for hover states
+  // $ultra-light-yellow: #F9FAEB;  // Very light yellow for backgrounds
+  // $neutral-light: #F8F9FA;       // Light neutral for subtle backgrounds
+  // $white: #ffffff;
+  $primary-yellow: #006F6A;       // Main theme color (teal)
+  $secondary-yellow: #00A79D;     // Secondary color for emphasis
+  $hover-yellow: #00C6B0;         // Lighter teal for hover states
+  $ultra-light-yellow: #E6F4F3;   // Very light teal for backgrounds
+  $neutral-light: #F8F9FA;      // Light neutral for subtle backgrounds
+  $white: #ffffff;
+
+
+  .form-sections-container{
+    border: 1px #006F6A solid;
+  }
+  ::ng-deep button.fc-today-button.fc-button.fc-button-primary {
+    background-color: #006F6A !important ;
+  }
+  table tr th{
+    background-color: #006F6A;
+    color: white;
+  }
+
+
+  // Header and Footer
+  .header {
+    background-color: $primary-yellow !important;
+    color: $white !important;
+  }
+
+  .footer {
+    background-color: $primary-yellow !important;
+    height: auto;
+    color: $white;
+  }
+
+  // Navigation
+  .sidebar {
+    background-color: $secondary-yellow !important;
+  }
+
+  .active-submenu {
+    background-color: $secondary-yellow !important;
+    color: $white !important;
+  }
+
+  .nav-item {
+    .nav-link {
+      &.active {
+        background-color: $secondary-yellow;
+        color: $white;
+      }
+      &:hover {
+        background-color: $hover-yellow;
+        color: $white;
+        cursor: pointer;
+      }
+    }
+  }
+
+  // Buttons
+  .btn {
+    line-height: 1;
+    background-color: $secondary-yellow;
+    color: $white;
+    border-color: $secondary-yellow;
+    background-color:#006F6A ;
+    border-color: #006F6A;
+
+    &:active {
+      background-color: $secondary-yellow;
+    }
+
+    &:hover {
+      background-color: $hover-yellow !important;
+    }
+  }
+
+  .btn-link {
+    background-color: transparent !important;
+    color: $hover-yellow !important;
+    border: none;
+  }
+
+  // Tabs
+  .nav-tabs {
+    .nav-link {
+      &.active {
+        font-weight: bold;
+        color: $white;
+        background-color: $hover-yellow;
+        border-radius: 5px 5px 0 0;
+        border: 1px solid $hover-yellow;
+
+        &:hover {
+          color: $white;
+          background-color: $hover-yellow;
+        }
+      }
+
+      &:hover {
+        color: $hover-yellow;
+        background-color: $neutral-light;
+        border-color: $hover-yellow;
+      }
+    }
+  }
+
+  // Modal
+  .modal-header {
+    background-color: $secondary-yellow !important;
+    color: $white;
+  }
+
+  .modal-body {
+    background-color: $hover-yellow !important;
+  }
+
+  .modal-footer {
+    background-color: $hover-yellow !important;
+  }
+
+  // Tables
+  .table-dark {
+    background-color: $secondary-yellow !important;
+  }
+
+  .first-page .first-row td {
+    background-color: $ultra-light-yellow !important;
+  }
+
+  // Pagination
+  .page-item.active .page-link {
+    z-index: 3;
+    background-color: $secondary-yellow !important;
+    border-color: $secondary-yellow !important;
+    color: $white !important;
+  }
+
+  ngb-pagination .page-item.active .page-link {
+    background-color: $secondary-yellow !important;
+    border-color: $secondary-yellow !important;
+    color: $white !important;
+  }
+
+  // Custom elements
+  .custom-header {
+    background-color: $secondary-yellow;
+    color: $white;
+    cursor: pointer;
+  }
+
+  .filterIcon:hover {
+    background-color: $hover-yellow;
+  }
+
+  td:hover {
+    color: $primary-yellow !important;
+    animation: wobble 0.8s ease-in-out;
+  }
+
+  @keyframes wobble {
+    0% {
+      transform: translateX(0);
+    }
+
+    15% {
+      transform: translateX(-5px);
+    }
+
+    30% {
+      transform: translateX(5px);
+    }
+
+    45% {
+      transform: translateX(-5px);
+    }
+
+    60% {
+      transform: translateX(5px);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  //  .custom-progress-chart {
+  //   background: conic-gradient($primary-yellow 0% calc(var(--percent) * 1%), $ultra-light-yellow calc(var(--percent) * 1%) 100%);
+  // }
+}

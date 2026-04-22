@@ -1,0 +1,120 @@
+<div class="mt-5">
+    <h5 class="fw-bold">Project Progress Status</h5>
+    <!-- <div class="row g-4">
+        <div class="col-md-4" *ngFor="let item of cumulativeList">
+            <div class="metric-card shadow-sm">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-secondary mb-1">{{ item.label }}</h6>
+                        <h5 class="fw-bold mb-0">{{ item.value.toFixed(2) }} <span *ngIf="item.isPercentage">%</span>
+                        </h5>
+                    </div>
+                    <i [class]="item.icon + ' fs-3 text-primary'"></i>
+                </div>
+
+                <div *ngIf="item.isPercentage" class="progress mt-3" style="height: 8px;">
+                    <div class="progress-bar" [ngStyle]="{
+              width: getProgress(item.value) + '%',
+              backgroundColor: getProgressColor(item.key)
+            }"></div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="table-responsive my-4">
+        <div class="table-responsive custom-scroll">
+            <table class="table table-bordered text-center custom-table">
+                <thead>
+                    <!-- Main Header -->
+                    <tr>
+                        <ng-container *ngFor="let header of tableHeaders; index as i">
+                            <th *ngIf="!header.subHeaders" [style.minWidth.px]="columnWidths[i]"
+                                [style.maxWidth.px]="columnWidths[i]" [attr.rowspan]="header.rowspan" class="fixed-wrap"
+                                [ngClass]="{
+                'sticky-col col-1': i === 0,
+                'sticky-col col-2': i === 1,
+                'sticky-col col-3': i === 2
+              }">
+                                {{ header.label }}
+                            </th>
+
+                            <th *ngIf="header.subHeaders" [attr.colspan]="header.colspan">
+                                {{ header.label }}
+                            </th>
+                        </ng-container>
+                    </tr>
+
+                    <!-- Sub Header -->
+                    <tr>
+                        <ng-container *ngFor="let header of tableHeaders">
+                            <ng-container *ngIf="header.subHeaders">
+                                <th *ngFor="let sub of header.subHeaders">
+                                    {{ sub }}
+                                </th>
+                            </ng-container>
+                        </ng-container>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let data of projectInformation; index as i"
+                        [ngClass]="{'highlight-cell': shouldHighlightCol(data.projectName)}">
+                        <!-- 1 -->
+                        <td class="sticky-col col-1">{{ i + 1 }}</td>
+
+                        <!-- 2 -->
+                        <td class="sticky-col col-2 clickable-cell" (click)="nagativePages(data, 'projectInfo')">
+                            {{ data.projectnumber }}
+                        </td>
+
+                        <!-- 3 -->
+                        <td class="sticky-col col-3 text-start">
+                            {{ data.projectName }}
+                        </td>
+
+                        <td>{{ data.startDate ? (data.startDate | date:'dd-MM-yyyy') : '-' }}</td>
+                        <td>{{ data.endDate ? (data.endDate | date:'dd-MM-yyyy') : '-' }}</td>
+                        <td>{{ data.duration || '-' }}</td>
+                        <td>{{ data.elapsedDays || '-' }}</td>
+                        <td>{{ data.schedulePerformance }}%</td>
+                        <td>{{ data.performance }}%</td>
+
+                        <td class="clickable-cell" [ngClass]="setStyleClass(data.variance)"
+                            (click)="navigateTo(data.projectnumber,'project',data.schedulePerformance,data.performance)">
+                            {{ data.variance }}%
+                        </td>
+
+                        <td class="clickable-cell" (click)="nagativePages(data,'employee','direct')">
+                            {{ data.directEmployeeCount }}
+                        </td>
+
+                        <td class="clickable-cell" (click)="nagativePages(data,'employee','in-direct')">
+                            {{ data.indirectEmployeeCount }}
+                        </td>
+
+                        <td class="clickable-cell" (click)="nagativePages(data,'employee','All')">
+                            {{ data.totalemployeeCount }}
+                        </td>
+
+                        <!-- <td>0</td> -->
+
+                        <td class="clickable-cell" (click)="nagativePages(data,'material')">
+                            {{ data.materialCount || 0 }}
+                        </td>
+
+                        <td class="clickable-cell" (click)="nagativePages(data,'equipment')">
+                            {{ data.equipmentCount || 0 }}
+                        </td>
+
+                        <td>{{ data.mirCount }}</td>
+                        <td>{{ data.firCount }}</td>
+                        <td>{{ data.earnedPercentage }}</td>
+                        <td>{{ data.billedPercentage }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>

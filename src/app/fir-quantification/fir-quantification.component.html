@@ -1,0 +1,580 @@
+<div class="container mt-5" *ngIf="showForm == false">
+  <div class="pull-right">
+    <button class="back-btn" (click)="goBack()">Back</button>
+  </div>
+  <h2 class="text-uppercase">FIR Detail Page</h2>
+  <form [formGroup]="firForm">
+    <div class="form-group row mb-3">
+      <label for="firReference" class="col-md-4 col-form-label">FIR Reference No.</label>
+      <div class="col-md-8">
+        <input formControlName="firReferenceNo" class="form-control" readonly />
+      </div>
+    </div>
+    <!-- <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">FIR Code</label>
+      <div class="col-md-8">
+        <input formControlName="firCode" class="form-control" readonly />
+      </div>
+    </div> -->
+    <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">Consultant Comments/Remarks</label>
+      <div class="col-md-8">
+        <input formControlName="consultantComments" class="form-control" readonly />
+      </div>
+    </div>
+    <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">FIR Date</label>
+      <div class="col-md-8">
+        <input formControlName="firDate" class="form-control" readonly />
+      </div>
+    </div>
+    <!-- <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">Drawing Ref No.</label>
+      <div class="col-md-8">
+        <input formControlName="drawingRefNo" class="form-control" readonly />
+      </div>
+    </div> -->
+    <!-- <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">MIR No.</label>
+      <div class="col-md-8">
+        <input formControlName="mirRefNo" class="form-control" readonly />
+      </div>
+    </div> -->
+    <!-- <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">FIR Qty</label>
+      <div class="col-md-8">
+        <input formControlName="firqty" class="form-control" readonly />
+      </div>
+    </div> -->
+    <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">Activity Id</label>
+      <div class="col-md-8">
+        <input formControlName="actId" class="form-control" readonly />
+      </div>
+    </div>
+    <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">Activity Name</label>
+      <div class="col-md-8">
+        <input formControlName="actName" class="form-control" readonly />
+      </div>
+    </div>
+    <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">Boq Qty</label>
+      <div class="col-md-8">
+        <input formControlName="boqqty" class="form-control" readonly />
+      </div>
+    </div>
+    <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">Type</label>
+      <div class="col-md-8">
+        <input formControlName="type" class="form-control" readonly />
+      </div>
+    </div>
+    <!-- FIR Attachment Preview -->
+    <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">Attachment</label>
+      <div class="col-md-8 d-flex flex-wrap gap-2">
+        <!-- <ng-container *ngIf="firDocumentPaths?.length > 0; else noAttachment">
+          <div *ngFor="let path of firDocumentPaths" class="attachment-thumbnail">
+            <img [src]="getImageUrl(path)" alt="FIR Attachment" class="img-thumbnail"
+              style="width: 100px; height: auto; cursor: pointer;" (click)="openImage(getImageUrl(path))" />
+          </div>
+        </ng-container>
+        <ng-template #noAttachment>
+          <span class="text-muted">No FIR attachments found.</span>
+        </ng-template> -->
+        <ng-container *ngIf="firDocumentPaths.length > 0; else noAttachment">
+          <div *ngFor="let doc of firDocumentPaths" class="attachment-thumbnail">
+
+            <!-- Common wrapper for image & PDF -->
+            <div class="preview-container">
+
+              <!-- Image -->
+              <ng-container *ngIf="!doc.isPdf; else showPdf">
+                <img [src]="doc.safeUrl" alt="DN/GRN Attachment" class="img-thumbnail preview-content" />
+              </ng-container>
+
+              <!-- PDF -->
+              <ng-template #showPdf>
+                <iframe [src]="doc.safeUrl" class="preview-content" frameborder="0"></iframe>
+              </ng-template>
+
+              <!-- View icon overlay (for both image and iframe) -->
+              <div class="view-icon" (click)="openImage(doc.rawUrl)">
+                <i class="bi bi-eye"></i>
+              </div>
+
+            </div>
+
+          </div>
+        </ng-container>
+        <ng-template #noAttachment>
+          <span class="text-muted">No FIR attachments found.</span>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">Client Attachment</label>
+      <div class="col-md-8 d-flex flex-wrap gap-2">
+        <ng-container *ngIf="firClientDocPaths.length > 0; else noClientAttachment">
+          <div *ngFor="let doc of firClientDocPaths" class="attachment-thumbnail">
+
+            <!-- Common wrapper for image & PDF -->
+            <div class="preview-container">
+
+              <!-- Image -->
+              <ng-container *ngIf="!doc.isPdf; else showPdf">
+                <img [src]="doc.safeUrl" alt="Client Attachment" class="img-thumbnail preview-content" />
+              </ng-container>
+
+              <!-- PDF -->
+              <ng-template #showPdf>
+                <iframe [src]="doc.safeUrl" class="preview-content" frameborder="0"></iframe>
+              </ng-template>
+
+              <!-- View icon overlay (for both image and iframe) -->
+              <div class="view-icon" (click)="openImage(doc.rawUrl)">
+                <i class="bi bi-eye"></i>
+              </div>
+
+            </div>
+          </div>
+        </ng-container>
+        <ng-template #noClientAttachment>
+          <span class="text-muted">No client attachments found.</span>
+        </ng-template>
+      </div>
+    </div>
+
+    <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">QAQC Drawing</label>
+      <div class="col-md-8 d-flex flex-wrap gap-2">
+        <ng-container *ngIf="firDrawingPaths.length > 0; else noDrawing">
+          <div *ngFor="let doc of firDrawingPaths" class="attachment-thumbnail">
+            <!-- Common wrapper for image & PDF -->
+            <div class="preview-container">
+
+              <!-- Image -->
+              <ng-container *ngIf="!doc.isPdf; else showPdf">
+                <img [src]="doc.safeUrl" alt="Drawing Attachment" class="img-thumbnail preview-content" />
+              </ng-container>
+
+              <!-- PDF -->
+              <ng-template #showPdf>
+                <iframe [src]="doc.safeUrl" class="preview-content" frameborder="0"></iframe>
+              </ng-template>
+
+              <!-- View icon overlay (for both image and iframe) -->
+              <div class="view-icon" (click)="openImage(doc.rawUrl)">
+                <i class="bi bi-eye"></i>
+              </div>
+
+            </div>
+
+          </div>
+        </ng-container>
+        <ng-template #noDrawing>
+          <span class="text-muted">No Drawing found.</span>
+        </ng-template>
+      </div>
+    </div>
+
+     <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label"> Site Engineer Drawing</label>
+      <div class="col-md-8 d-flex flex-wrap gap-2">
+        <ng-container *ngIf="siteEngDrawing.length > 0; else noSEDrawing">
+          <div *ngFor="let doc of siteEngDrawing" class="attachment-thumbnail">
+            <!-- Common wrapper for image & PDF -->
+            <div class="preview-container">
+
+              <!-- Image -->
+              <ng-container *ngIf="!doc.isPdf; else showSEPdf">
+                <img [src]="doc.safeUrl" alt="Drawing Attachment" class="img-thumbnail preview-content" />
+              </ng-container>
+
+              <!-- PDF -->
+              <ng-template #showSEPdf>
+                <iframe [src]="doc.safeUrl" class="preview-content" frameborder="0"></iframe>
+              </ng-template>
+
+              <!-- View icon overlay (for both image and iframe) -->
+              <div class="view-icon" (click)="openImage(doc.rawUrl)">
+                <i class="bi bi-eye"></i>
+              </div>
+
+            </div>
+
+          </div>
+        </ng-container>
+        <ng-template #noSEDrawing>
+          <span class="text-muted">No Drawing found.</span>
+        </ng-template>
+      </div>
+    </div>
+
+
+    <!-- <div class="form-group row mb-3">
+      <label class="col-md-4 col-form-label">Drawing</label>
+      <div class="col-md-8 d-flex flex-wrap gap-2">
+        <ng-container *ngIf="firDrawingPaths.length; else noDrawing">
+          <div *ngFor="let path of firDrawingPaths" class="attachment-thumbnail">
+            <img [src]="getImageUrl(path)" alt="Drawing Attachment" class="img-thumbnail"
+              style="width: 100px; height: auto; cursor: pointer;" (click)="openImage(getImageUrl(path))" />
+          </div>
+        </ng-container>
+        <ng-template #noDrawing>
+          <span class="text-muted">No Drawing found.</span>
+        </ng-template>
+      </div>
+    </div> -->
+
+  </form>
+</div>
+<div class="container mt-5">
+  <!-- <div class="d-flex justify-content-end mb-2">
+    <button class="back-btn" (click)="showForm = false">Back</button>
+  </div> -->
+  <form [formGroup]="calculationForm" class="d-inline mb-5" (ngSubmit)="onSubmit()">
+    <div formArrayName="sections">
+      <div *ngFor="let section of sections.controls; let i = index" [formGroupName]="i" class="card mb-3 shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between back-clr">
+          <span>Calculation Section {{ i + 1 }}</span>
+          <button type="button" class="btn btn-sm btn-danger" (click)="removeSection(i)" *ngIf="sections.length > 1">
+            Remove
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <!-- BOQ Ref No -->
+            <div class="col-md-4">
+              <!-- <label for="boqRefNo{{ i }}" class="form-label">BOQ Ref No.</label> -->
+              <label for="boqRefNo{{ i }}" class="form-label">BOQ Ref No.</label>
+              <input id="boqRefNo{{ i }}" class="form-control" formControlName="boqRefNo" readonly />
+
+              <div *ngIf="
+                    section.get('boqRefNo')?.invalid &&
+                    section.get('boqRefNo')?.touched
+                  " class="text-danger small">
+                Please select a BOQ Ref No.
+              </div>
+            </div>
+
+            <!-- Unit of Measurement -->
+            <div class="col-md-4">
+              <label for="unitOfMeasurement{{ i }}" class="form-label">Respective Unit of Measurement</label>
+              <input id="unitOfMeasurement{{ i }}" type="text" class="form-control" formControlName="unitOfMeasurement"
+                readonly />
+            </div>
+            <!-- <div class="col-md-4">
+              <label for="prevcurrentQty{{ i }}" class="form-label">Current Qty</label>
+              <input id="prevcurrentQty{{ i }}" type="text" class="form-control" formControlName="prevcurrentQty"
+                readonly />
+            </div> -->
+            <div class="col-md-4">
+              <label for="prevQty{{ i }}" class="form-label">Previous Qty</label>
+              <input id="prevQty{{ i }}" type="text" class="form-control" formControlName="prevQty" readonly />
+            </div>
+            <div class="col-md-4">
+              <label for="cumQty{{ i }}" class="form-label">Cumulative Qty</label>
+              <input id="cumQty{{ i }}" type="text" class="form-control" formControlName="cumQty" readonly />
+            </div>
+
+            <div class="col-md-4">
+              <label for="drawingRefNo{{ i }}" class="form-label">Drawing Ref No</label>
+              <input id="drawingRefNo{{ i }}" type="text" class="form-control" formControlName="drawingRefNo"
+                [readonly]="firDetails.quantify" />
+            </div>
+            <div class="col-md-4">
+              <label for="gridLines{{ i }}" class="form-label">GridLines/Axis</label>
+              <input id="gridLines{{ i }}" type="text" class="form-control" formControlName="gridLines"
+                [readonly]="firDetails.quantify" />
+            </div>
+
+            <div class="col-md-4">
+              <label for="number{{ i }}" class="form-label">Number</label>
+              <input id="number{{ i }}" type="number" class="form-control" formControlName="number"
+                [readonly]="firDetails.quantify" />
+            </div>
+
+            <div class="col-md-4">
+              <label for="length{{ i }}" class="form-label">Length</label>
+              <input id="length{{ i }}" type="number" class="form-control" formControlName="length"
+                [readonly]="firDetails.quantify" />
+            </div>
+
+            <div class="col-md-4">
+              <label for="breadth{{ i }}" class="form-label">Breadth/Width</label>
+              <input id="breadth{{ i }}" type="number" class="form-control" formControlName="breadth"
+                [readonly]="firDetails.quantify" />
+            </div>
+            <div class="col-md-4">
+              <label for="height{{ i }}" class="form-label">Depth/Height</label>
+              <input id="height{{ i }}" type="number" class="form-control" formControlName="height"
+                [readonly]="firDetails.quantify" />
+            </div>
+
+            <!-- Current Qty -->
+            <div class="col-md-4">
+              <label for="currentQty{{ i }}" class="form-label">FIR Qty</label>
+              <input id="currentQty{{ i }}" type="number" class="form-control" formControlName="currentQty"
+                placeholder="Enter quantity" readonly />
+              <div *ngIf="
+                    section.get('currentQty')?.invalid &&
+                    section.get('currentQty')?.touched
+                  " class="text-danger small">
+                Please enter a valid quantity.
+              </div>
+            </div>
+            <!-- <div class="col-md-4">
+              <label for="type{{i}}" class="form-label">Type</label>
+              <select id="type{{i}}" class="form-select" formControlName="type">
+                <option value="td">TD</option>
+                <option value="subcontract">Subcontract</option>
+              </select>
+            </div> -->
+            <div class="col-md-12 justify-content-end">
+              <button type="button" class="btn btn-primary back-clr mb-2" [disabled]="isShowCalculate"
+                (click)="calculateTotalQuantity()">
+                Calculate
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-end width-auto">
+        <!-- <button
+            type="button"
+            class="btn btn-success me-2 unset"
+            (click)="addSection()"
+          >
+            + Add Section
+          </button> -->
+
+      </div>
+    </div>
+
+
+
+  </form>
+</div>
+<div class="container mt-4">
+  <!-- <div class="w-100 d-flex justify-content-end">
+    
+  </div> -->
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead class="table-light">
+        <tr>
+          <th></th>
+          <th>Item code</th>
+          <th>Item Description</th>
+          <th>UOM</th>
+          <th>Reference no</th>
+          <!-- <th>Material Qty</th> -->
+          <th>SE Qty</th>
+          <!-- <th>QC Qty</th> -->
+          <th>Shortage Qty</th>
+          <th>Cumulative Qty</th>
+          <th>QS Qty</th>
+          <th>QS Eligibility</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let row of parentData; index as i; trackBy: trackByIndex">
+          <!-- Parent Row -->
+          <tr>
+            <td>
+              <button class="btn btn-sm btn-outline-primary"
+                [disabled]="!row.isMaterialLinked || boqType[i] === 'Non Boq'" (click)="toggleExpand(row)">
+                {{ row.isExpanded ? '-' : '+' }}
+              </button>
+            </td>
+            <td>{{ row.itemCode }}</td>
+            <td>
+              <!-- {{ row.itemDescription }} -->
+              {{ row.itemDescription | slice : 0 : (truncatedItemDescp1Row[i] ? row?.itemDescription.length :
+              truncateLimit) }}
+              <span *ngIf="!truncatedItemDescp1Row[i] && row?.itemDescription.length > truncateLimit">...</span>
+              <span *ngIf="row?.itemDescription.length > truncateLimit" style="cursor: pointer" class="text-primary"
+                (click)="truncatedItemDescp1Row[i] = !truncatedItemDescp1Row[i];">
+                {{ truncatedItemDescp1Row[i] ? 'Show Less' : 'Read More' }}
+              </span>
+
+            </td>
+            <td>{{ row.unit }}</td>
+            <td>{{ row.firReferenceNumber }}</td>
+            <!-- <td>{{ row.projectMaterialQty }}</td> -->
+            <td class="text-center">
+              {{row.siteEngineerEnteredQty ? row.siteEngineerEnteredQty : 0}}
+            </td>
+            <td class="text-center">{{row.shortageqty ? row.shortageqty : 0}}</td>
+            <td class="text-center">{{row.eachMaterialCummulative ? row.eachMaterialCummulative : 0}}</td>
+            <td><input type="" class="form-control" [(ngModel)]="row.qsQty" step="any"
+                [disabled]="row.isMaterialLinked || boqType[i] === 'Non Boq'"
+                (keydown)="restrictQsQty($event, row.qsQty )" /></td>
+            <td>
+              <select class="form-select" [(ngModel)]="boqType[i]" (ngModelChange)="handleBoqType(i)"
+                [disabled]="row.isMaterialLinked">
+                <option value="" selected>-- Select --</option>
+                <option value="Boq">Direct Claimable Item</option>
+                <option value="Non Boq" (click)="parentData[i].qsQty = ''">Indirect Sub activity</option>
+              </select>
+            </td>
+            <td>
+              <div class="d-flex justify-content-center">
+                <button *ngIf="(boqType[i] == 'Boq' || !boqType[i] )"
+                  [class.locked]="!isFirCalculated || firDetails.quantify"
+                  [disabled]="(!boqType[i] || !row.qsQty) || row.isMaterialLinked" class="btn"
+                  (click)="onLinkClick(row, i)">
+                  Link
+                </button>
+                <button *ngIf="boqType[i] == 'Non Boq'" class="btn"
+                  [class.locked]="!isFirCalculated || firDetails.quantify"
+                  [disabled]="!boqType[i]  || row.isMaterialLinked" (click)="updateNonBoqMat(row, i)">
+                  Update
+                </button>
+                <button [class.locked]="!isFirCalculated || firDetails.quantify" [disabled]="!row.isMaterialLinked"
+                  class="btn ml-2" style="margin-left: 6px !important;" (click)="resetMaterialLink(row.firLineNumber)">
+                  Reset
+                </button>
+                <!-- [disabled]="!row.isEnableAdd" -->
+                <button [class.locked]="!isFirCalculated || firDetails.quantify"
+                  [disabled]=" (row.isMaterialLinked  && isFirMatch)"
+                  type="button" class="btn ml-2" style="margin-left: 6px !important;"
+                  (click)="addMaterialForFir(row, i)">
+                  Add
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Child Row -->
+          <tr *ngIf="row.isExpanded">
+            <td colspan="12" class="p-0">
+              <table class="table mb-0 table-sm">
+                <thead class="table-secondary">
+                  <tr>
+                    <th>S.No</th>
+                    <!-- <th>MIR Id</th> -->
+                    <th>MIR Reference</th>
+                    <!-- <th>MIR Material Line No</th> -->
+                    <th>Activity Id</th>
+                    <th>BOQ No</th>
+                    <th>Item Code</th>
+                    <th>Item Description</th>
+                    <th>Shortage Qty</th>
+                    <th>Inspected Qty</th>
+                    <th>Previous Utilized Qty</th>
+                    <!-- <th>Available Qty</th> -->
+                    <th>Current Utilized Qty</th>
+                    <th>Available Qty</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let child of childrenData; index as i">
+                    <td>{{i + 1}}</td>
+                    <!-- <td>{{ child.mirId }}</td> -->
+                    <td>{{ child.mirReference }}</td>
+                    <!-- <td>{{ child.materialLineNumber }}</td> -->
+                    <td>{{ child.activityId }}</td>
+                    <td>{{ child.boqNo }}</td>
+                    <td>{{ child.itemCode }}</td>
+                    <td>
+                      <!-- {{ child.itemDescription }} -->
+                      {{ child.itemDescription | slice : 0 : (truncatedItemDescp2Row[i] ? child?.itemDescription.length
+                      :
+                      truncateLimit) }}
+                      <span
+                        *ngIf="!truncatedItemDescp2Row[i] && child?.itemDescription.length > truncateLimit">...</span>
+                      <span *ngIf="child?.itemDescription.length > truncateLimit" style="cursor: pointer"
+                        class="text-primary" (click)="truncatedItemDescp2Row[i] = !truncatedItemDescp2Row[i];">
+                        {{ truncatedItemDescp2Row[i] ? 'Show Less' : 'Read More' }}
+                      </span>
+                    </td>
+                    <td>{{ child.shortageQty }}</td>
+                    <td>{{ child.inspectedQty }}</td>
+                    <td>{{ child.previousUtilizedQty }}</td>
+                    <td>{{ child.utilizedQty }}</td>
+                    <td>{{ child.availableQty }}</td>
+                    <!-- <td>{{ child.remainingQty }}</td> -->
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+
+    </table>
+  </div>
+
+  <button type="submit" class="btn btn-primary back-clr mb-2"
+    [disabled]="calculationForm.invalid || !allCurrentQtyValid() || firDetails.quantify" (click)="onSubmit()">
+    Submit
+  </button>
+</div>
+
+
+<!--  Add material  modal  -->
+<div class="overlay" [ngStyle]="{'display' : isShowDialog ? 'block' : 'none'}">
+  <div class="dialog">
+    <div class="w-100 d-flex justify-content-between align-items-center">
+      <h2>Add Material</h2>
+      <button (click)="cancelDialog()" class="btn">X</button>
+    </div>
+    <div class="w-100 d-flex justify-content-end mt-2">
+      <button class="btn btn-confirm" (click)="updateMaterialForFir()">Link</button>
+    </div>
+    <div class="table-responsive child-table mt-4">
+      <table class="table table-bordered ">
+        <thead class="table-header">
+          <th>Action</th>
+          <th>Mir No.</th>
+          <th>Item Code</th>
+          <th>Item Description</th>
+          <th>Created On</th>
+          <th>Inspected Qty.</th>
+          <th>Utilized Qty.</th>
+          <th>Available Qty.</th>
+          <th>QS Qty.</th>
+          <th>Boq Type</th>
+          <!-- <th>Action</th> -->
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of materialList; index as i">
+            <td class="text-center"><input type="checkbox" [(ngModel)]="data.isChecked"
+                (change)="selectMaterial($event, i)"></td>
+            <td>{{data.mirNumber}}</td>
+            <td>{{data.itemCode}}</td>
+            <td>{{data.itemDescription}}</td>
+            <td>{{data.createdDate | date:'d MMM y'}}</td>
+            <td>{{data.inspectedQty}}</td>
+            <td>{{data.utilizedQty}}</td>
+            <td>{{data.availableQty}}</td>
+            <td>
+              <input class="form-control" [disabled]="!data.isChecked"
+                (keydown)="restrictQty($event, data.requestedQty,  data.availableQty)" [(ngModel)]="data.requestedQty"
+                step="any" />
+            </td>
+            <td>
+              <select class="form-select" [disabled]="!data.isChecked" [(ngModel)]="data.boqType" style="width: 100px;">
+                <option value="" selected>-- Select --</option>
+                <option value="Boq">Direct Claimable Item</option>
+                <option value="Non Boq">Indirect Sub activity</option>
+              </select>
+            </td>
+            <!-- <td><button class="btn btn-confirm" [disabled]="(!data.requestedQty || !data.boqType)"
+                (click)="updateMaterialForFir(data)">Link</button></td> -->
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- {{isAllMaterialLink}} -->
+<!--  Add material  modal -->
+
+
+

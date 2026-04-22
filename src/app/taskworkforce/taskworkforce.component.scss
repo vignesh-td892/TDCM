@@ -1,0 +1,45 @@
+.pull-right{
+  margin-left: auto;
+}
+.nav-tabs{
+  border: none;
+
+}
+.float-left{
+  float: left;
+}
+.float-end{
+  margin-left: auto;
+}
+
+.pull-right{
+float: right;
+// background-color: #381F59 !important;
+border: none !important;
+box-shadow: none !important;
+margin-left: auto;
+
+}
+.float-end{
+  margin-left: 53vw !important;
+
+}
+.pos-abs{
+  position: absolute;
+}
+.filter-div{
+  justify-content: end;
+  display: flex;
+  font-size: 24px;
+  margin-right: 1VW;
+  bottom: 39px;
+  position: relative;
+}
+.count-search{
+  justify-content: space-between;
+}
+.filter-search{
+  display: flex;
+  font-size: 27px;
+  gap: 10px;
+}

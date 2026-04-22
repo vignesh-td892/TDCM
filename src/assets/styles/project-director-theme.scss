@@ -1,0 +1,220 @@
+@mixin projectDirectorTheme {
+  // Gradient & Color Palette
+  $primary-green: #2E7D32; // Strong executive green
+  $dark-green: #1B5E20; // Darker green for emphasis
+  $medium-teal: #00897B; // Teal-green accent
+  $light-green: #C8E6C9; // Soft background
+  $ultra-light-green: #E8F5E9; // Very light highlight
+  $white: #ffffff;
+  $background : #f9fcff;
+
+  // Gradient background utility
+  $gradient-main: linear-gradient(135deg, $primary-green, $medium-teal);
+
+  .nav-link.active>.parent-menu {
+    color: #FFFFFF !important;
+  }
+
+
+  .nav-item .nav-link.active {
+    color: #FFFFFF !important;
+  }
+
+  .main-con {
+    background: $background;
+  }
+
+  .form-sections-container {
+    border: 1px solid $primary-green;
+  }
+
+  table tr th {
+    background: $gradient-main;
+    color: $white;
+  }
+
+  // Header and Footer
+  .header {
+    background: $gradient-main !important;
+    color: $white !important;
+  }
+
+  .footer {
+    background: $gradient-main !important;
+    height: auto;
+    color: $white;
+  }
+
+  // Navigation
+  .sidebar {
+    background-color: $dark-green !important;
+  }
+
+  .active-submenu {
+    background-color: $medium-teal !important;
+    color: $white !important;
+  }
+
+  .nav-item {
+    .nav-link {
+      &.active {
+        background: $gradient-main;
+        color: $white;
+      }
+
+      &:hover {
+        background-color: $medium-teal;
+        color: $white;
+        cursor: pointer;
+      }
+    }
+  }
+
+  // Buttons
+  .btn {
+    line-height: 1;
+    background: $gradient-main;
+    color: $white;
+    border: none;
+
+    &:active {
+      background-color: $dark-green;
+    }
+
+    &:hover {
+      background: linear-gradient(135deg, $medium-teal, $primary-green);
+    }
+  }
+
+  .btn-link {
+    background-color: transparent !important;
+    color: $medium-teal !important;
+    border: none;
+  }
+
+  // Tabs
+  .nav-tabs {
+    .nav-link {
+      &.active {
+        font-weight: bold;
+        color: $white;
+        background: $medium-teal;
+        border-radius: 5px 5px 0 0;
+        border: 1px solid $medium-teal;
+
+        &:hover {
+          color: $white;
+          background: $medium-teal;
+        }
+      }
+
+      &:hover {
+        color: $medium-teal;
+        background-color: $ultra-light-green;
+        border-color: $medium-teal;
+      }
+    }
+  }
+
+  .navbar-light .navbar-brand,
+  .welcome-message>span {
+    color: $white !important;
+  }
+
+  // Modal
+  .modal-header {
+    background: $gradient-main !important;
+    color: $white;
+  }
+
+  .modal-body {
+    background-color: $light-green !important;
+  }
+
+  .modal-footer {
+    background-color: $light-green !important;
+  }
+
+  // Tables
+  .table-header th {
+    background: $gradient-main !important;
+    color: $white;
+  }
+
+  .table-dark {
+    background-color: $dark-green !important;
+  }
+
+  .child-header {
+    text-align: left;
+    padding-right: 10px;
+    color: $white;
+    font-weight: 500;
+    background: $gradient-main;
+  }
+
+  .first-page .first-row td {
+    background-color: $ultra-light-green !important;
+  }
+
+  // Pagination
+  .page-item.active .page-link {
+    z-index: 3;
+    background: $gradient-main !important;
+    border-color: $medium-teal !important;
+    color: $white !important;
+  }
+
+  ngb-pagination .page-item.active .page-link {
+    background: $gradient-main !important;
+    border-color: $medium-teal !important;
+    color: $white !important;
+  }
+
+  // Custom elements
+  .custom-header {
+    background: $gradient-main;
+    color: $white;
+    cursor: pointer;
+  }
+
+  .filterIcon:hover {
+    background-color: $medium-teal;
+  }
+
+  td:hover {
+    color: $dark-green !important;
+    // background-color: azure;
+    // animation: wobble 0.8s ease-in-out;
+  }
+
+  // @keyframes wobble {
+  //   0% {
+  //     transform: translateX(0);
+  //   }
+
+  //   15% {
+  //     transform: translateX(-5px);
+  //   }
+
+  //   30% {
+  //     transform: translateX(5px);
+  //   }
+
+  //   45% {
+  //     transform: translateX(-5px);
+  //   }
+
+  //   60% {
+  //     transform: translateX(5px);
+  //   }
+
+  //   100% {
+  //     transform: translateX(0);
+  //   }
+  // }
+
+  // .custom-progress-chart {
+  //   background: conic-gradient($primary-green 0% calc(var(--percent) * 1%), $ultra-light-green calc(var(--percent) * 1%) 100%);
+  // }
+}

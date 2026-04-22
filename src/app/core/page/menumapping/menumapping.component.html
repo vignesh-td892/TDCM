@@ -1,0 +1,152 @@
+<app-page-wrapper title="MENU MAPPING" subtitle="Assign menus to roles and manage permissions">
+
+    <!-- Menu Mapping Table Card -->
+    <app-pro-card title="Menu Mapping" subtitle="View and manage menu role assignments" class="mb-3">
+
+        <!-- Filter and Search Bar -->
+        <div class="filter-controls" slot="header-actions">
+            <button class="btn btn-primary btn-sm" (click)="openAddMappingModal()" [disabled]="isLoading">
+                <span>+</span> New Menu Mapping
+            </button>
+
+            <select class="filter-select" [(ngModel)]="selectedRole" (change)="onRoleChange()">
+                <option value="">Select role</option>
+                <option *ngFor="let role of roles" [value]="role.id">{{ role.name }}</option>
+            </select>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search menu..." [(ngModel)]="searchText"
+                    (input)="onSearch(searchText)" />
+                <button class="btn-clear" (click)="clearFilters()" *ngIf="searchText || selectedRole">
+                    ✕
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading menu mappings...</p>
+        </div>
+
+        <!-- Mappings Table -->
+        <div class="table-wrapper" *ngIf="!isLoading">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width: 60px;">S.No</th>
+                        <th>Menu Name</th>
+                        <th>Module</th>
+                        <th>Role</th>
+                        <th style="width: 100px;">Status</th>
+                        <th style="width: 100px; text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Mapping Rows -->
+                    <tr *ngFor="let mapping of filteredMappings; let i = index" class="mapping-row">
+                        <td>{{ i + 1 }}</td>
+                        <td><strong>{{ mapping.menuName }}</strong></td>
+                        <td>{{ mapping.moduleName || 'Admin' }}</td>
+                        <td>{{ mapping.roleName }}</td>
+                        <td>
+                            <span class="badge" [class.active]="mapping.isActive !== false"
+                                [class.inactive]="mapping.isActive === false">
+                                {{ mapping.isActive !== false ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+                        <td class="action-cell">
+                            <button class="action-btn delete" title="Delete" (click)="deleteMapping(mapping.id)"
+                                [disabled]="isLoading">
+                                🗑
+                            </button>
+                        </td>
+                    </tr>
+
+                    <!-- Empty State -->
+                    <tr *ngIf="!filteredMappings || filteredMappings.length === 0">
+                        <td [attr.colspan]="6" class="text-center" style="padding: 40px 14px;">
+                            <p style="color: #6B7280; margin: 0;">No menu mappings found</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </app-pro-card>
+
+</app-page-wrapper>
+
+<!-- Modal Popup -->
+<div *ngIf="isModalOpen" class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+        <!-- Modal Header -->
+        <div class="modal-header">
+            <h2 class="modal-title">Menu Mapping</h2>
+            <button class="close-btn" (click)="closeModal()">✕</button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="modal-body">
+            <form [formGroup]="mappingForm" (ngSubmit)="saveMapping()">
+
+                <!-- Module Name -->
+                <div class="form-group">
+                    <label class="form-label">
+                        Module Name <span class="required">*</span>
+                    </label>
+                    <select class="form-input">
+                        <option value="">Select module</option>
+                        <option value="admin">Admin</option>
+                        <option value="manager">Manager</option>
+                        <option value="user">User</option>
+                    </select>
+                </div>
+
+                <!-- Role Selection -->
+                <div class="form-group">
+                    <label class="form-label">
+                        Role <span class="required">*</span>
+                    </label>
+                    <select class="form-input" formControlName="roleId"
+                        [class.error]="mappingForm.get('roleId')?.invalid && mappingForm.get('roleId')?.touched">
+                        <option value="">Select Role</option>
+                        <option *ngFor="let role of roles" [value]="role.id">{{ role.name }}</option>
+                    </select>
+                    <small class="error-text"
+                        *ngIf="mappingForm.get('roleId')?.invalid && mappingForm.get('roleId')?.touched">
+                        Role is required
+                    </small>
+                </div>
+
+                <!-- Menu Selection -->
+                <div class="form-group">
+                    <label class="form-label">
+                        Menu <span class="required">*</span>
+                    </label>
+                    <select class="form-input" formControlName="menuId"
+                        [class.error]="mappingForm.get('menuId')?.invalid && mappingForm.get('menuId')?.touched">
+                        <option value="">Select Menu</option>
+                        <option *ngFor="let menu of menus" [value]="menu.id">{{ menu.name }}</option>
+                    </select>
+                    <small class="error-text"
+                        *ngIf="mappingForm.get('menuId')?.invalid && mappingForm.get('menuId')?.touched">
+                        Menu is required
+                    </small>
+                </div>
+
+                <!-- Buttons -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" (click)="closeModal()" [disabled]="isLoading">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary" [disabled]="!mappingForm.valid || isLoading">
+                        {{ isLoading ? 'Saving...' : 'Save' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

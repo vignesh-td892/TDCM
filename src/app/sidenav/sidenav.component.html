@@ -1,0 +1,121 @@
+<!-- <div class="d-flex flex-column flex-shrink-0 p-3 bg-light Sidebar" *ngIf="showHeader">
+
+ 
+  <div class="d-flex align-items-center sidebar-header">
+    <img src="assets/images/logo.jpg"
+         [routerLink]="['/dashboard']"
+         alt="Logo"
+         class="navbar-logo">
+
+    <h5 class="navbar-brand fw-bold ms-3 mt-2">TD-CMS</h5>
+  </div>
+
+  <ul class="nav nav-pills flex-column sidebar-menu">
+
+    <li class="nav-item d-flex flex-column"
+        *ngFor="let item of sidebarItems; let i = index">
+
+   
+      <div class="nav-link menus d-flex align-items-center w-100"
+           [routerLink]="item.children?.length ? null : item.path"
+           routerLinkActive="active"
+           (click)="toggleSubmenu(i, $event)"
+           [class.active]="activeMenuIndex === i && selectedSubmenuIndex === -1">
+
+
+        <i [class]="item.icon + ' menu-icon'"
+           data-bs-toggle="tooltip"
+           [attr.title]="item.title"></i>
+
+    
+        <span class="parent-menu">
+          {{ item.label }}
+        </span>
+
+
+        <i *ngIf="item.children.length"
+           class="bi chevron-icon ms-auto"
+           [ngClass]="{
+             'bi-chevron-down': !item.isSubmenuVisible,
+             'bi-chevron-up': item.isSubmenuVisible
+           }">
+        </i>
+
+      </div>
+
+      <ul class="nav flex-column submenu"
+          [class.show]="item.isSubmenuVisible">
+
+        <li class="nav-item"
+            *ngFor="let submenu of item.children; let j = index">
+
+          <a class="nav-link submenu-link"
+             [routerLink]="submenu.path"
+             (click)="onSubmenuClick(i, j, $event)"
+             [class.active-submenu]="selectedParentIndex === i && selectedSubmenuIndex === j">
+
+            {{ submenu.label }}
+
+          </a>
+        </li>
+      </ul>
+
+    </li>
+  </ul>
+</div> -->
+<div class="Sidebar" *ngIf="showHeader">
+
+  <!-- Logo -->
+  <div class="sidebar-header d-flex align-items-center">
+    <h5 [routerLink]="['/dashboard']" class="brand-title ms-3">🏗 CMS</h5>
+  </div>
+
+  <!-- Menu -->
+  <ul class="sidebar-menu">
+
+    <li *ngFor="let item of sidebarItems; let i = index">
+
+      <!-- Parent -->
+      <div class="menu-item"
+           [routerLink]="item.children?.length ? null : item.path"
+           routerLinkActive="active"
+           (click)="toggleSubmenu(i, $event)">
+
+        <i [class]="item.icon + ' menu-icon'"></i>
+
+        <span class="menu-text">{{ item.label }}</span>
+
+        <i *ngIf="item.children.length"
+           class="bi ms-auto"
+           [ngClass]="{
+             'bi-chevron-down': !item.isSubmenuVisible,
+             'bi-chevron-up': item.isSubmenuVisible
+           }">
+        </i>
+      </div>
+
+      <!-- Submenu -->
+      <div class="submenu-card" *ngIf="item.isSubmenuVisible">
+        <a *ngFor="let sub of item.children"
+           [routerLink]="sub.path"
+           class="submenu-link"
+           routerLinkActive="active-sub">
+          {{ sub.label }}
+        </a>
+      </div>
+
+    </li>
+
+  </ul>
+  <div class="sidebar-profile-card mt-auto">
+  <div class="profile-info">
+    <img [src]="profileImageUrl" class="profile-avatar" alt="profile">
+
+    <div class="profile-text">
+      <div class="welcome-text">WELCOME</div>
+      <div class="profile-name">{{ usersName }}</div>
+      <div class="profile-role">{{ usersrole }}</div>
+    </div>
+  </div>
+</div>
+</div>

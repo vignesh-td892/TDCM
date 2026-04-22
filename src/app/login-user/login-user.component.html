@@ -1,0 +1,201 @@
+<!-- <div class="d-flex justify-content-center align-items-center min-vh-100 overflow-hidden">
+  <div class="card p-4 shadow-lg" style="max-width: 400px; width: 100%;">
+    <h2 class="text-center mb-4">Login</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input
+          type="text"
+          class="form-control"
+          id="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          [ngClass]="{'is-invalid': formControls['email'].invalid && formControls['email'].touched}"
+        />
+        <div *ngIf="formControls['email'].invalid && formControls['email'].touched" class="invalid-feedback">
+          <small *ngIf="formControls['email'].errors?.['required']">Email is required.</small>
+          <small *ngIf="formControls['email'].errors?.['email']">Invalid email format.</small>
+        </div>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          id="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          [ngClass]="{'is-invalid': formControls['password'].invalid && formControls['password'].touched}"
+        />
+        <div *ngIf="formControls['password'].invalid && formControls['password'].touched" class="invalid-feedback">
+          <small *ngIf="formControls['password'].errors?.['required']">Password is required.</small>
+          <small *ngIf="formControls['password'].errors?.['minlength']">Password must be at least 6 characters long.</small>
+        </div>
+      </div>
+
+      <div class="d-grid">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="loginForm.invalid"
+        >
+          Login
+        </button>
+      </div>
+    </form>
+
+    <div class="text-center mt-3">
+      <a href="#" class="text-decoration-none">Forgot password?</a>
+    </div>
+  </div>
+</div> -->
+
+<!-- <div class="background-overlay">
+  <div class="container-fluid d-flex justify-content-center align-items-center min-vh-100"
+    style="overflow: hidden; margin-left: 1%; margin-top: 0.2%;">
+    <div class="container position-relative mx-auto">
+      <div class="row h-100">
+        <div class="col-12 col-lg-6 d-flex align-items-center form-box login">
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <h1 class="text-left">Sign In</h1>
+
+            <div class="input-box ">
+              <input type="text" class="form-control" id="email" formControlName="email"
+                placeholder="Enter your Emp Id"
+                [ngClass]="{'is-invalid': formControls['email'].invalid && formControls['email'].touched}" />
+              <i class="bi bi-person-fill mt-3"   style="cursor: pointer; position: absolute; right: 10px; top: 50%; transform: translateY(-50%);"></i>
+            </div>
+
+             <div class="warn-txt">
+            <small class="warning" *ngIf="formControls['email'].invalid && formControls['email'].touched">User Name
+              is required.</small>
+            </div>
+
+            <div class="input-box mb-3 position-relative">
+              <input [type]="passwordFieldType" class="form-control" id="password" formControlName="password"
+                placeholder="Enter your password"
+                [ngClass]="{'is-invalid': formControls['password'].invalid && formControls['password'].touched}" />
+
+              <i class="bi" [ngClass]="passwordFieldType === 'password' ? 'bi-lock-fill' : 'bi-unlock-fill'"
+                (click)="togglePasswordVisibility()"
+                style="cursor: pointer; position: absolute; right: 10px; top: 50%; transform: translateY(-50%);">
+              </i>
+            </div>
+
+
+
+             <div class="warn-txt">
+            <small class="warning" *ngIf="formControls['password'].invalid && formControls['password'].touched">Password
+              is required.</small>
+            <small class="warning" *ngIf="formControls['password'].errors?.['minlength']">Password must be at least
+              6 characters
+              long.</small>
+            </div>
+
+            <div *ngIf="passwordErrorMessage" class="invalid-feedback">
+              <small>{{ passwordErrorMessage }}</small>
+            </div>
+            <span class="d-block text-start f-pass mb-2" (click)="forgetPassword()">Forget Password?</span>
+
+
+            <button type="submit" class="btn btn-primary  text-left submit-btn"
+            [ngStyle]="{ width: loading ? '50%' : '27%' }"
+            style="background-color: #381F59 !important; border-color: #381F59 !important; color: white !important; cursor: pointer !important;">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2 text-white" style="color: white !important;"></span>
+              {{ loading ? 'Logging in...' : 'Sign In' }}
+            </button>
+          </form>
+        </div>
+        <div class="col-12 col-lg-6 d-flex align-items-center justify-content-center toggle-box">
+          <div class="toggle-panel toggle-left text-center p-4">
+            <h1>TDCM</h1>
+            <p>Construction Management</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+
+<div class="login-container">
+  <div class="login-card">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="overlay"></div>
+
+      <div class="left-content">
+        <div class="logo">CMS</div>
+
+        <h1>
+          Build Better.<br>
+          <span>Manage Smarter</span>
+        </h1>
+
+        <p class="desc">
+          Streamline your projects, teams, and tasks all in one platform.
+        </p>
+
+        <ul class="features">
+          <li><span class="icon blue"></span> Real-time Insights</li>
+          <li><span class="icon purple"></span> Team Collaboration</li>
+          <li><span class="icon green"></span> Secure & Reliable</li>
+          <li><span class="icon orange"></span> Smart Reports</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <div class="form-box">
+
+        <h2>Welcome Back! 👋</h2>
+        <p class="sub">Sign in to continue to your account</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+          <!-- USER ID -->
+          <div class="input-group">
+            <input type="text" formControlName="email" placeholder="User ID">
+          </div>
+
+          <small *ngIf="formControls['email'].invalid && formControls['email'].touched">
+            User ID is required
+          </small>
+
+          <!-- PASSWORD -->
+          <div class="input-group">
+            <input [type]="passwordFieldType" formControlName="password" placeholder="Password">
+            <span (click)="togglePasswordVisibility()">
+              <i class="bi" [ngClass]="passwordFieldType === 'password' ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </span>
+          </div>
+
+          <small *ngIf="formControls['password'].invalid && formControls['password'].touched">
+            Password is required
+          </small>
+
+          <!-- OPTIONS -->
+          <div class="options">
+            <label>
+              <input type="checkbox"> Remember me
+            </label>
+            <a (click)="forgetPassword()">Forgot Password?</a>
+          </div>
+
+          <!-- BUTTON -->
+          <button type="submit" class="login-btn">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+            {{ loading ? 'Signing in...' : 'Sign In →' }}
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,57 @@
+.footer {
+  background-color: #D8B9FF; /* Light purple background for the footer */
+  color: #6A48A4; /* Dark purple text color */
+  padding: 0 0;
+  position: fixed;
+  width: 100%;
+  height: 25px !important;
+  bottom: 0px;
+  left: 0;
+  text-align: center;
+  font-size: 14px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s ease; /* Smooth transition for background color */
+  animation: fadeInUp 0.5s ease-out; /* Fade-in effect when footer appears */
+  z-index: 99999;
+}
+
+/* Styling for text inside the footer */
+p {
+  margin-top: 0px;
+  // margin-bottom: 3px;
+  // color: #6A48A4; /* Dark purple text for footer paragraphs */
+  font-weight: 600;
+  transition: color 0.3s ease; /* Smooth transition for text color */
+}
+
+.footer:hover {
+  background-color: #E3C9FF; /* Lighter purple on hover */
+}
+
+a {
+  // margin-top: 10px !important;
+  // color: #6A48A4; /* Dark purple color for links */
+  text-decoration: none;
+  transition: color 0.3s ease; /* Smooth transition for link color */
+}
+
+a:hover {
+  // color: #381F59; /* Darker purple color for links on hover */
+  text-decoration: underline; /* Underline on hover */
+  // animation: bounceIn 0.2s ease-out; /* Bounce effect on link hover */
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.5); }
+  60% { opacity: 1; transform: scale(1.1); }
+  100% { transform: scale(1); }
+}

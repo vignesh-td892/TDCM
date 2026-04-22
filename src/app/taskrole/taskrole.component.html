@@ -1,0 +1,182 @@
+
+   <div class="row">
+    <div class="mt-5 text-end me-3">
+      <h5 class="card-title pull-left fw-bold">Role Assignment</h5>
+    </div>
+    </div>
+    <div class="container mt-4">
+      <div class="card shadow-sm">
+        <div class="card-body" >
+          <div class="row">
+            <div class="col-md-4 d-flex align-items-center mt-3" *ngIf="isSuperAdmin">
+              <label for="department" class=" me-2 font-weight-bold fw-bold">Project:</label>
+              <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+                <option value="undefined" selected>Select Project</option>
+                <option *ngFor="let option of projects" [value]="option.projectNumber">{{ option.projectName }}</option>
+              </select>
+            </div>
+            <div *ngIf="!isSuperAdmin" class="dis-ruby">
+              <label for="department" class=" mb-0 me-2 fw-bold">Project:</label>
+              <input class="form-control mt-3 wd-30" [(ngModel)]="selectedProject" [readonly]="true" />
+            </div>
+
+
+            <div class="col-md-4 mt-3 row-align">
+              <label for="employeeType" class=" mb-0 me-2 fw-bold">Employee Type:</label>
+
+              <div *ngFor="let employeeType of employeeTypes" class="d-flex align-items-center form-align">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" [(ngModel)]="employeeType.selected"  (change)="onEmployeeTypeChange(employeeType)"
+                    [value]="employeeType.id" [id]="'employeeType' + employeeType.id" [disabled]="employeeType.disabled">
+                  <label class="form-check-label" [for]="'employeeType' + employeeType.id">
+                    {{ employeeType.name }}
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <!-- <ul class="nav nav-tabs">
+
+              <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" (click)="changeTab('unassigned')" href="#unassigned">Unassigned</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " data-bs-toggle="tab" (click)="changeTab('assigned')" href="#assigned">Assigned</a>
+              </li>
+            </ul> -->
+
+              <div class="assign-btn">
+                <button class="btn font-size" (click)="processSelected()"  [disabled]="!isEmployeeTypeSelected || !isEmployeeSelected"> {{ currentTab === 'assigned' ? 'UnAssign Role' : 'Assign' }}</button>
+              </div>
+            <!-- </div> -->
+
+
+            <div class="tab-content p-3">
+              <div class="tab-pane fade show active" id="assigned">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-bold">Count : {{ filteredEmployees.length }}</span>
+                  <input type="text" class="form-control w-25" placeholder="Search ..." [(ngModel)]="searchQuery">
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-bordered custom-header">
+                    <thead class="bg-light ">
+                      <tr class="custom-header">
+                        <th>
+                          <input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()">
+                        </th>
+                        <!-- <th (click)="sortData('sno')">S.No<span *ngIf="sortColumn === 'sno'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th> -->
+                        <th (click)="sortData('personNumberTdc')">Emp ID<span *ngIf="sortColumn === 'personNumberTdc'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                        <th (click)="sortData('name')">Emp Name<span *ngIf="sortColumn === 'name'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                        <th (click)="sortData('positionEmd')">Position<span *ngIf="sortColumn === 'positionEmd'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                        <th (click)="sortData('gradeManpower')">Department<span *ngIf="sortColumn === 'gradeManpower'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                        <th (click)="sortData('category')">Category<span *ngIf="sortColumn === 'category'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                        <th (click)="sortData('type')">Type<span *ngIf="sortColumn === 'type'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                        <!-- <th (click)="sortData('roleName')">Role Assigned<span *ngIf="sortColumn === 'roleName'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                         <th (click)="sortData('roleName')">Role Assigned Date<span *ngIf="sortColumn === 'roleName'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let emp of paginatedEmployees(); let i = index">
+                        <td>
+                          <input type="checkbox" [(ngModel)]="emp.selected" (change)="checkSelection()">
+                        </td>
+                        <!-- <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td> -->
+                        <td>{{ emp.personNumberTdc }}</td>
+                        <td>{{ emp.name }}</td>
+                        <td>{{ emp.positionEmd }}</td>
+                        <td>{{ emp.departmentManpower }}</td>
+                        <td>{{emp.category}}</td>
+                        <td>{{emp.type}}</td>
+                        <!-- <td>{{ emp.assignedTo }}</td>
+                        <td>{{emp.assignedAt | date :'dd-MM-yyyy'}}</td> -->
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p *ngIf="filteredEmployees.length == 0">No Assigned employees.</p>
+                </div>
+
+              </div>
+
+              <div class="tab-pane fade" id="unassigned">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-bold">Count: {{ filteredEmployees.length }}</span>
+                  <input type="text" class="form-control w-25" placeholder="Search ..." [(ngModel)]="searchQuery">
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-bordered">
+                    <thead class="bg-light">
+                      <tr>
+                        <th>
+                          <input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()">
+                        </th>
+
+                        <th (click)="sortData('personNumberTdc')">Emp ID<span *ngIf="sortColumn === 'personNumberTdc'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                        <th (click)="sortData('name')">Name<span *ngIf="sortColumn === 'name'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                        <th (click)="sortData('positionEmd')">Position<span *ngIf="sortColumn === 'positionEmd'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                        <th (click)="sortData('gradeManpower')">Grade Man power<span *ngIf="sortColumn === 'gradeManpower'">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let emp of paginatedEmployees(); let i = index">
+                        <td>
+                          <input type="checkbox" [(ngModel)]="emp.selected" (change)="checkSelection()">
+                        </td>
+                        <!-- <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td> -->
+                        <td>{{ emp.personNumberTdc }}</td>
+                        <td>{{ emp.name }}</td>
+                        <td>{{ emp.positionEmd }}</td>
+                        <td>{{ emp.gradeManpower }}</td>
+
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p *ngIf="filteredEmployees.length == 0">No unassigned employees.</p>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

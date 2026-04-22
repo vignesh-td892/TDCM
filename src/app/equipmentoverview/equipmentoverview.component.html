@@ -1,0 +1,189 @@
+<div class="container mt-5">
+  <ng-container *ngIf="isPDLogin && showFirstTable">
+    <div class="row">
+      <div class="col-12">
+        <h5 class="fw-bold">Equipments Overview</h5>
+      </div>
+      <div class="col-md-4 d-flex flex-column  mt-3">
+        <label for="project" class=" me-2 font-weight-bold fw-bold">Project:</label>
+        <select class="form-select" [(ngModel)]="selectedPjtId" id="project" (change)="switchPjt()">
+          <option value="undefined" selected>Select Project</option>
+          <option *ngFor="let option of projectList" [value]="option.projectNumber">{{ option.projectName }}</option>
+        </select>
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="projectNumber">
+    <h5 class="fw-bold" *ngIf="!isPDLogin">Equipments Overview</h5>
+    <div *ngIf="showFirstTable" class="mt-3">
+      <div class="d-flex justify-content-between">
+        <p><strong>Count : </strong>{{ filteredStatusData.length }}</p>
+
+        <div class="d-flex justify-content-end">
+          <input type="text" class="form-control w-100" placeholder="Search ..." [(ngModel)]="searchQuery"
+            (keyup)="filterActivities()">
+          <i class="bi bi-funnel ms-2 iconfilter" (click)="toggleFilter('asset')"></i>
+        </div>
+      </div>
+      <div class="table-responsive mt-2">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <th *ngFor="let header of columnHeaders;let i = index " (click)="sortData(header)">
+                {{header}}
+                <span *ngIf="sortColumn === header">
+                  <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection === 'asc',
+                  'bi bi-caret-down-fill': sortDirection === 'desc'
+                }"></i>
+                </span>
+                <input *ngIf="displayFilterAsset" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters[header]" (keyup)="applyFilter()" (keydown)="applyFilter()"
+                  (focus)="isFiltering = true" (blur)="isFiltering = false" placeholder="Filter">
+
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let asset of paginatedData; index as i" (click)="showActivityTable(asset.assetNo)" style="cursor: pointer;">
+              <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+              <td>{{ asset.assetNo }}</td>
+              <td>
+                {{asset.assetDesc}}
+                  <!-- {{ asset.assetDesc | slice : 0 : (truncatedAssetRow[i] ? asset.assetDesc.length : truncateLimit) }}
+                <span *ngIf="!truncatedAssetRow[i] && asset.assetDesc.length > truncateLimit">...</span>
+                <span *ngIf="asset.assetDesc.length > truncateLimit" style="cursor: pointer" class="text-primary"
+                  (click)="truncatedAssetRow[i] = !truncatedAssetRow[i];">
+                  {{ truncatedAssetRow[i] ? 'Show Less' : 'Read More' }}
+                </span> -->
+              </td>
+              <td>{{ asset.type }}</td>
+              <td>{{ asset.agencyName }}</td>
+              <td>{{ asset.equipmentType }}</td>
+              <td>{{ asset.vehicleNo }}</td>
+              <td>{{ asset.operatorName }}</td>
+              <td>{{ asset.deployedDate |date : 'dd MMM yyyy' }} </td>
+              <td>{{ asset.deployedDuration }}</td>
+              <td>{{ asset.totalWorkingHours }}</td>
+              <td>{{ asset.totalIdleHours }}</td>
+              <td>{{ asset.breadDownHours }}</td>
+            </tr>
+            <tr *ngIf="paginatedData.length > 0" class="table-secondary fw-bold">
+              <td colspan="8">Total</td>
+              <td>{{ getTotal('deployedDuration') }}</td>
+              <td>{{ getTotal('totalWorkingHours') }}</td>
+              <td>{{ getTotal('totalIdleHours') }}</td>
+              <td>{{ getTotal('breadDownHours') }}</td>
+            </tr>
+            <tr *ngIf="paginatedData.length === 0" class="">
+              <td class="text-center" colspan="9">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-start align-items-center " *ngIf="filteredStatusData.length > 0">
+        <div class="d-flex align-items-center">
+          <label for="pageSize" class="mt-2 mb-0">Show</label>
+          <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+            (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+          <button class="btn btn-outline-secondary" (click)="prevPage()"
+            [disabled]="currentPage === 1">Previous</button>
+          <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+          <button class="btn btn-outline-secondary" (click)="nextPage()"
+            [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drill Table -->
+    <div *ngIf="!showFirstTable" class="mt-3">
+      <div class="d-flex justify-content-between">
+
+        <p class=""><strong>Count : </strong>{{ filteredStatusData1.length }}</p>
+
+        <div class="d-flex">
+          <button class="btn btn-primary mt-1" (click)="goBack()">Back</button>
+          <i class="bi bi-funnel ms-2 iconfilter" (click)="toggleFilter('activity')"></i>
+        </div>
+      </div>
+      <div class="table-responsive mt-2">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th *ngFor="let header of secondHeaders;let i = index " (click)="sortData2(header)">
+                {{ header }}
+                <span *ngIf="sortColumn2 === header">
+                  <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection2 === 'asc',
+                  'bi bi-caret-down-fill': sortDirection2 === 'desc'
+                }"></i>
+                </span>
+                <input *ngIf="displayFilterActivity" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filtersStatus[header]" (keyup)="applyStatusFilter()" (keydown)="applyStatusFilter()"
+                  (focus)="isFiltering = true" (blur)="isFiltering = false" placeholder="Filter">
+
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let activity of paginatedData1; index as i">
+              <td>{{ activity.siteEngineerName }}</td>
+              <td>{{ activity.date | date : 'dd MMM yyyy' }}</td>
+              <td>{{ activity.activityId }}</td>
+              <td>
+                <!-- {{ activity.activityDescription }} -->
+
+                {{ activity.activityDescription | slice : 0 : (truncatedActRow[i] ? activity?.activityDescription.length : truncateLimit) }}
+                <span *ngIf="!truncatedActRow[i] && activity?.activityDescription.length > truncateLimit">...</span>
+                <span *ngIf="activity?.activityDescription.length > truncateLimit" style="cursor: pointer" class="text-primary"
+                  (click)="truncatedActRow[i] = !truncatedActRow[i];">
+                  {{ truncatedActRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+              </td>
+              <td>{{ activity.shiftStart }}</td>
+              <td>{{ activity.shiftEnd }}</td>
+              <td>{{ activity.idleTime }}</td>
+              <td>{{ activity.breakDownTime }}</td>
+              <td>{{ activity.workedHours }}</td>
+              <td>{{ activity.overTimeHours }}</td>
+              <td>{{ activity.totalWorkHours }}</td>
+            </tr>
+            <tr *ngIf="paginatedData1.length > 0" class="table-secondary fw-bold">
+              <td colspan="8">Total</td>
+              <td>{{ getTotal2('workedHours') }}</td>
+              <td>{{ getTotal2('overTimeHours') }}</td>
+              <td>{{ getTotal2('totalWorkHours') }}</td>
+            </tr>
+            <tr *ngIf="paginatedData1.length === 0" class="">
+              <td class="text-center" colspan="9">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-start align-items-center " *ngIf="filteredStatusData1.length > 0">
+        <div class="d-flex align-items-center">
+          <label for="pageSize" class="mt-2 mb-0">Show</label>
+          <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+            (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+          <button class="btn btn-outline-secondary" (click)="prevPage()"
+            [disabled]="currentPage === 1">Previous</button>
+          <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+          <button class="btn btn-outline-secondary" (click)="nextPage()"
+            [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+      </div>
+    </div>
+
+  </ng-container>
+</div>

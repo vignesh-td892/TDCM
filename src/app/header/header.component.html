@@ -1,0 +1,108 @@
+<header *ngIf="showHeader">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light w-100 header">
+
+    <h2 *ngIf="pageTitle" class="page-title">{{ pageTitle }}</h2>
+    <div class="container-fluid">
+      <!-- Center & Right Section: Collapsible on smaller screens -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <div class="d-flex align-items-center ms-auto">
+
+          <!-- Notification Icon with Dropdown -->
+          <div class="dropdown position-relative me-2" *ngIf="userRole !== 'Super Admin'">
+            <button class="btn bell-btn dropdown-toggle" id="notificationDropdown" data-bs-toggle="dropdown"
+              (click)="handleNotificationClick()">
+
+              <i class="bi bi-bell-fill bell-icon"></i>
+            </button>
+
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              {{ resCount ? resCount : 0 }}
+            </span>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item">Notification 1</a></li>
+              <li><a class="dropdown-item">Notification 2</a></li>
+              <li><a class="dropdown-item">Notification 3</a></li>
+            </ul>
+          </div>
+
+          <div class="dropdown ms-3 profile-dropdown">
+            <button class="btn icon-btn" type="button" id="profileDropdown" data-bs-toggle="dropdown"
+              aria-expanded="false">
+
+              <img [src]="profileImageUrl" class="profile-img-small" alt="profile">
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+
+              <!-- Upload photo -->
+              <li class="px-3 py-2">
+                <label class="upload-photo">
+                  <input type="file" (change)="onFileSelected($event)" hidden>
+                  <i class="bi bi-camera"></i> Change Photo
+                </label>
+              </li>
+
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+
+              <li>
+                <button class="dropdown-item" (click)="openProfileModal(profileModal)">
+                  <i class="bi bi-person-circle"></i> My Profile
+                </button>
+                <button class="dropdown-item" (click)="resetPassword()">
+                  <i class="bi bi-key"></i> Change Password
+                </button>
+                <button class="dropdown-item text-danger" (click)="logout()">
+                  <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+              </li>
+
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<ng-template #profileModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">My Profile</h5>
+    <button type="button" class="btn" aria-label="Close" (click)="modal.dismiss()">X</button>
+  </div>
+  <div class="modal-body justify-content-center align-items-center">
+    <div class="mb-3 d-flex">
+      <label for="profileId" class=" text-start w-25 fw-bold ">Emp Id : </label>
+      <label id="profileId" class="">{{ id }}</label>
+    </div>
+    <div class="mb-3 d-flex ">
+      <label for="profileName" class=" text-start w-25 fw-bold">Emp Name : </label>
+      <label id="profileName" class=" ">{{ userName }}</label>
+    </div>
+    <div class="mb-3 d-flex">
+      <label for="profileRole" class=" text-start w-25 fw-bold ">Role : </label>
+      <label id="profileRole" class="">{{ role }}</label>
+    </div>
+    <div class="mb-3 d-flex">
+      <label for="profileRole" class="text-start w-25 fw-bold">Project Id : </label>
+      <label id="profileRole" class="">{{ projectNumber }}</label>
+    </div>
+    <div class="mb-3 d-flex">
+      <label for="profileRole" class=" text-start w-25 fw-bold ">Project Name : </label>
+      <label id="profileRole" class=" ">{{ projectName }}</label>
+    </div>
+  </div>
+
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Close</button>
+  </div>
+</ng-template>

@@ -1,0 +1,644 @@
+<div class="timesheet-wrapper mt-5">
+    <div class="d-flex justify-content-between">
+        <h5 class="fw-bold mb-0">Attendance Sheet</h5>
+     
+        <div>
+            <div class=" d-flex align-items-center float-right"
+                *ngIf="!isFinalizeRegAttandance && !(currentTab === 'ot') && !isResourcePlanner">
+                <button class="btn modern-btn d-flex align-items-center justify-content-between"
+                    ngbTooltip="Finalize Regualr Hrs" [disabled]="actualSourceData.length === 0"
+                    (click)="isFinalize('overallRegular')">
+                    Finalize Regular Timesheet
+                </button>
+                <!-- <button class="btn btn-success" (click)="downloadRegularExcel()">
+  Download Regular Timesheet (Excel)
+</button> -->
+   <button class="btn btn-success" (click)="getallrecords()"     [disabled]="!costByYear || !costByMonth">Download TimeSheet</button>
+                <!-- <button class="btn btn-primary btn-2 createBtn d-flex align-items-center justify-content-between mt-4"
+                ngbTooltip="Finalize Regualr Hrs" [disabled]="actualSourceData.length === 0 || !isPreviousMonth"
+                (click)="isFinalize('overallRegular')">
+                Finalize Regular Hrs
+            </button> -->
+            </div>
+            <div class="d-flex align-items-center float-right"
+                *ngIf="!isFinalizeAttandance && !(currentTab === 'regular') && !isResourcePlanner">
+                <button class="btn modern-btn d-flex align-items-center justify-content-between"
+                    ngbTooltip="Finalize OT Hours" [disabled]="editMode || actualSourceData.length === 0"
+                    (click)="isFinalize('overall')">
+                    Finalize OT Hrs
+                </button>
+              <!-- <button class="btn modern-btn ms-2"
+        (click)="downloadOtExcel()"
+      >
+  Download OT Hrs (Excel)
+</button> -->
+
+                <!-- <button class="btn btn-primary btn-2 createBtn d-flex align-items-center justify-content-between mt-4"
+                ngbTooltip="Finalize OT Hours"
+                [disabled]="editMode || actualSourceData.length === 0 || !isPreviousMonth"
+                (click)="isFinalize('overall')">
+                Finalize OT Hrs
+            </button> -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Tab Navigation -->
+    <ul class="nav nav-tabs position-relative mt-3">
+        <li class="nav-item">
+            <!-- here -->
+            <a class="nav-link" [class.active]="currentTab == 'regular'" (click)="tabChange('regular')">
+                Regular Timesheet
+                <span *ngIf="filteredSourceData.length">
+                    <i class="bi bi-exclamation-circle-fill text-danger" style="font-size: 0.9rem;"
+                        *ngIf="!isFinalizeRegAttandance" ngbTooltip="Approval Pending"></i>
+                    <i class="bi bi-check-circle-fill" style="font-size: 0.9rem;" *ngIf="isFinalizeRegAttandance"
+                        ngbTooltip="Approval Done"></i>
+                </span>
+            </a>
+        </li>
+        <li class="nav-item ">
+            <a class="nav-link ml-3" [class.active]="currentTab == 'ot'" (click)="tabChange('ot')">
+                OT Hours
+                <span *ngIf="filteredSourceData.length">
+                    <i class="bi bi-exclamation-circle-fill text-danger" style="font-size: 0.9rem;"
+                        *ngIf="!isFinalizeAttandance" ngbTooltip="Approval Pending"></i>
+                    <i class="bi bi-check-circle-fill" style="font-size: 0.9rem;" *ngIf="isFinalizeAttandance"
+                        ngbTooltip="Approval Done"></i>
+                </span>
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="mt-3 position-relative">
+
+        <div class="project-bar-container">
+            <!-- Title -->
+            <div class="d-flex justify-content-between align-items-center">
+                <h3 class="title">Overall Project {{currentTab ==='regular' ? 'Regular' : 'OT'}} Cost</h3>
+                <div class="finalize-btn d-flex gap-1 justify-content-end">
+
+                    <div>
+
+                        <select class="styled-select" [(ngModel)]="costByYear" (ngModelChange)="switchYear()">
+                            <option value="" disabled selected>Select Year</option>
+                            <option [value]="data" *ngFor="let data of yearCollection">{{data}}</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <select class="styled-select" [(ngModel)]="costByMonth" (ngModelChange)="swtichPjt()"  (change)="onMonthYearChange()">
+                            <option value="" disabled selected>Select Month</option>
+                            <option [value]="data.monthCode" *ngFor="let data of filterMonthCollection">
+                                {{data?.monthName}}
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="bar-wrapper mt-3">
+                <!-- <div *ngFor="let project of projectData" class="bar-segment"
+                    [ngStyle]="{'width.%': project.percentage,'background-color': project.color}"
+                    (mouseenter)="showTooltip($event, project)" (mousemove)="moveTooltip($event)"
+                    (mouseleave)="hideTooltip()">
+                </div> -->
+                <div *ngFor="let project of projectData" class="bar-segment" style="border-radius: 10px !important;"
+                    [ngStyle]="{'width.%': project.percentage,'background-color': project.color}"
+                    (click)="loadPjtDatabyClick(project.projectId)"
+                    [ngbTooltip]="project.projectName + ' - SAR ' + project.amount.toFixed(2)" [ngbTooltip]="tooltipTpl"
+                    placement="top" container="body">
+                    <!-- [ngbTooltip]="project.projectName + ' - SAR ' + project.amount.toFixed(2)" -->
+
+                    <ng-template #tooltipTpl>
+                        <div class="text-start">
+                            <div><strong>{{ project.projectName }}</strong></div>
+                            <div>SAR {{ project.amount | number:'1.2-2' }} ({{ project.percentage | number:'1.2-2' }}%)
+                            </div>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+
+            <!-- <div class="total-cost">Total Regular Cost : <span class="cost-value">SAR {{totalCost | number}}</span>
+            </div> -->
+            <div class="total-cost">
+  Total {{ currentTab === 'regular' ? 'Regular' : 'OT' }} Cost :
+  <span class="cost-value">SAR {{ totalCost | number }}</span>
+</div>
+            <!-- Legend -->
+            <div class="legend">
+
+                <div class="legend-item" *ngFor="let project of projectData">
+                    <span class="legend-color" [ngStyle]="{ 'background-color': project.color }"></span>
+                    <div class="legend-text">
+                        <span class="name">{{ project.projectName }}</span>
+                        <span class="details">
+                            SAR {{ project.amount | number }} ({{
+                            project.percentage ? project.percentage.toFixed(1) : 0
+                            }}%)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Tooltip -->
+        <!-- <div class="tooltip" *ngIf="tooltip.visible" [ngStyle]="{ top: tooltip.y + 'px', left: tooltip.x + 'px' }">
+            <div class="tooltip-header">{{ tooltip.data?.name }}</div>
+            <div class="tooltip-line">
+                <span>Amount:</span>
+                <strong>SAR {{ tooltip.data?.amount | number }}</strong>
+            </div>
+            <div class="tooltip-line">
+                <span>Share:</span>
+                <strong>{{ tooltip.data?.percentage.toFixed(1) }}%</strong>
+            </div>
+        </div> -->
+    </div>
+
+    <div class="row g-3 mt-2">
+        <div class="col-lg-3 col-md-6 col-12">
+            <label class="styled-label">Project</label>
+            <select class="styled-select" [(ngModel)]="selectedProject" (ngModelChange)="swtichPjt()">
+                <option value="" disabled selected>Select Project</option>
+                <option [value]="data.projectNumber" *ngFor="let data of projectList">{{data?.projectName}}</option>
+            </select>
+        </div>
+        <!-- <div class="col-lg-3 col-md-6 col-12">
+            <label class="styled-label" [ngStyle]="{'opacity' : !selectedProject ? '0.5' : '1' }">Month</label>
+            <select class="styled-select" [(ngModel)]="selectedMonth" [disabled]="!selectedProject"
+                [ngStyle]="{'opacity' : !selectedProject ? '0.5' : '1' }" (ngModelChange)="swtichPjt()">
+                <option value="" disabled selected>Select Month</option>
+                <option [value]="data.monthCode" *ngFor="let data of monthCollection">{{data?.monthName}}</option>
+            </select>
+        </div>
+        <div class="col-lg-3 col-md-6 col-12">
+            <label class="styled-label" [ngStyle]="{'opacity' : !selectedMonth ? '0.5' : '1' }">Year</label>
+            <select class="styled-select" [(ngModel)]="selectedYear" [disabled]="!selectedMonth"
+                [ngStyle]="{'opacity' : !selectedMonth ? '0.5' : '1' }" (ngModelChange)="swtichPjt()">
+                <option value="" disabled selected>Select Year</option>
+                <option [value]="data" *ngFor="let data of yearCollection">{{data}}</option>
+            </select>
+        </div> -->
+        <!-- <div class="col-lg-3 col-md-6 col-12 d-flex align-items-center "
+            *ngIf="!isFinalizeAttandance && !(currentTab === 'regular')">
+            <button class="btn btn-primary btn-2 createBtn d-flex align-items-center justify-content-between mt-4"
+                ngbTooltip="Finalize OT Hours" [disabled]="editMode || actualSourceData.length === 0 "
+                (click)="isFinalize('overall')">
+                Finalize OT Hrs
+            </button>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-12 d-flex align-items-center "
+            *ngIf="!isFinalizeRegAttandance && !(currentTab === 'ot')">
+            <button class="btn btn-primary btn-2 createBtn d-flex align-items-center justify-content-between mt-4"
+                ngbTooltip="Finalize Regualr Hrs" [disabled]="actualSourceData.length === 0"
+                (click)="isFinalize('overallRegular')">
+                Finalize Regular Hrs
+            </button>
+           
+        </div> -->
+    </div>
+
+    <ul class="nav nav-tabs type-tabs mt-5" *ngIf="currentTab === 'regular'">
+        <li class="nav-item" *ngFor="let tab of typeTabs">
+            <a class="nav-link" [class.active]="selectedType === tab.value" (click)="setTypeTab(tab.value)">
+                {{ tab.label }}
+            </a>
+        </li>
+    </ul>
+
+    <div *ngIf="isFinalizeAttandance && (currentTab === 'ot')" class="alert alert-warning mt-2 col-12 p-2">
+        OT Hours is finalized. Editing is not allowed.
+    </div>
+    <div *ngIf="isFinalizeRegAttandance && (currentTab === 'regular')" class="alert alert-warning mt-2 col-12 p-2">
+        Regular Hours is finalized. Editing is not allowed.
+    </div>
+
+    <div *ngIf="!isPmOtApproved && (currentTab === 'ot')" class="alert alert-warning mt-2 col-12 p-2">
+        Project Manager approval is required to proceed with OT approval.
+    </div>
+    <div *ngIf="!isPmRegularApproved && (currentTab === 'regular')" class="alert alert-warning mt-2 col-12 p-2">
+        Project Manager approval is required to proceed with Regular Hours approval.
+    </div>
+
+
+    <!-- Requiment changed as from data and to data  -->
+    <!-- <div *ngIf="!isPreviousMonth && actualSourceData.length" class="alert alert-warning mt-2 col-12 p-2">
+        Finalization for the current month is not allowed.
+    </div> -->
+
+    <div class="row mt-3" *ngIf="currentTab === 'ot'">
+        <!-- <div class="col-md-6 col-12 mb-3">
+            <div class="main-chart-container">
+                <h3 class="title-border">Approved OT Hours (Vs) Actual OT Hours</h3>
+                <div class="main-chart-content">
+                    <ng-container *ngIf="otHoursChart?.series?.length; else noOtHrsFound">
+                        <apx-chart [series]="otHoursChart.series" [chart]="otHoursChart.chart"
+                            [colors]="otHoursChart.colors" [plotOptions]="otHoursChart.plotOptions"
+                            [legend]="otHoursChart.legend" [labels]="otHoursChart.labels"
+                            [responsive]="otHoursChart.responsive"></apx-chart>
+                    </ng-container>
+                    <ng-template #noOtHrsFound>
+                        <div class="no-record-container">
+                            <i class="bi bi-exclamation-circle"></i>
+                            <h3>No data to display chart</h3>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div> -->
+        <!-- <div class="col-md-6 col-12 mb-3">
+            <div class="main-chart-container">
+                <h3 class="title-border">Actual OT Amount (Vs) Approved OT Amount</h3>
+                <div class="main-chart-content">
+                    <ng-container *ngIf="otAmountChart?.series?.length; else noOtAmoutFound">
+                        <apx-chart [series]="otAmountChart.series" [chart]="otAmountChart.chart"
+                            [colors]="otAmountChart.colors" [plotOptions]="otAmountChart.plotOptions"
+                            [legend]="otAmountChart.legend" [labels]="otAmountChart.labels"
+                            [responsive]="otAmountChart.responsive"></apx-chart>
+                    </ng-container>
+                    <ng-template #noOtAmoutFound>
+                        <div class="no-record-container">
+                            <i class="bi bi-exclamation-circle"></i>
+                            <h3>No data to display chart</h3>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div> -->
+        <div class="col-md-6 col-12 mb-3" *ngIf="isPmOtApproved">
+            <div class="main-chart-container">
+                <h3 class="title-border">Actual OT Amount (Vs) Approved OT Amount</h3>
+                <div class="main-chart-content">
+                    <ng-container *ngIf="updateOtAmountChart?.series?.length; else noAmt">
+                        <!-- <apx-chart [series]="updateOtAmountChart.series" [chart]="updateOtAmountChart.chart"
+                            [colors]="updateOtAmountChart.colors" [plotOptions]="updateOtAmountChart.plotOptions"
+                            [legend]="updateOtAmountChart.legend" [labels]="updateOtAmountChart.labels"
+                            [responsive]="updateOtAmountChart.responsive"></apx-chart> -->
+                            <apx-chart 
+  [series]="updateOtAmountChart.series"
+  [chart]="updateOtAmountChart.chart"
+  [colors]="updateOtAmountChart.colors"
+  [plotOptions]="updateOtAmountChart.plotOptions"
+  [xaxis]="updateOtAmountChart.xaxis"  
+  [dataLabels]="updateOtAmountChart.dataLabels"
+  [tooltip]="updateOtAmountChart.tooltip"
+  [legend]="updateOtAmountChart.legend"
+  [responsive]="updateOtAmountChart.responsive">
+</apx-chart>
+                    </ng-container>
+                    <ng-template #noAmt>
+                        <div class="no-record-container">
+                            <i class="bi bi-exclamation-circle"></i>
+                            <h3>No data to display chart</h3>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ul class="nav nav-tabs type-tabs mt-3" *ngIf="currentTab === 'ot'">
+        <li class="nav-item" *ngFor="let tab of otTypeTabs">
+            <a class="nav-link" [class.active]="selectedOtType === tab.value" (click)="setOtTypeTab(tab.value)">
+                {{ tab.label }}
+            </a>
+        </li>
+    </ul>
+    <!-- <ng-container *ngIf="selectedProject && selectedMonth && selectedYear ; else noRecord"> -->
+
+    <div class="mb-3">
+        <ng-container *ngIf="currentTab == 'regular'">
+            <div id="myRepeater" class="mt-3">
+                <div class="repeater-header ">
+                    <p class="mb-0"> <strong> Count : {{regularCount.length}}</strong></p>
+                    <div class="d-flex gap-2 justify-content-end align-items-center">
+                        <input type="text" placeholder="Search..." class="search-input" [(ngModel)]="searchQuery"
+                            (input)="searchEmployee()" />
+                        <i class="bi bi-funnel fs-5 iconfilter" style="cursor: pointer;"
+                            [class.lock-filter]="actualSourceData.length === 0" (click)="toggleSearch()"></i>
+                    </div>
+                </div>
+                <div class="repeater-viewport modern-table" #tableRef  [ngClass]="{'full-table-export': isExporting}">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th style="height: 40px;"
+                                    [class.text-center]="header === 'Action' || header === 'Status'"
+                                    *ngFor="let header of tableHeaders2" (click)="sortData(header)">
+                                    {{header}}
+                                    <span *ngIf="sortColumn === header && header != 'Action'">
+                                        <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection === 'asc',
+                  'bi bi-caret-down-fill': sortDirection === 'desc'
+                }"></i>
+                                    </span>
+                                    <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                                        [(ngModel)]="filters[header]" (input)="applyFilter()"
+                                        (focus)="isFiltering = true" (blur)="isFiltering = false" placeholder="Filter">
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr *ngFor="let emp of (isExporting ? filteredSourceData : paginatedSourceData); index as i; trackBy: trackByFn">
+                                <td>{{ emp.empID }}</td>
+                                <td class="emp-name">{{ emp.employeeName }}</td>
+                                <td class="position ">{{ emp.position }}</td>
+                                <td class="text-center">{{ emp.basicSalary }}</td>
+                                <td class="text-center">{{ emp.approvedRegularAmount }}</td>
+                                <td class="text-center">{{ emp.actualWorkingHrs }}</td>
+                                <td class="text-center">{{ emp.invacation }}</td>
+                                <td class="text-center">{{ emp.absent }}</td>
+                                <td class="text-center">{{ emp.totalLeave }}</td>
+                                <td class="text-center">{{ emp.totalWorkingDay }}</td>
+                                <td class="text-center">{{emp.totalActualDay}}</td>
+                            <tr *ngIf="paginatedSourceData.length === 0">
+                                <td class="text-center" [attr.colspan]="tableHeaders2.length">No Data Found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="repeater-footer">
+                    <div class="repeater-footer-left">
+                        <div class="d-flex align-items-center gap-1">
+                            <input type="checkbox" [(ngModel)]="showPagination" (change)="switchPagination($event)"
+                                id="pagination" class="large-checkbox btn">
+                            <label for="pagination">Show Pagination</label>
+                        </div>
+                    </div>
+                    <div class="repeater-footer-right">
+                        <ng-container *ngIf="showPagination">
+                            <div class="d-flex justify-content-start align-items-center mt-2"
+                                *ngIf="filteredSourceData.length > 0">
+                                <div class="d-flex align-items-center">
+                                    <label for="pageSize" class=" mb-0">Show</label>
+                                    <select id="pageSize" class="form-select ms-2" [(ngModel)]="pageSize"
+                                        (change)="updatePageSize(pageSize)">
+                                        <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+                                    </select>
+                                </div>
+
+                                <div class="ms-2 d-flex align-items-center">
+                                    <button class="btn btn-outline-secondary" (click)="prevPage()"
+                                        [disabled]="currentPage === 1">Previous</button>
+                                    <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+                                    <button class="btn btn-outline-secondary" (click)="nextPage()"
+                                        [disabled]="currentPage === totalPages()">Next</button>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="currentTab == 'ot'">
+            <div id="myRepeater" class="mt-3">
+                <div class="repeater-header ">
+                    <p class="mb-0"> <strong> Count : {{otCount.length}}</strong></p>
+                    <div class="d-flex gap-2 align-items-center">
+                        <ng-container *ngIf="!editMode; else updateControl">
+                            <button class="modern-btn  btn" (click)="isFinalize('reset')" type="button"
+                                *ngIf="!isFinalizeAttandance" [disabled]="actualSourceData.length === 0">
+                                Reset Changes
+                            </button>
+                            <div class="dropdown" *ngIf="!isFinalizeAttandance">
+                                <button class="modern-btn dropdown-toggle btn"
+                                    [disabled]="actualSourceData.length === 0" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    Update OT Hours
+                                </button>
+                                <ul class="dropdown-menu " style="cursor: pointer !important;">
+                                    <li><a class="dropdown-item cursor-cls" (click)="editTimeSheet('Global')">All
+                                            Employees</a>
+                                    </li>
+                                    <li><a class="dropdown-item cursor-cls"
+                                            (click)="editTimeSheet('Separate')">Individual
+                                            Employees</a></li>
+                                    <li><a class="dropdown-item cursor-cls" (click)="editTimeSheet('Select')">Select
+                                            Employees</a></li>
+                                </ul>
+                            </div>
+                            <input type="text" placeholder="Search..." class="search-input" [(ngModel)]="searchQuery"
+                                (input)="searchEmployee()" />
+                            <i class="bi bi-funnel fs-5 iconfilter" style="cursor: pointer;"
+                                [class.lock-filter]="actualSourceData.length === 0" (click)="toggleSearch()"></i>
+                        </ng-container>
+                        <ng-template #updateControl>
+                            <p class="mb-0 mr-2" *ngIf="editMode === 'Global' || editMode === 'Select'"><strong>Update
+                                    OT
+                                    Amount by</strong></p>
+                            <div class="ot-control" *ngIf="editMode === 'Global' || editMode === 'Select'">
+                                <button class="btn" (click)="updateGlobalHours('dec')"
+                                    [style.opacity]="globalAttCount=== -100 ?'.5' : '1'">−</button>
+                                <span *ngIf="!isEditing" (click)="toggleEdit()" class="att-span">{{ globalAttCount
+                                    }}%</span>
+
+                                <input *ngIf="isEditing" id="attInput" type="number" [(ngModel)]="globalAttCount"
+                                    min="-100" max="100" (blur)="hideInput()" (input)="saveValue($event, 'global', 0)"
+                                    (keyup.enter)="hideInput()" class="att-input" autocomplete="off" />
+                                <button class="btn" (click)="updateGlobalHours('inc')"
+                                    [style.opacity]="globalAttCount=== 100 ?'.5' : '1'">+</button>
+                            </div>
+                            <button class="modern-btn btn" (click)="isFinalize('update')">Update</button>
+                            <button class="modern-btn btn" (click)="resetChanges()">Cancel</button>
+                        </ng-template>
+                    </div>
+                </div>
+
+                <div class="repeater-viewport modern-table" #otTableRef [ngClass]="{'full-table-export': isExporting}">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th *ngIf="editMode === 'Select'" class="text-center"><input type="checkbox"
+                                        class="large-checkbox mt-1" [(ngModel)]="globalSelect"
+                                        (change)="selectEmployees($event)"></th>
+                                <th class="" [class.text-center]="header === 'Action' || header === 'Status'"
+                                    *ngFor="let header of tableHeaders" (click)="sortData(header)">
+                                    <div class="d-flex flex-column justify-content-end">
+                                        <span> {{header}}</span>
+                                        <span *ngIf="sortColumn === header && header != 'Action'">
+                                            <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection === 'asc',
+                  'bi bi-caret-down-fill': sortDirection === 'desc'
+                }"></i>
+                                        </span>
+                                    </div>
+                                    <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm"
+                                        [(ngModel)]="filters[header]" (input)="applyFilter()"
+                                        (focus)="isFiltering = true" (blur)="isFiltering = false" placeholder="Filter">
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr *ngFor="let emp of paginatedSourceData; index as i; trackBy: trackByFn">
+                                <td *ngIf="editMode === 'Select'"><input type="checkbox"
+                                        (change)="selectEmployee($event, i, emp.id)" [checked]="emp.select"
+                                        class="large-checkbox">
+                                </td>
+                                <td>{{ emp.empID }}</td>
+                                <td class="emp-name">{{ emp.employeeName }}</td>
+                                <td class="position ">{{ emp.position }}</td>
+                                <td>{{ emp.basicSalary }}</td>
+                                <td class="text-center">{{ emp.weekOffHrs }}</td>
+                                <td class="text-center">{{ emp.holidayHrs }}</td>
+                                <!-- <td class="text-center">{{ emp.totalWorkingHrs }}</td>
+                                <td class="text-center">{{ emp.actualWorkingHrs }}</td> -->
+                                <td class="text-center">{{ emp.totalOtHrs || 0 }}</td>
+                                <td class="text-center">{{ emp.actualOtHrs }}</td>
+                                <td class="text-center">{{ emp.otCalculatedHrs }} </td>
+                                <td class="text-center">{{ emp.totalOTAmount }} </td>
+                                <td class="text-center">
+                                    <div class="align-column">
+                                        <span>{{ emp.approvedOTCalcHours }}</span>
+                                        <ng-container
+                                            *ngIf="editMode === 'Global' || (editMode === 'Select' && (emp.select || emp.otPercentage)) ">
+                                            <span [ngClass]="setStyleClass(emp.otPercentage)" class="number-indicator">
+                                                (<i *ngIf="emp.otPercentage  > 0" class="bi bi-arrow-up"></i>
+                                                <i *ngIf="emp.otPercentage  < 0" class="bi bi-arrow-down"></i>
+                                                {{ emp.otPercentage ? emp.otPercentage : 0 }}%)
+                                            </span>
+                                        </ng-container>
+                                        <ng-container *ngIf="editMode === 'Separate' ">
+                                            <span [ngClass]="setStyleClass(emp.otPercentage)" class="number-indicator">
+                                                (<i *ngIf="emp.otPercentage  > 0" class="bi bi-arrow-up"></i>
+                                                <i *ngIf="emp.otPercentage  < 0" class="bi bi-arrow-down"></i>
+                                                {{ emp.otPercentage ? emp.otPercentage : 0 }}%)
+                                            </span>
+                                        </ng-container>
+                                        <ng-container *ngIf="editMode == '' && emp.otApprovalDone">
+                                            <span [ngClass]="setStyleClass(emp.otPercentage)" class="number-indicator">
+                                                (<i *ngIf="emp.otPercentage  > 0" class="bi bi-arrow-up"></i>
+                                                <i *ngIf="emp.otPercentage  < 0" class="bi bi-arrow-down"></i>
+                                                {{ emp.otPercentage ? emp.otPercentage : 0 }}%)
+                                            </span>
+                                        </ng-container>
+                                    </div>
+                                </td>
+                                <td class="text-center ">
+                                    <div class="align-column position-relative">
+                                        <span *ngIf="!(isColumnEdit && editColumnIndex === i) ">
+                                            {{ emp.totalOTApprovedAmount }}
+                                        </span>
+                                        <ng-container *ngIf="!(isColumnEdit && editColumnIndex === i) ">
+                                            <i class="bi bi-pencil ms-2 text-primary icon-absoulte"
+                                                *ngIf="editMode=='Separate'" role="button"
+                                                (click)="enableColumnEdit(i)"></i>
+                                        </ng-container>
+
+                                        <input id="columnInput" min="0" *ngIf="isColumnEdit && editColumnIndex === i"
+                                            type="number" class="att-input" autocomplete="off"
+                                            [(ngModel)]="emp.totalOTApprovedAmount"
+                                            (input)="setColumnValue($event, i, emp.totalOTAmount)"
+                                            (blur)="hideColumnInput()" (keyup.enter)="hideColumnInput()" />
+                                        <ng-container
+                                            *ngIf="editMode === 'Global' || (editMode === 'Select' && (emp.select || emp.otPercentage)) ">
+                                            <span [ngClass]="setStyleClass(emp.otPercentage)" class="number-indicator">
+                                                (<i *ngIf="globalAttCount > 0" class="bi bi-arrow-up"></i>
+                                                <i *ngIf="globalAttCount < 0" class="bi bi-arrow-down"></i>
+                                                {{ emp.otPercentage ? emp.otPercentage : 0 }}%)
+                                            </span>
+                                        </ng-container>
+                                        <ng-container *ngIf="editMode === 'Separate'">
+                                            <span [ngClass]="setStyleClass(emp.otPercentage)" class="number-indicator">
+                                                (<i *ngIf="emp.count > 0" class="bi bi-arrow-up"></i>
+                                                <i *ngIf="emp.count < 0" class="bi bi-arrow-down"></i>
+                                                {{ emp.otPercentage ? emp.otPercentage : 0 }}%)
+                                            </span>
+                                        </ng-container>
+                                        <ng-container *ngIf="editMode == '' && emp.otApprovalDone">
+                                            <span [ngClass]="setStyleClass(emp.otPercentage)" class="number-indicator">
+                                                (<i *ngIf="emp.count > 0" class="bi bi-arrow-up"></i>
+                                                <i *ngIf="emp.count < 0" class="bi bi-arrow-down"></i>
+                                                {{ emp.otPercentage ? emp.otPercentage : 0 }}%)
+                                            </span>
+                                        </ng-container>
+                                    </div>
+                                </td>
+                                <td class="text-center"> <span style="white-space: nowrap;"
+                                        [ngClass]="emp.otApprovalDone ? 'badge-verified' : 'badge-pending'">
+                                        {{ emp.otApprovalDone ? 'OT Amt Changed' : 'OT Amt Unchanged'}}
+                                    </span></td>
+                                <td *ngIf="editMode === 'Separate'">
+                                    <div [class.ot-control]="editMode == 'Separate'">
+                                        <button class="btn" (click)="updateSeparateHours('dec', i)">−</button>
+                                        <input id="attInput" type="number" placeholder="0"
+                                            (input)="saveValue($event, 'separate', i)" [(ngModel)]="emp.count"
+                                            [value]="0" min="-100" max="100" class="att-input att-input-width"
+                                            autocomplete="off" />
+                                        <button class="btn" (click)="updateSeparateHours('inc', i)">+</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr *ngIf="paginatedSourceData.length === 0">
+                                <td class="text-center" colspan="13">No Data Found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="repeater-footer">
+                    <div class="repeater-footer-left">
+                        <div class="d-flex align-items-center gap-1">
+                            <input type="checkbox" [(ngModel)]="showPagination" (change)="switchPagination($event)"
+                                id="pagination" class="large-checkbox btn">
+                            <label for="pagination">Show Pagination</label>
+                        </div>
+                    </div>
+                    <div class="repeater-footer-right">
+                        <ng-container *ngIf="showPagination">
+                            <div class="d-flex justify-content-start align-items-center mt-2"
+                                *ngIf="filteredSourceData.length > 0">
+                                <div class="d-flex align-items-center">
+                                    <label for="pageSize" class=" mb-0">Show</label>
+                                    <select id="pageSize" class="form-select ms-2" [(ngModel)]="pageSize"
+                                        (change)="updatePageSize(pageSize)">
+                                        <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+                                    </select>
+                                </div>
+
+                                <div class="ms-2 d-flex align-items-center">
+                                    <button class="btn btn-outline-secondary" (click)="prevPage()"
+                                        [disabled]="currentPage === 1">Previous</button>
+                                    <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+                                    <button class="btn btn-outline-secondary" (click)="nextPage()"
+                                        [disabled]="currentPage === totalPages()">Next</button>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+
+            </div>
+            <!-- </ng-container> -->
+            <ng-template #noRecord>
+                <div class="no-record-container vh-50">
+                    <i class="bi bi-exclamation-circle"></i>
+                    <h3>{{!(selectedProject && selectedMonth && selectedYear) ? 'No Project Selected' : 'No Record
+                        Found'}}
+                    </h3>
+                </div>
+            </ng-template>
+        </ng-container>
+    </div>
+
+
+</div>
+
+
+<!--  confirmation  modal  -->
+<div class="overlay" [ngStyle]="{'display' : isShowDialog ? 'block' : 'none'}">
+    <div class="dialog">
+        <h2>{{dialogTitle}}</h2>
+        <p>{{dialogBody}}</p>
+        <div class="actions">
+            <button class="btn btn-cancel" (click)="cancelDialog()">Cancel</button>
+            <button class="btn btn-confirm" (click)="confirmDialog()">Confirm</button>
+        </div>
+    </div>
+</div>
+<!--  confirmation  modal -->

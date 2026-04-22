@@ -1,0 +1,199 @@
+@mixin qaqcEngineerTheme {
+  // Define color variables for better maintenance
+  $primary-violet: #6A1B9A; // Primary color for main elements (violet)
+  $dark-violet: #4A148C; // Dark violet for emphasis
+  $medium-violet: #8E24AA; // Lighter violet for hover states
+  $light-violet: #D1C4E9; // Soft violet for backgrounds
+  $ultra-light-violet: #F3E5F5; // Very light violet for subtle highlights
+  $white: #ffffff;
+
+
+
+  .form-sections-container {
+    border: 1px #6A1B9A solid;
+  }
+
+  table tr th {
+    background-color: #6A1B9A;
+    color: white;
+  }
+
+  // Header and Footer
+  .header {
+    background-color: $primary-violet !important;
+    color: $white !important;
+  }
+
+  .footer {
+    background-color: $primary-violet !important;
+    height: auto;
+    color: $white;
+  }
+
+  // Navigation
+  .sidebar {
+    background-color: $dark-violet !important;
+  }
+
+  .active-submenu {
+    background-color: $dark-violet !important;
+    color: $white !important;
+  }
+
+  .nav-item {
+    .nav-link {
+      &.active {
+        background-color: $dark-violet;
+        color: $white;
+      }
+
+      &:hover {
+        background-color: $medium-violet;
+        color: $white;
+        cursor: pointer;
+      }
+    }
+  }
+
+  // Buttons
+  .btn {
+    line-height: 1;
+    background-color: $dark-violet;
+    color: $white;
+    border-color: $dark-violet;
+
+    &:active {
+      background-color: $dark-violet;
+    }
+
+    &:hover {
+      background-color: $medium-violet !important;
+    }
+  }
+
+  .btn-link {
+    background-color: transparent !important;
+    color: $medium-violet !important;
+    border: none;
+  }
+
+  // Tabs
+  .nav-tabs {
+    .nav-link {
+      &.active {
+        font-weight: bold;
+        color: $white;
+        background-color: $medium-violet;
+        border-radius: 5px 5px 0 0;
+        border: 1px solid $medium-violet;
+
+        &:hover {
+          color: $white;
+          background-color: $medium-violet;
+        }
+      }
+
+      &:hover {
+        color: $medium-violet;
+        background-color: $ultra-light-violet;
+        border-color: $medium-violet;
+      }
+    }
+  }
+
+  // Modal
+  .modal-header {
+    background-color: $dark-violet !important;
+    color: $white;
+  }
+
+  .modal-body {
+    background-color: $light-violet !important;
+  }
+
+  .modal-footer {
+    background-color: $light-violet !important;
+  }
+
+  // Tables
+  .table-header th {
+    background-color: $primary-violet !important;
+    color: $white;
+  }
+
+  .table-dark {
+    background-color: $dark-violet !important;
+  }
+
+  .child-header {
+    text-align: left;
+    padding-right: 10px;
+    color: $white;
+    font-weight: 500;
+    background-color: $primary-violet;
+  }
+
+  .first-page .first-row td {
+    background-color: $ultra-light-violet !important;
+  }
+
+  // Pagination
+  .page-item.active .page-link {
+    z-index: 3;
+    background-color: $dark-violet !important;
+    border-color: $dark-violet !important;
+    color: $white !important;
+  }
+
+  ngb-pagination .page-item.active .page-link {
+    background-color: $dark-violet !important;
+    border-color: $dark-violet !important;
+    color: $white !important;
+  }
+
+  // Custom elements
+  .custom-header {
+    background-color: $dark-violet;
+    color: $white;
+    cursor: pointer;
+  }
+
+  .filterIcon:hover {
+    background-color: $medium-violet;
+  }
+
+  td:hover {
+    color: $dark-violet !important;
+    animation: wobble 0.8s ease-in-out;
+  }
+
+  @keyframes wobble {
+    0% {
+      transform: translateX(0);
+    }
+
+    15% {
+      transform: translateX(-5px);
+    }
+
+    30% {
+      transform: translateX(5px);
+    }
+
+    45% {
+      transform: translateX(-5px);
+    }
+
+    60% {
+      transform: translateX(5px);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  // .custom-progress-chart {
+  //   background: conic-gradient($primary-violet 0% calc(var(--percent) * 1%), $ultra-light-violet calc(var(--percent) * 1%) 100%);
+  // }
+}

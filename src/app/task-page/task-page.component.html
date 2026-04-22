@@ -1,0 +1,221 @@
+<div class="mt-5 mb-3 task-page-wrapper">
+  <div class="d-flex w-100">
+    <h5 class="fw-bold mb-0">Task Management</h5>
+  </div>
+
+  <!-- Tab Navigation -->
+  <ul class="nav nav-tabs mt-3 gap-1">
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="currentTab == 'mir'" (click)="tabChange('mir')">
+        MIR
+      </a>
+    </li>
+    <li class="nav-item ">
+      <a class="nav-link ml-3" [class.active]="currentTab == 'fir'" (click)="tabChange('fir')">
+        FIR
+      </a>
+    </li>
+    <li class="nav-item ">
+      <a class="nav-link ml-3" [class.active]="currentTab == 'ipc'" (click)="tabChange('ipc')">
+        IPC
+      </a>
+    </li>
+  </ul>
+
+  <div class="mt-4">
+    <ng-container *ngIf="currentTab == 'mir'">
+      <!-- MIR Table -->
+      <p class="mb-0"> <strong> Count : {{mirDetails.length}}</strong></p>
+      <div *ngIf="mirDetails.length > 0; else noMirData">
+        <div class="table-responsive">
+          <table class="table table-bordered mt-3">
+            <thead class="table-light">
+              <tr>
+                <th>MIR No</th>
+                <th>Revision No</th>
+                <th>Client Approval Status</th>
+                <th>QC Inspector Name</th>
+                <th>QC Inspector Id</th>
+                <th>Created Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let item of mirDetails">
+                <!-- Parent Row -->
+                <tr (click)="Quntified(item,'mir')">
+                  <td>{{ item.referenceNo }}</td>
+                  <td>{{ item.revisionNo }}</td>
+                  <td>{{ item.clientApprovalStatus }}</td>
+                  <td>{{ item.createrName }}</td>
+                  <td>{{ item.createdBy }}</td>
+                  <td>{{ item.createdDate | date:'d MMM y' }}</td>
+                  <td>{{ item.quantify ? 'Completed' : 'Pending' }}</td>
+                </tr>
+
+                <!-- Child Row -->
+                <tr *ngIf="item.isExpanded">
+                  <td colspan="7">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                          <tr>
+                            <th>BOQ Number</th>
+                            <th>BOQ Description</th>
+                            <th>Receipt Qty</th>
+                            <th>Inspected Qty</th>
+                            <th>Rejected Qty</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let child of item.mirchilddetails; index as i">
+                            <td>{{ child.boqNumber }}</td>
+                            <td>
+                              <!-- {{ child.boqDescription }} -->
+                              {{ child.boqDescription | slice : 0 : (truncatedRow[i] ?child?.boqDescription.length :
+                              truncateLimit) }}
+                              <span *ngIf="!truncatedRow[i] && child?.boqDescription.length > truncateLimit">...</span>
+                              <span *ngIf="child?.boqDescription.length > truncateLimit" style="cursor: pointer"
+                                class="text-primary" (click)="truncatedRow[i] = !truncatedRow[i];">
+                                {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                              </span>
+                            </td>
+                            <td>{{ child.receiptQty }}</td>
+                            <td>{{ child.inspectedQty }}</td>
+                            <td>{{ child.rejectedQty }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <ng-template #noMirData>
+        <p class="mt-3">No MIR data available</p>
+      </ng-template>
+    </ng-container>
+    <ng-container *ngIf="currentTab == 'fir'">
+      <p class="mb-0"> <strong> Count : {{firDetails.length}}</strong></p>
+      <div *ngIf="firDetails.length > 0; else noFirData">
+        <div class="table-responsive">
+          <table class="table table-bordered mt-3 mb-5">
+            <thead class="table-light">
+              <tr>
+                <th>FIR No</th>
+                <th>Description</th>
+                <!-- <th>BOQ No</th> -->
+                <!-- <th>BOQ Description</th> -->
+                <!-- <th>Discipline</th> -->
+                <th>Inspection Date</th>
+                <th>Client Approval Status</th>
+                <th>Revision No</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let item of firDetails; index as i">
+                <!-- Parent Row -->
+                <tr (click)="Quntified(item,'fir')">
+                  <td>{{ item.referenceNo }}</td>
+                  <!-- <td>{{ item.description }}</td> -->
+                  <td>
+                    <!-- {{ child.boqDescription }} -->
+                    {{ item.description | slice : 0 : (truncatedRow[i] ?item?.description.length :
+                    truncateLimit) }}
+                    <span *ngIf="!truncatedRow[i] && item?.description.length > truncateLimit">...</span>
+                    <span *ngIf="item?.description.length > truncateLimit" style="cursor: pointer" class="text-primary"
+                      (click)="showTruncateValue(i, $event)">
+                      {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                    </span>
+                  </td>
+                  <!-- <td>{{ item.boqNo }}</td> -->
+                  <!-- <td>
+               
+                {{ item.boqDescription | slice : 0 : (truncatedFirBoqRow[i] ? item?.boqDescription.length : truncateLimit) }}
+                <span *ngIf="!truncatedFirBoqRow[i] && item?.boqDescription?.length > truncateLimit">...</span>
+                <span *ngIf="item?.boqDescription?.length > truncateLimit" style="cursor: pointer" class="text-primary"
+                   (click)="truncateBoqDes(i, $event)">
+                  {{ truncatedFirBoqRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+              </td> -->
+                  <!-- <td>{{ item.discipline }}</td> -->
+                  <td>{{ item.inseptionDate | date:'d MMM y' }}</td>
+                  <td>{{ item.clientApprovalStatus }}</td>
+                  <td>{{ item.revisionNo }}</td>
+                  <td>{{ item.quantify ? 'Completed' : 'Pending' }}</td>
+                </tr>
+
+                <!-- Child Row -->
+                <tr *ngIf="item.isExpanded">
+                  <td colspan="9">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                          <tr>
+                            <th>BOQ Number</th>
+                            <th>BOQ Description</th>
+                            <th>Issued FIR No</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>{{ item.boqNo }}</td>
+                            <td>{{ item.shortDescription }}</td>
+                            <td>{{ item.issuedFIRNo }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <ng-template #noFirData>
+        <p class="mt-3">No FIR data available</p>
+      </ng-template>
+    </ng-container>
+    <ng-container *ngIf="currentTab == 'ipc'">
+      <div class="ipc-table" *ngIf="ipcDataCollection.length > 0; else noIPCData">
+        <div class="table-responsive">
+          <table class="table table-bordered mt-3">
+            <thead class="table-light">
+              <tr>
+                <th [style.minWidth.px]="columnWidths[i]" [style.maxWidth.px]="columnWidths[i]"
+                        [class.col-wrap]="columnWrapIndex.includes(i)" class="fixed-wrap" *ngFor="let header of headers; index as i">{{header}}</th>
+
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let invoice of ipcDataCollection">
+                <td class="text-center" (click)="navigateToIpc()">
+                  <span class="hyper-link"> {{invoice.invoiceNumber}}</span>
+
+                </td>
+                <td class="text-center">{{(invoice.dateOfInvoice || invoice.createdDate) | date : 'd MMM y'}}</td>
+                <td class="text-center">{{invoice.invoiceNumber}}</td>
+                <td class="text-center">{{invoice.billingPeriod}}</td>
+                <td class="text-center">{{invoice.workDoneTillDate_ContractValue}}</td>
+                <td class="text-center">{{invoice.workDoneTillDate_Current}}</td>
+                <td class="text-center">{{invoice.vat_Current}}</td>
+                <td class="text-center">{{invoice.invoiceTotalAmount.toFixed(2)}}</td>
+                <td class="text-center">{{invoice.otherDeductions}}</td>
+                <td class="text-center">{{invoice.advanceRecovery_Current}}</td>
+                <td class="text-center">{{invoice.totalNetPayable.toFixed(2)}}</td>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <ng-template #noIPCData>
+        <p class="mt-3">No IPC data available</p>
+      </ng-template>
+    </ng-container>
+  </div>
+</div>

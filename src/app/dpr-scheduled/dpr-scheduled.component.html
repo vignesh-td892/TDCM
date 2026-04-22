@@ -1,0 +1,79 @@
+<div class="container mt-5">
+  <!-- Header Section -->
+  <div class="d-flex justify-content-between align-items-center">
+    <h5>DPR Scheduled</h5>
+    <button class="btn btn-primary createBtn" style="line-height: 1;" (click)="exportSelectedData()" ngbTooltip="Export Data">
+      <i class="bi bi-download"></i> Export
+    </button>
+  </div>
+
+  <!-- Table Section -->
+  <div class="card shadow-lg p-3 mt-3">
+    <div class="table-responsive" style="max-height: 500px !important; overflow-y: auto;">
+      <table class="table table-hover table-bordered mt-2">
+        <thead class="table-dark">
+          <tr>
+            <th class="text-center custom-header">
+              <input type="checkbox" (change)="selectAll($event)">
+            </th>
+             
+              <!-- <th  *ngFor="let header of foreCastHeaders; let i = index"  (click)="sortTable(header)">{{header}}<span *ngIf="sortColumn === header">  <i [ngClass]="{
+                'bi bi-caret-up-fill': sortDirection === 'asc',
+                'bi bi-caret-down-fill': sortDirection === 'desc'
+              }"></i></span></th> -->
+              <th
+    *ngFor="let header of foreCastHeaders; let i = index"
+    class="text-left custom-header"
+    (click)="sortData(header)"
+  >
+    {{ header }}
+    <span *ngIf="sortColumn === header">
+      <i [ngClass]="{
+        'bi bi-caret-up-fill': sortDirection === 'asc',
+        'bi bi-caret-down-fill': sortDirection === 'desc'
+      }"></i>
+    </span>
+  </th>
+          </tr>
+          
+          
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let activityData of paginatedForeCastData; let i = index">
+            <!-- Parent Row -->
+            <tr *ngIf="activityData.boqNo !== 'Request New BOQ'" class="text-center">
+              <td>
+                <input type="checkbox" [(ngModel)]="activityData.selected" (change)="onRowSelect(activityData)">
+              </td>
+              <td class="truncate-cell">{{ activityData?.boqNo }}</td>
+              <td class="truncate-cell">{{ activityData?.activityId }}</td>
+              <td class="truncate-cell" [attr.title]="activityData.activityName">{{ activityData?.activityName }}</td>
+              <td class="truncate-cell" [attr.title]="activityData.boqDescription">{{ activityData?.boqDescription }}</td>
+              <td>{{'NA'}}</td>
+              <td>{{'NA'}}</td>
+              <td>{{'NA'}}</td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+      <h6 *ngIf="foreCastData?.length === 0" class="text-center mt-3">No data found</h6>
+    </div>
+     <!-- Pagination Controls -->
+  <div class="d-flex justify-content-start align-items-center mt-3">
+    <div class="d-flex align-items-center">
+      <label for="pageSize" class="mt-2 mb-0">Show</label>
+      <select id="pageSize" class="form-select ms-2" [(ngModel)]="pageSize" (change)="updatePageSize()">
+        <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+      </select>
+    </div>
+
+    <div class="d-flex align-items-center ms-2">
+      <button class="btn btn-outline-secondary" (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+      <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+      <button class="btn btn-outline-secondary" (click)="nextPage()" [disabled]="currentPage === totalPages()">Next</button>
+    </div>
+  </div>
+  </div>
+
+
+</div>

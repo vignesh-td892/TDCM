@@ -1,0 +1,65 @@
+<div class="mt-5">
+    <h5 class="fw-bold">BOQ S-CURVE & Gantt Chart</h5>
+    <div class="col-md-4 d-flex align-items-center mt-3" *ngIf="isPdLogin">
+        <label for="department" class="me-2 font-weight-bold fw-bold">Project:</label>
+        <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+            <option value="undefined" disabled hidden selected>Select Project</option>
+            <option *ngFor="let option of projectList" [value]="option.projectNumber">{{ option.projectName }}</option>
+        </select>
+    </div>
+    <!-- [hidden]="!boqList.length" -->
+    <div [hidden]="!boqList.length">
+        <div class="chart-container mt-3">
+            <div class="chart-title d-flex justify-content-between">
+                <div>Planned (vs) Actual</div>
+                <div class="inline-progress">
+                    <span class="planned">Current Planned(%): <b>{{currentPlannedValue}}%</b></span>
+                    <span class="actual">Current Actual(%): <b>{{curretActualValue}}%</b></span>
+                </div>
+            </div>
+
+
+            <div class="chart-region">
+                <apx-chart [series]="sGraphChart.series" [chart]="sGraphChart.chart" [xaxis]="sGraphChart.xaxis"
+                    [stroke]="sGraphChart.stroke" [tooltip]="sGraphChart.tooltip"
+                    [dataLabels]="sGraphChart.dataLabels"></apx-chart>
+            </div>
+        </div>
+        <div class="gantt-wrapper mt-4">
+
+            <div class="gantt-card mb-3">
+                <div class="toolbar">
+                    <button class="zoom-btn extra-btn" (click)="toggleGnatt(false)" *ngIf="isToggleGnatt">
+                        EXPAND ALL
+                    </button>
+                    <button class="zoom-btn extra-btn" (click)="toggleGnatt(true)" *ngIf="!isToggleGnatt">
+                        TOGGLE ALL
+                    </button>
+                    <div class="zoom-toolbar mb-2">
+                        <button class="zoom-btn" [class.active]="currentZoom === 'day'" (click)="setZoom('day')">
+                            Day
+                        </button>
+
+                        <button class="zoom-btn" [class.active]="currentZoom === 'week'" (click)="setZoom('week')">
+                            Week
+                        </button>
+
+                        <button class="zoom-btn" [class.active]="currentZoom === 'month'" (click)="setZoom('month')">
+                            Month
+                        </button>
+
+                        <button class="zoom-btn" [class.active]="currentZoom === 'year'" (click)="setZoom('year')">
+                            Year
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- <div #ganttContainer id="GanttChartDIV" style="position: relative; width: 100%; max-height: 70vh;"></div> -->
+                <div #ganttContainer
+                    style="position: relative; width: 100%; height: auto;  height: 65vh;; padding-bottom: 20px; overflow: hidden;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+.card-title {
+  font-size: 21px;
+}
+
+.styled-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.filter-div {
+  font-size: 24px;
+  margin-left: 12px !important;
+  cursor: pointer;
+}
+
+.table-responsive {
+  height: auto !important;
+  min-height: 200px !important;
+  max-height: 55vh !important;
+}

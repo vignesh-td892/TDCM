@@ -1,0 +1,113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f7fb;
+  padding: 20px;
+}
+
+.dashboard {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.dashboard-header {
+  margin-bottom: 20px;
+}
+
+.dashboard-header h2 {
+  font-size: 22px;
+  color: #333;
+}
+
+/* GRID */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.dash-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ICON + NUMBER */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-top i {
+  font-size: 22px;
+  opacity: 0.8;
+}
+
+.card-top h3 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* LABEL */
+.dash-card p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* MINI STATUS */
+.mini-status {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #444;
+}
+
+/* COLOR THEMES */
+.blue {
+  border-left: 5px solid #3498db;
+}
+
+.pink {
+  border-left: 5px solid #e84393;
+}
+
+.orange {
+  border-left: 5px solid #e67e22;
+}
+
+.green {
+  border-left: 5px solid #2ecc71;
+}
+
+.yellow {
+  border-left: 5px solid #f1c40f;
+}
+
+.purple {
+  border-left: 5px solid #9b59b6;
+}
+
+.teal {
+  border-left: 5px solid #1abc9c;
+}
+
+.red {
+  border-left: 5px solid #e74c3c;
+}

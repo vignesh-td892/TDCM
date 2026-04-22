@@ -1,0 +1,56 @@
+.ch-div{
+    width: 48%;
+    border: 8px solid #f1f1f1;
+    margin-left: 13px;
+    margin-top: 13px;
+}
+.ml-56{
+    margin-left: 56px;
+}
+button.btn.btn-primary.mb-3 {
+    float: inline-end;
+    margin-top: 5px;
+}
+.table-responsive{
+    width: 78vw !important;
+    // margin-bottom: 5rem;
+}
+.table.table-bordered {
+    overflow-x: scroll;
+    scrollbar-width: 10px !important;
+}
+.filter-div{
+    display: inline-block;
+    font-size: 24px;
+    bottom: 25px;
+    position: relative;
+    left: 75vw;
+    cursor: pointer;
+}
+.count-p{
+    margin: unset;
+    padding-top: 11px;
+}
+.w-23{
+    width: 23%;
+}
+.search{
+    position: relative;
+    right: 83px;
+    top: 13px;
+}
+.count-p{
+    margin: unset;
+}
+
+.iconfilter{
+  font-size: 25px;
+  cursor: pointer;
+}
+
+
+.table-responsive{
+  height: auto !important;
+  min-height: 200px !important;
+  max-height: 55vh !important;
+}

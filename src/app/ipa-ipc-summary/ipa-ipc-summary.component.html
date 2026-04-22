@@ -1,0 +1,386 @@
+<ng-container *ngIf="roleName == 'Project Director'">
+    <app-pd-ipc (projectChange)="onProjectSelected($event)"></app-pd-ipc>
+
+    <div class="w-100 d-flex justify-content-end mt-3" *ngIf="showTable && !isShowDrillView">
+        <div class="dropdown">
+            <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                aria-expanded="false">Download</button>
+            <ul class="dropdown-menu " style="cursor: pointer !important;">
+                <li><a class="dropdown-item cursor-cls" (click)="downloadOverAllSummary()">PDF</a>
+                </li>
+                <li><a class="dropdown-item cursor-cls" (click)="exportExcelAllSummary()">EXCEL</a></li>
+
+            </ul>
+        </div>
+    </div>
+</ng-container>
+
+<ng-container *ngIf="!isShowDrillView">
+
+    <div *ngIf="roleName !== 'Project Director'">
+        <div class="col-md-4 d-flex align-items-center mt-5" *ngIf="roleName === 'QS Manager'">
+            <label for="department" class="me-2 font-weight-bold fw-bold">Project:</label>
+            <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+                <option value="undefined" disabled selected>Select Project</option>
+                <option *ngFor="let option of projects" [value]="option.projectNumber">{{ option.projectName }}</option>
+            </select>
+        </div>
+        <div class="mt-5" *ngIf="!isShowDrillView" id="summary-region">
+            <h5 class="fw-bold mb-0">IPA / IPC Summary</h5>
+            <div class="mt-2 d-flex justify-content-between">
+                <div class="d-flex flex-column">
+                    <h6 class="fw-bold mb-0">Select Type</h6>
+                    <select class="form-select" [(ngModel)]="invoiceType" (change)="switchInvoiceType()"
+                        [style.width.px]="200" [style.marginTop.px]="12">
+                        <option value="IPA">IPA</option>
+                        <option value="IPC">IPC</option>
+                    </select>
+                </div>
+                <div class="d-flex align-items-end">
+                    <div class="dropdown">
+                        <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">Download</button>
+                        <ul class="dropdown-menu " style="cursor: pointer !important;">
+                            <li><a class="dropdown-item cursor-cls" (click)="downloadOverAllSummary()">PDF</a>
+                            </li>
+                            <li><a class="dropdown-item cursor-cls" (click)="exportExcelAllSummary()">EXCEL</a></li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="d-flex justify-content-end my-2">
+        <div class="dropdown">
+            <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Download
+                Summary</button>
+            <ul class="dropdown-menu " style="cursor: pointer !important;">
+                <li><a class="dropdown-item cursor-cls" (click)="downloadOverAllSummary()">PDF</a>
+                </li>
+                <li><a class="dropdown-item cursor-cls" (click)="exportExcelAllSummary()">EXCEL</a></li>
+
+            </ul>
+        </div>
+        
+
+    </div> -->
+            <div class="mt-3">
+                <div class="col-lg-6 col-md-6 col-12 mt-2">
+                    <div class="card p-3 shadow d-flex">
+                        <h6>Contract Value (vs) IPC Value (vs) Balance Value</h6>
+                        <apx-chart [series]="barChartOptions.series" [dataLabels]="barChartOptions.dataLabels"
+                            [chart]="barChartOptions.chart" [xaxis]="barChartOptions.xaxis"
+                            [yaxis]="barChartOptions.yaxis" [legend]="barChartOptions.legend" [colors]="barChartOptions.colors">
+                        </apx-chart>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="project-info-wrapper mt-3" id="main-view">
+                <table class="project-info-table">
+                    <tbody>
+                        <tr>
+                            <td class="label-cell">Client</td>
+                            <td class="value-cell">{{ projectData?.client || '-' }}</td>
+                            <td class="label-cell">Project Value Including VAT</td>
+                            <td class="value-cell">{{ projectData?.projectValueIncludingVat || '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="label-cell">Location</td>
+                            <td class="value-cell">{{ projectData?.location || '-' }}</td>
+                            <td class="label-cell">Original Project Completion</td>
+                            <td class="value-cell">{{ (projectData?.projectEndDate | date:'d MMM y') || '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="label-cell">LOA NO & Date</td>
+                            <td class="value-cell">{{ projectData?.locationNoandDate || '-' }}</td>
+                            <td class="label-cell">Ammended Project Completion</td>
+                            <td class="value-cell">{{ projectData?.ammendendProjectCompletion || '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="label-cell">Project Start</td>
+                            <td class="value-cell">{{ (projectData?.projectStart | date:'d MMM y') || '-' }}</td>
+                            <td class="label-cell">Project Description</td>
+                            <td class="value-cell">{{ projectData?.projectDescription || '-' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="table-responsive my-3" id="table-content" *ngIf="showTable">
+        <table class="table table-bordered text-center align-middle ">
+            <thead class="thead-fixed">
+                <!-- Header Groups -->
+                <tr *ngIf="roleName !== 'Project Director'">
+                    <th *ngFor="let group of headerGroups" [attr.colspan]="group.colspan > 0 ? group.colspan : null"
+                        [attr.rowspan]="group.colspan === 0 ? 2 : null" class="text-center">
+                        {{ group.title }}
+                    </th>
+                </tr>
+                <!-- Sub Headers -->
+                <tr>
+                    <th [style.minWidth.px]="columnWidths[i]" [style.maxWidth.px]="columnWidths[i]"
+                        [class.col-wrap]="columnWrapIndex.includes(i)" class="fixed-wrap"
+                        *ngFor="let header of headers; let i = index">
+                        {{ header }}
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let invoice of invoiceCollection">
+                    <td (click)="getIpaandIpaGeneration(invoice.invoiceNumber, invoice)">
+                        <span class="hyper-link"> {{invoice.invoiceNumber}}</span>
+
+                    </td>
+                    <td>{{(invoice.dateOfInvoice || invoice.createdDate) | date : 'd MMM y'}}</td>
+                    <td>{{invoice.invoiceNumber}}</td>
+                    <td>{{invoice.billingPeriod}}</td>
+                    <td>{{invoice.workDoneTillDate_ContractValue}}</td>
+                    <td>{{invoice.workDoneTillDate_Current}}</td>
+                    <td>{{invoice.vat_Current}}</td>
+                    <td>{{invoice.invoiceTotalAmount.toFixed(2)}}</td>
+                    <td>{{invoice.otherDeductions}}</td>
+                    <td>{{invoice.advanceRecovery_Current}}</td>
+                    <td>{{invoice.totalNetPayable.toFixed(2)}}</td>
+                    <td>
+                        <input type="date" [(ngModel)]="invoice.dateOfPaymentReceipt" class="form-control w-100"
+                            [disabled]="invoice.isUpdated" [readonly]="isPdLogin" />
+                    </td>
+                    <td> <input type="number" [disabled]="invoice.isUpdated" [min]="0" [readonly]="isPdLogin"
+                            [value]="invoice.amountReceived || 0" [(ngModel)]="invoice.amountReceived"
+                            [style.width.px]="150" class="form-control text-end input-box" /></td>
+                    <td> <input type="text" [min]="0" [style.width.px]="200 " [disabled]="invoice.isUpdated"
+                            [readonly]="isPdLogin" [(ngModel)]="invoice.remarks" class="form-control  input-box" /></td>
+                    <td *ngIf="roleName !== 'Project Director'">
+                        <button class="btn" [disabled]="invoice.isUpdated"
+                            (click)="updateReceivedPayment(invoice)">Update</button>
+                    </td>
+                </tr>
+                <tr *ngIf="invoiceCollection.length === 0">
+                    <td colspan="11" class="text-center">No Record Found</td>
+                </tr>
+            </tbody>
+            <tfoot *ngIf="invoiceCollection.length != 0" class="tfoot-fixed ">
+                <tr class="fw-bold ">
+                    <td colspan="4">Total {{invoiceType}} Submit (SAR)</td>
+                    <td colspan="1">{{invoiceCollection[0].workDoneTillDate_ContractValue | number : '1.2-2' }}</td>
+                    <td colspan="1">{{cumulativeAmount.grossValue | number : '1.2-2' }}</td>
+                    <td colspan="1">{{cumulativeAmount.vatApproved | number : '1.2-2' }}</td>
+                    <td colspan="1">{{cumulativeAmount.totalAmount | number : '1.2-2' }}</td>
+                    <td colspan="1">{{cumulativeAmount.rententionAmt | number : '1.2-2' }}</td>
+                    <td colspan="1">{{cumulativeAmount.advanceRecoveryAmount | number : '1.2-2' }}</td>
+                    <td colspan="1">{{cumulativeAmount.netpayableAmount| number : '1.2-2' }}</td>
+                    <td colspan="1"></td>
+                    <td colspan="1">{{cumulativeAmount.amountReceived || '' }}</td>
+                    <td colspan="1"></td>
+                    <td colspan="1"></td>
+                </tr>
+            </tfoot>
+
+        </table>
+    </div>
+</ng-container>
+
+<div class="mt-5" *ngIf="isShowDrillView">
+    <div class="d-flex justify-content-between">
+        <h6><b>{{invoiceType}} NO - </b>
+            {{viewInvoiceNumber || '-'}}
+        </h6>
+        <div class="d-flex gap-2">
+            <button class="btn" (click)="goBackInvoice()">Back</button>
+            <!-- <button class="btn" (click)="downloadSummaryBill()">Download {{viewInvoiceNumber}} </button> -->
+            <!-- <button class="btn" (click)="downloadInvoice()">Download {{viewInvoiceNumber}} Invoice </button> -->
+            <div class="dropdown">
+                <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                    aria-expanded="false">Download {{viewInvoiceNumber}} </button>
+                <ul class="dropdown-menu " style="cursor: pointer !important;">
+                    <li><a class="dropdown-item cursor-cls" (click)="downloadSummaryBill()">PDF</a>
+                    </li>
+                    <li><a class="dropdown-item cursor-cls" (click)="downloadSummaryBillExcel()">EXCEL</a></li>
+
+                </ul>
+            </div>
+            <div class="dropdown">
+                <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                    aria-expanded="false">Download {{viewInvoiceNumber}} Invoice </button>
+                <ul class="dropdown-menu " style="cursor: pointer !important;">
+                    <li><a class="dropdown-item cursor-cls" (click)="downloadInvoice()">PDF</a>
+                    </li>
+                    <li><a class="dropdown-item cursor-cls" (click)="getInvoiceValue()">EXCEL</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="drillview">
+
+        <div class="drill-view table-responsive my-3">
+
+            <table class="table table-bordered text-center align-middle " id="pdf-content">
+                <thead class="thead-fixed">
+                    <!-- Header Groups -->
+                    <tr>
+                        <th *ngFor="let group of drillHeaderGroups"
+                            [attr.colspan]="group.colspan > 0 ? group.colspan : null"
+                            [attr.rowspan]="group.colspan === 0 ? 2 : null" class="text-center">
+                            {{ group.title }}
+                        </th>
+                    </tr>
+
+                    <!-- Sub Headers -->
+                    <tr>
+                        <th *ngFor="let header of drillHeaders" class="">
+                            {{ header }}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of boqInformation; index as i">
+                        <td (click)="getFirLogForInvoice(item.boqno)"><span class="hyper-link">{{ item.boqno }}</span>
+                        </td>
+                        <!-- <td>{{ item.boqno }}</td> -->
+                        <td class="text-start">
+                            <!-- {{ item.boqDescription }} -->
+
+                            {{ item.boqDescription
+                            ? (item.boqDescription | slice:0:(truncatedRow2[i] ? item?.boqDescription.length :
+                            truncateLimit2))
+                            : '' }}
+                            <span
+                                *ngIf="!truncatedRow2[i] && item.boqDescription && item?.boqDescription.length > truncateLimit2">...</span>
+                            <span *ngIf="item?.boqDescription && item?.boqDescription.length > truncateLimit2"
+                                style="cursor: pointer" class="text-primary"
+                                (click)="truncatedRow2[i] = !truncatedRow2[i];">
+                                {{ truncatedRow2[i] ? 'Show Less' : 'Read More' }}
+                            </span>
+                        </td>
+                        <td>{{ item.unit }}</td>
+                        <td>{{ item.rate }}</td>
+                        <td>{{ item.contractQty }}</td>
+                        <td>{{ item.rate }}</td>
+                        <td>{{ item.boqContractAmount | number: '1.2-2' }}</td>
+                        <td>{{ item.cumulativeQty }}</td>
+                        <td>{{ item.cummulativeAmount | number: '1.2-2' }}</td>
+                        <td>{{ item.cummulativePercent }}</td>
+                        <td>{{ item.previousQty }}</td>
+                        <td>{{ item.previousAmount | number: '1.2-2' }}</td>
+                        <td>{{ item.previousPercent }}</td>
+                        <td>{{ item.currentQty }}</td>
+                        <td>{{ item.currentAmount | number: '1.2-2' }}</td>
+                        <td>{{ item.currentPercent }}</td>
+                        <!-- <td>{{ item.varianceQty }}</td> -->
+                    </tr>
+                </tbody>
+
+                <tfoot class="tfoot-fixed ">
+                    <tr class="fw-bold ">
+                        <td colspan="5">Total</td>
+                        <td colspan="1"></td>
+                        <td colspan="1">{{boqCummulativeAmount.boqContractTotal | number: '1.2-2'}}</td>
+                        <td colspan="1"></td>
+                        <td colspan="1">{{boqCummulativeAmount.cummulativeTotal | number: '1.2-2'}}</td>
+                        <td colspan="1"></td>
+                        <td colspan="1"></td>
+                        <td colspan="1">{{boqCummulativeAmount.previousTotal | number: '1.2-2'}}</td>
+                        <td colspan="1"></td>
+                        <td colspan="1"></td>
+                        <td colspan="1">{{boqCummulativeAmount.currentTotal | number: '1.2-2'}}</td>
+                        <td colspan="1"></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<!--  Fir details  modal  -->
+<div class="overlay" *ngIf="isShowDialog" >
+    <div class="dialog">
+        <div class="w-100 d-flex justify-content-between align-items-center">
+            <h2>FIR Details</h2>
+            <button (click)="cancelDialog()" class="btn">X</button>
+        </div>
+        <div class="w-100 d-flex justify-content-between align-items-center mt-3">
+            <div>
+                <h6> <strong>BOQ No</strong> - {{currentBoqNo}} </h6>
+                <h6 class="mb-0"> <strong>Total Current Qty</strong> - {{firCurrentQty}} </h6>
+            </div>
+        </div>
+        <div class="table-responsive child-table mt-4">
+            <table class="table table-bordered ">
+                <thead class="table-header">
+                    <th class="text-center">Action</th>
+                    <th class="text-center">Fir No</th>
+                    <th class="text-center">Activity ID</th>
+                    <th class="text-center">Current Qty</th>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let fir of firLogList; index as i">
+                        <tr>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary" (click)="toggleExpand(fir)">
+                                    {{ fir.isExpanded ? '-' : '+' }}
+                                </button>
+                            </td>
+                            <td class="text-center">{{fir.issuedFIRNo}}</td>
+                            <td class="text-center">{{fir.activityId}}</td>
+                            <td class="text-center">{{fir.currentQty}}</td>
+                        </tr>
+                        <tr *ngIf="fir.isExpanded">
+                            <td colspan="12" class="p-0">
+                                <table class="table mb-0 table-sm">
+                                    <thead class="table-secondary">
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>MIR No.</th>
+                                            <th>Item Code</th>
+                                            <th>Item Description</th>
+                                            <!-- <th>MIR No.</th> -->
+                                            <th>Used Qty</th>
+                                            <!-- <th>Previous Qty</th>
+                                            <th>Remaining Qty</th> -->
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let child of mirLogList; index as i">
+                                            <td>{{i + 1}}</td>
+                                            <td>{{child.mirNo}}</td>
+                                            <td>{{child.itemCode}}</td>
+                                            <td>
+                                                <!-- {{child.itemDescription}} -->
+
+                                                {{ child.itemDescription
+                                                ? (child.itemDescription | slice:0:(truncatedRow[i] ?
+                                                child?.itemDescription.length : truncateLimit))
+                                                : 'N/A' }}
+                                                <span
+                                                    *ngIf="!truncatedRow[i] && child.itemDescription && child?.itemDescription.length > truncateLimit">...</span>
+                                                <span
+                                                    *ngIf="child?.itemDescription && child?.itemDescription.length > truncateLimit"
+                                                    style="cursor: pointer" class="text-primary"
+                                                    (click)="truncatedRow[i] = !truncatedRow[i];">
+                                                    {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                                                </span>
+                                            </td>
+                                            <td>{{child.usedQty}}</td>
+                                            <!-- <td>{{child.previousQty}}</td>
+                                            <td>{{child.remainingQty}}</td> -->
+                                        </tr>
+                                        <tr *ngIf="mirLogList.length == 0">
+                                            <td colspan="5" class="text-center">No MIR Found</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!--  Fir details  modal -->

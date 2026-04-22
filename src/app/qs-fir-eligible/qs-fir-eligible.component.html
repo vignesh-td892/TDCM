@@ -1,0 +1,137 @@
+<div class="container">
+  <div class="row">
+    <div class="mt-4 me-3" *ngIf="roleName == 'QAQC Manager'">
+      <h5 class="card-title pull-right fw-bold">QAQC Manager FIR</h5>
+    </div>
+    <div class="mt-4 me-3" *ngIf="roleName != 'QAQC Manager'">
+      <h5 class="card-title fw-bold"> FIR</h5>
+    </div>
+    <div class="pull-right d-flex justify-content-end">
+    <button class="back-btn" (click)="goBack()">Back</button>
+  </div>
+  </div>
+  
+  <!-- <div class="mt-4">
+      <ul class="nav nav-tabs">
+  
+        <li class="nav-item">
+          <a class="nav-link active" data-bs-toggle="tab" id="i" (click)="currentTab('i')"
+            [class.active]="selectedTab === 'i'">
+            Inprogress</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " data-bs-toggle="tab" id="d" (click)="currentTab('d')"
+            [class.active]="selectedTab === 'd'">Code D</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " data-bs-toggle="tab" id="c" (click)="currentTab('c')"
+            [class.active]="selectedTab === 'c'">Code C</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " data-bs-toggle="tab" id="b" (click)="currentTab('b')"
+            [class.active]="selectedTab === 'b'">Code B</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " data-bs-toggle="tab" id="a" (click)="currentTab('a')"
+            [class.active]="selectedTab === 'a'">Code A</a>
+        </li>
+      </ul>
+    </div> -->
+  <div class="d-flex justify-content-between align-items-center mb-2 mt-3">
+    <p>
+      <strong>Count : </strong>{{ this.count }}
+    </p>
+    <input type="text" class="form-control w-25 pull-right" placeholder="Search ..." [(ngModel)]="searchQuery"
+      (keyup)="filterActivities()">
+  </div>
+  <div class="table-responsive height-auto">
+    <table class="table table-bordered custom-header">
+      <thead class="bg-light ">
+        <tr>
+          <th *ngFor="let header of headers" (click)="sortData(header)">
+            {{ header }} <span *ngIf="sortColumn === header"> <i [ngClass]="{
+                        'bi bi-caret-up-fill': sortDirection === 'asc',
+                        'bi bi-caret-down-fill': sortDirection === 'desc'
+                      }"></i></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of currentData;let i = index">
+          <td>{{data.referenceNo}}</td>
+          <!-- <td>{{data.revisionNo}}</td> -->
+          <td>{{data.boqNo}}</td>
+          <!-- <td>{{data.boqDescription}}</td> -->
+           <td>
+            <div>
+              <ng-container *ngIf="expandedRows[i]; else truncated">
+                {{ data.boqDescription }}
+              </ng-container>
+              <ng-template #truncated>
+                {{ data.boqDescription | slice:0:50 }}<span *ngIf="data.boqDescription?.length > 50">...</span>
+              </ng-template>
+
+              <span *ngIf="data.boqDescription?.length > 50" class="text-primary" style="cursor: pointer;"
+                (click)="toggleExpand(i, $event)">
+                {{ expandedRows[i] ? ' Show Less' : ' Read More' }}
+              </span>
+            </div>
+          </td>
+          <td>{{data.activityId}}</td>
+          <!-- <td>{{data.activityName}}</td> -->
+           <td>
+             <div>
+              <ng-container *ngIf="expandedRowsAct[i]; else truncatedAct">
+                {{ data.activityName }}
+              </ng-container>
+              <ng-template #truncatedAct>
+                {{ data.activityName | slice:0:50 }}<span *ngIf="data.activityName?.length > 50">...</span>
+              </ng-template>
+
+              <span *ngIf="data.activityName?.length > 50" class="text-primary" style="cursor: pointer;"
+                (click)="toggleExpandAct(i, $event)">
+                {{ expandedRowsAct[i] ? ' Show Less' : ' Read More' }}
+              </span>
+            </div>
+            
+           </td>
+           <td>{{data.activitySubmissionDate | date : 'd MMM y'}}</td>
+          <!-- <td>{{data.mirNo}}</td> -->
+          <!--<td>{{data.mirStatus}}</td> -->
+          <!-- <td>{{data.inspectionDate}}</td> -->
+          <td>{{data.clientApprovalStatus}}</td>
+          <td>{{data.revisionNo}}</td>
+          <!-- <td>{{data.clientSubmissionDate}}</td> -->
+          <!-- <td >
+            <select class="form-select" [(ngModel)]="data.boqType" [disabled]="data.quantify == true">
+              <option value="">-- Select --</option>
+              <option value="Boq">BOQ</option>
+              <option value="Non Boq">Non-BOQ</option>
+            </select>
+          </td> -->
+          <td>{{data.quantify == true ? 'Quantified':'UnQuantified'}}</td>
+          <td><button class="quantify" (click)="Quntified(data,'fir','Boq')"
+              >Calc</button></td>
+           
+        </tr>
+      </tbody>
+    </table>
+    <h6 *ngIf="firDetails.length == 0" class="text-center">No data found</h6>
+  </div>
+
+  <div class="d-flex justify-content-start align-items-center mt-3" *ngIf="firDetails.length > 0">
+      <div class="d-flex align-items-center">
+        <label for="pageSize" class="mt-2 mb-0">Show</label>
+        <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize" (change)="updatePageSize(pageSize)">
+          <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+
+      <div class="ms-2 d-flex align-items-center">
+        <button class="btn btn-outline-secondary" (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+        <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+        <button class="btn btn-outline-secondary" (click)="nextPage()"
+          [disabled]="currentPage === totalPages()">Next</button>
+      </div>
+    </div>
+
+</div>

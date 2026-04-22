@@ -1,0 +1,120 @@
+<!-- <div class="d-flex justify-content-start align-items-center mb-3 mt-5 gap-3">
+  <h5>Billing Period:</h5>
+  <input type="text" class="form-control w-auto" [(ngModel)]="billingPeriod" placeholder="Enter Billing Period" />
+</div> -->
+
+<div class="mt-5">
+  <div class="d-flex justify-content-between">
+    <h5 class="fw-bold mb-0">{{invoiceType}} Invoice</h5>
+    <button class="btn btn-success" [disabled]="!(ipaInvoiceInfo.clientName && ipaInvoiceInfo.billingPeriod)"
+      (click)="generateInvoice()">Generate Invoice</button>
+  </div>
+  <!-- IPA Info Section -->
+  <div class="info-table mt-3">
+    <table class="table table-bordered align-middle text-center">
+      <tbody>
+        <tr>
+          <td class="label-cell">Name of the Client</td>
+          <td><input type="text" [(ngModel)]="ipaInvoiceInfo.clientName" class="form-control input-box" /></td>
+          <td class="label-cell">{{invoiceType}} NO</td>
+          <td><input type="text" [(ngModel)]="ipaInvoiceInfo.ipaNo" class="form-control input-box" /></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Name of the Project</td>
+          <td><input type="text" [(ngModel)]="ipaInvoiceInfo.projectName" class="form-control input-box" /></td>
+          <td class="label-cell">{{invoiceType}} Date</td>
+          <td><input type="date" [(ngModel)]="ipaInvoiceInfo.ipaDate" class="form-control input-box" /></td>
+        </tr>
+        <tr>
+          <td class="label-cell" rowspan="3">Billing Period</td>
+          <td rowspan="3">
+            <input type="text" [(ngModel)]="ipaInvoiceInfo.billingPeriod" class="form-control input-box" />
+          </td>
+          <td class="text-start label-cell">Original Contract Value</td>
+          <td><input type="text" [(ngModel)]="ipaInvoiceInfo.originalContractValue" class="form-control input-box" />
+          </td>
+        </tr>
+
+        <tr>
+          <td class="text-start label-cell">Approved Variation Order</td>
+          <td><input type="text" [(ngModel)]="ipaInvoiceInfo.approvedVariationOrder" class="form-control input-box" />
+          </td>
+        </tr>
+
+        <tr>
+          <td class="text-start label-cell">Revised Contract Value</td>
+          <td><input type="text" [(ngModel)]="ipaInvoiceInfo.revisedContractValue" class="form-control input-box" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- {{ipaInvoiceInfo | json}} -->
+  <!-- Main Table -->
+  <div class="table-responsive mt-3">
+    <table class="table table-bordered text-center align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>S.No</th>
+          <th>Description</th>
+          <th>Contract Value</th>
+          <th>Cumulative</th>
+          <th>Previous</th>
+          <th>Current</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Work Items -->
+        <tr *ngFor="let row of tableData">
+          <td>{{ row.sNo }}</td>
+          <td class="text-start">{{ row.description }}</td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.contractValue" (ngModelChange)="updateInvoice()"
+              class="form-control text-end input-box" />
+          </td>
+          <td class="text-end">{{ (row.previous + row.current) || 0 }}</td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.previous" (ngModelChange)="updateInvoice()"
+              class="form-control text-end input-box" /></td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.current" (ngModelChange)="updateInvoice()"
+              class="form-control text-end input-box" /></td>
+        </tr>
+
+        <!-- Subtotal -->
+        <tr class="fw-bold">
+          <td colspan="2">Sub Total</td>
+          <td class="text-end">{{ subTotalAmount | number: '1.2-2' }}</td>
+          <td class="text-end">{{ subTotalPrevious + subTotalCurrent | number: '1.2-2' }}</td>
+          <td class="text-end">{{ subTotalPrevious | number: '1.2-2' }}</td>
+          <td class="text-end">{{ subTotalCurrent | number: '1.2-2' }}</td>
+        </tr>
+
+        <!-- Deductions -->
+        <tr *ngFor="let row of deductions">
+          <td>{{ row.sNo }}</td>
+          <td class="text-start">
+            <div class="w-100 d-flex justify-content-between">
+              <div>{{ row.description }}</div>
+              <div *ngIf="row.percentage">{{row.percentage}}%</div>
+            </div>
+          </td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.contractValue" (ngModelChange)="updateInvoice()"
+              class="form-control text-end input-box" />
+          </td>
+          <td class="text-end">{{ row.previous + row.current }}</td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.previous" (ngModelChange)="updateInvoice()"
+              class="form-control text-end input-box" /></td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.current" (ngModelChange)="updateInvoice()"
+              class="form-control text-end input-box" /></td>
+        </tr>
+
+        <!-- Net Payable -->
+        <tr class="fw-bold table-success">
+          <td colspan="2">Net Payable</td>
+          <td class="text-end">{{ netTotalPayable | number: '1.2-2' }}</td>
+          <td class="text-end">{{ netPayableCummulative | number: '1.2-2' }}</td>
+          <td class="text-end">{{ netPayablePrevious | number: '1.2-2' }}</td>
+          <td class="text-end">{{ netPayableCurrent | number: '1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

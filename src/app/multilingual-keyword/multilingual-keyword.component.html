@@ -1,0 +1,93 @@
+<div class="mt-5">
+    <div class="d-flex justify-content-between">
+        <h5 class="fw-bold">Multilingual Keyword</h5>
+        <div class="d-flex gap-2">
+            <input type="text" class="form-control border-none" placeholder="Search ..." [(ngModel)]="searchQuery"
+                (input)="globalSearch()">
+            <button class="btn add-btn" (click)="openFieldForm()">Add New Field</button>
+            <!-- <button class="btn" *ngIf="!isEditMode" (click)="isEditMode = !isEditMode">Edit</button>
+            <ng-container *ngIf="isEditMode">
+                <button class="btn" (click)="isEditMode = !isEditMode">Cancel</button>
+                <button class="btn" (click)="updateMultilingual()">Update</button>
+            </ng-container> -->
+        </div>
+    </div>
+    <div class="card shadow-lg p-3 mt-3">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>S.No</th>
+                    <th>Keyword</th>
+                    <th>English Description </th>
+                    <th>Arabic Description</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of paginatedData; index as i">
+                    <ng-container *ngIf="!isEditMode; else inputMode">
+                          <td>{{ i + 1 }}</td>
+                        <td>{{data.variable}}</td>
+                        <td>{{data.english}}</td>
+                        <td>{{data.arabic}}</td>
+                        <td class="text-center"><button class="btn" (click)="editMultilingual(data)">Edit</button></td>
+                    </ng-container>
+                    <ng-template #inputMode>
+                        <td>{{data.variable}}</td>
+                        <td>
+                            <textarea class="form-control  w-100" rows="1"
+                                [(ngModel)]="multilingualList[i].english"></textarea>
+                        </td>
+                        <td>
+                            <textarea class="form-control  w-100" rows="1"
+                                [(ngModel)]="multilingualList[i].arabic"></textarea>
+                        </td>
+                    </ng-template>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex justify-content-start align-items-center mb-4 mt-3" *ngIf="multilingualList.length > 0">
+        <div class="d-flex align-items-center">
+            <label for="pageSize" class="mt-2 mb-0">Show</label>
+            <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+                (change)="updatePageSize(pageSize)">
+                <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+            </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+            <button class="btn btn-outline-secondary" (click)="prevPage()"
+                [disabled]="currentPage === 1">Previous</button>
+            <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+            <button class="btn btn-outline-secondary" (click)="nextPage()"
+                [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+    </div>
+</div>
+
+<!--  confirmation  modal  -->
+<div class="overlay" [ngStyle]="{'display' : isShowDialog ? 'block' : 'none'}">
+    <form [formGroup]="addNewFieldForm">
+        <div class="dialog">
+            <h5 class="fw-bold">{{screenType | titlecase}} New Field</h5>
+            <div class="mt-3">
+                <label class="required" for="">Keyword</label>
+                <input type="text" class="form-control" formControlName="field">
+            </div>
+            <div class="mt-2">
+                <label class="required" for="">English Description</label>
+                <input type="text" class="form-control" formControlName="englishDescription">
+            </div>
+            <div class="mt-2">
+                <label class="required" for="">Arabic Description</label>
+                <input type="text" class="form-control" formControlName="arabicDescription">
+            </div>
+            <div class="actions">
+                <button class="btn btn-cancel" (click)="cancelDialog()">Cancel</button>
+                <button class="btn btn-confirm" (click)="addUpdateMultilingual()">Confirm</button>
+            </div>
+        </div>
+    </form>
+</div>
+<!--  confirmation  modal -->

@@ -1,0 +1,74 @@
+<div class="viewer-wrapper height-full">
+
+  <!-- Top Header -->
+  <div class="controls d-flex justify-content-between">
+    <h5 class="fw-bold mb-0">BIM Viewer</h5>
+    <!-- <input type="file" (change)="onFileSelected($event)" class="file-input" /> -->
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+
+    <!-- Sidenav -->
+    <div class="sidenav">
+      <h6 class="sidenav-title">Tools</h6>
+
+      <!-- Measurement Buttons -->
+      <button class="tool-btn" (click)="toggleMeasurement()" [class.active]="isMeasuring">
+        📏 Measurement
+      </button>
+
+      <button class="tool-btn"
+              (click)="toggleMeasurementsVisibility()"
+              [disabled]="measureLines.length === 0">
+        👁 {{ measureVisible ? 'Hide' : 'Show' }} Measurements
+      </button>
+
+      <button class="tool-btn"
+              (click)="clearMeasurements()"
+              [disabled]="measureLines.length === 0">
+        🧹 Clear Measurements
+      </button>
+
+      <!-- Annotation Buttons -->
+      <h6 class="sidenav-title mt-4">Annotations</h6>
+      <button class="tool-btn" (click)="toggleAnnotation()" [class.active]="isAnnotating">
+        📝 Add Annotation
+      </button>
+
+      <button class="tool-btn"
+              (click)="toggleAnnotationsVisibility()"
+              [disabled]="annotations.length === 0">
+        👁 {{ annotationVisible ? 'Hide' : 'Show' }} Annotations
+      </button>
+
+      <button class="tool-btn"
+              (click)="clearAnnotations()"
+              [disabled]="annotations.length === 0">
+        🧹 Clear Annotations
+      </button>
+
+      <!-- Views -->
+      <h6 class="sidenav-title mt-4">Views</h6>
+      <button class="tool-btn" (click)="setPresetView('top')">⬆ Top</button>
+      <button class="tool-btn" (click)="setPresetView('front')">➡ Front</button>
+      <button class="tool-btn" (click)="setPresetView('side')">➡ Side</button>
+      <button class="tool-btn" (click)="setPresetView('iso')">⤢ Isometric</button>
+    </div>
+
+    <!-- Viewer -->
+    <div #viewer class="viewer"></div>
+
+  </div>
+
+  <!-- Annotation Popup -->
+  <div class="annotation-popup" *ngIf="showNoteInput">
+    <h4>Add Annotation</h4>
+    <textarea [(ngModel)]="noteText" placeholder="Enter note here..."></textarea>
+    <div class="popup-buttons">
+      <button class="save-btn" (click)="saveAnnotationNote()">Save</button>
+      <button class="cancel-btn" (click)="cancelAnnotationNote()">Cancel</button>
+    </div>
+  </div>
+
+</div>

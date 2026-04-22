@@ -1,0 +1,70 @@
+<div class="container mt-5">
+  <!-- Header Section -->
+  <div class="text-center mt-5">
+    <h3 class="text-center mt-5">Graphical Representation of DPR Details</h3>
+  </div>
+
+  <div class="row">
+    <!-- First Chart -->
+    <div class="col-md-6 text-center">
+      <apx-chart
+        [series]="firstChartOptions.series"
+        [chart]="firstChartOptions.chart"
+        [labels]="firstChartOptions.labels"
+        [title]="firstChartOptions.title"
+        (dataPointSelection)="onChartClick($event)"
+        style="display: 500px;width: 500px;">
+      </apx-chart>
+      <p>Site Engineer-wise details w.r.t activity assigned</p>
+
+      <!-- Buttons to select categories -->
+      <div>
+        <button *ngFor="let label of firstChartLabels; let i = index"
+                class="btn btn-primary mt-2"
+                (click)="onCategoryClick(label)"
+                ngbTooltip="Open Chart">
+          {{ label }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Second Chart (Only Shows After Button Click or Chart Click) -->
+    <div class="col-md-6 text-center" *ngIf="isSecondChartVisible">
+      <apx-chart
+        [series]="secondChartOptions.series"
+        [chart]="secondChartOptions.chart"
+        [labels]="secondChartOptions.labels"
+        [title]="secondChartOptions.title"
+        style="display: 400px;width: 400px;">
+      </apx-chart>
+      <p>{{ secondChartTitle + ' Chart' }}</p>
+      <button class="btn btn-secondary mt-3" ngbTooltip="Hide Chart" (click)="goBackToFirstChart()">Hide</button>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <!-- Third Chart -->
+    <div class="col-md-6 text-center">
+      <apx-chart
+        [series]="thirdChartOptions.series"
+        [chart]="thirdChartOptions.chart"
+        [labels]="thirdChartOptions.labels"
+        [title]="thirdChartOptions.title"
+        style="display: 500px;width: 500px;">
+      </apx-chart>
+      <p>Overall Site Progress w.r.t Activity</p>
+    </div>
+
+    <!-- Fourth Chart -->
+    <div class="col-md-6 text-center">
+      <apx-chart
+        [series]="fourthChartOptions.series"
+        [chart]="fourthChartOptions.chart"
+        [labels]="fourthChartOptions.labels"
+        [title]="fourthChartOptions.title"
+        style="display: 500px;width: 500px;">
+      </apx-chart>
+      <p>BOQ Items Completed</p>
+    </div>
+  </div>
+</div>

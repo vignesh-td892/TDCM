@@ -1,0 +1,107 @@
+<div class="container mt-5">
+
+  <div class="d-flex justify-content-between">
+    <div>
+      <ul class="nav nav-tabs">
+        <li class="nav-item" *ngFor="let tab of tabs">
+          <a class="nav-link" [class.active]="tab.active" (click)="onTabClick(tab.name)">
+            {{ tab.name }}
+          </a>
+        </li>
+
+      </ul>
+    </div>
+    <button class="btn right" (click)="goBack()">Back</button>
+
+  </div>
+
+
+  <div class="tab-content mt-3">
+    <div class="tab-pane active">
+      <!-- <h5>{{ selectedTab }} Details</h5> -->
+      <!-- <p>Display dynamic content here for {{ selectedTab }}.</p> -->
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Activity ID</th>
+              <th>BOQ ID</th>
+              <th>Activity Description</th>
+              <th>WBS Name</th>
+              <th>BOQ Qty</th>
+              <th>Planned Start</th>
+              <th>Planned Finish</th>
+              <th>Actual Start</th>
+              <th>Actual Finish</th>
+              <th>Assigned To</th>
+              <th>Status</th>
+              <th>BOQ Description</th>
+              <th>Is Assigned</th>
+              <th>Performance</th>
+              <th>Schedule %</th>
+              <th>Actual Work Done Qty</th>
+              <th>Is Finish Delayed</th>
+              <th>Executed Qty</th>
+              <th>Shift Start Time</th>
+              <th>Shift End Time</th>
+              <th>Break Time</th>
+              <th>Hours Worked</th>
+              <th>Is Present</th>
+              <th>Overtime Hours</th>
+              <th>Total Hours Worked</th>
+              <th>Planned Productivity</th>
+              <th>Actual Productivity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let activity of filteredStatusData; index as i">
+              <td>{{ activity.activityId }}</td>
+              <td>{{ activity.boqId }}</td>
+              <td>{{ activity.activityDescription }}</td>
+              <td>{{ activity.wbsName || 'N/A' }}</td>
+              <td>{{ activity.boqQty || 'N/A' }}</td>
+              <td>{{ activity.plannedStart | date:'short' }}</td>
+              <td>{{ activity.plannedFinish | date:'short' }}</td>
+              <td>{{ activity.actualStart ? (activity.actualStart | date:'short') : 'N/A' }}</td>
+              <td>{{ activity.actualFinish ? (activity.actualFinish | date:'short') : 'N/A' }}</td>
+              <td>{{ activity.assignedTo || 'N/A' }}</td>
+              <td>{{ activity.activityStatus }}</td>
+              <td>
+                <!-- {{ activity.boqDescription || 'N/A' }} -->
+                {{ activity.boqDescription
+                ? (activity.boqDescription | slice:0:(truncatedRow[i] ? activity?.boqDescription.length : truncateLimit))
+                : 'N/A' }}
+                <span
+                  *ngIf="!truncatedRow[i] && activity.boqDescription && activity?.boqDescription.length > truncateLimit">...</span>
+                <span *ngIf="activity?.boqDescription && activity?.boqDescription.length > truncateLimit"
+                  style="cursor: pointer" class="text-primary" (click)="truncatedRow[i] = !truncatedRow[i];">
+                  {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+
+              </td>
+              <td>{{ activity.isAssigned ? 'Yes' : 'No' }}</td>
+              <td>{{ activity.performance || 'N/A' }}</td>
+              <td>{{ activity.schedulePerc || 'N/A' }}</td>
+              <td>{{ activity.actualWorkDoneQty || 'N/A' }}</td>
+              <td>{{ activity.isFinishDelayed ? 'Yes' : 'No' }}</td>
+              <td>{{ activity.executedQty || 'N/A' }}</td>
+              <td>{{ activity.shiftStartTime || 'N/A' }}</td>
+              <td>{{ activity.shiftEndTime || 'N/A' }}</td>
+              <td>{{ activity.breakTime || 'N/A' }}</td>
+              <td>{{ activity.hoursWorked || 'N/A' }}</td>
+              <td>{{ activity.isPresent ? 'Yes' : 'No' }}</td>
+              <td>{{ activity.overTimeHours || 'N/A' }}</td>
+              <td>{{ activity.totalHoursWorked || 'N/A' }}</td>
+              <td>{{ activity.plannedProductivity || 'N/A' }}</td>
+              <td>{{ activity.actualProductivity || 'N/A' }}</td>
+            </tr>
+            <tr *ngIf="filteredStatusData.length === 0">
+              <td colspan="15" class="text-center">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>

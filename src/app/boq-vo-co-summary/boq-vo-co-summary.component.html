@@ -1,0 +1,42 @@
+<div class="container mt-5">
+    <div class="d-flex">
+        <h5 class="fw-bold">Variation / Change Order Summary</h5>
+    </div>
+    <div class="table-responsive my-3">
+        <div class="d-flex justify-content-end">
+            <div class="mb-2">
+                <button class="btn" (click)="exportSummaryData()">Download</button>
+            </div>
+        </div>
+        <table class="table table-bordered text-center align-middle">
+            <thead>
+                <tr>
+                    <th *ngFor="let header of tableHeaders">{{header}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of summaryData">
+                    <td>{{data.id}}</td>
+                    <td>{{data.createdDate | date:'d MMM yyyy'}}</td>
+                    <td>{{data.boqNo}}</td>
+                    <td>{{data.scopeEnglish}}</td>
+                    <td>{{data.voDetails}}</td>
+                    <td>{{data.contractQty}}</td>
+                    <td>{{data.revisedTotalQty || 0}}</td>
+                    <td>{{data.perUnitPriceAfterDiscount || 0}}</td>
+                    <td>{{data.revisedTotalCost || 0}}</td>
+                    <td>{{data.status || '-' }}</td>
+                </tr>
+                <tr *ngIf="summaryData.length === 0">
+                    <td colspan="9">No Records Found</td>
+                </tr>
+            </tbody>
+            <tfoot *ngIf="summaryData.length > 0">
+                <tr class="fw-bold ">
+                    <td colspan="8">Total</td>
+                    <td colspan="1">{{cummulativeAmount}}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,178 @@
+@mixin resourcePlannerTheme {
+  // Green palette (distinct from Project Director)
+  $primary-green: #2E8B57; // Sea green
+  $dark-green: #1F6F46; // Deeper green
+  $accent-teal: #00A67D; // Teal accent
+  $light-green: #DFF5EA; // Soft background
+  $ultra-light-green: #F1FBF6; // Very light highlight
+  $white: #ffffff;
+  $background: #f9fcff;
+
+  $gradient-main: linear-gradient(135deg, $primary-green, $accent-teal);
+
+  .nav-link.active>.parent-menu {
+    color: $white !important;
+  }
+
+  .nav-item .nav-link.active {
+    color: $white !important;
+  }
+
+  .main-con {
+    background: $background;
+  }
+
+  .form-sections-container {
+    border: 1px solid $primary-green;
+  }
+
+  table tr th {
+    background: $gradient-main;
+    color: $white;
+  }
+
+  .header {
+    background: $gradient-main !important;
+    color: $white !important;
+  }
+
+  .footer {
+    background: $gradient-main !important;
+    height: auto;
+    color: $white;
+  }
+
+  .sidebar {
+    background-color: $dark-green !important;
+  }
+
+  .active-submenu {
+    background-color: $accent-teal !important;
+    color: $white !important;
+  }
+
+  .nav-item {
+    .nav-link {
+      &.active {
+        background: $gradient-main;
+        color: $white;
+      }
+
+      &:hover {
+        background-color: $accent-teal;
+        color: $white;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .btn {
+    line-height: 1;
+    background: $gradient-main;
+    color: $white;
+    border: none;
+
+    &:active {
+      background-color: $dark-green;
+    }
+
+    &:hover {
+      background: linear-gradient(135deg, $accent-teal, $primary-green);
+    }
+  }
+
+  .btn-link {
+    background-color: transparent !important;
+    color: $accent-teal !important;
+    border: none;
+  }
+
+  .nav-tabs {
+    .nav-link {
+      &.active {
+        font-weight: bold;
+        color: $white;
+        background: $accent-teal;
+        border-radius: 5px 5px 0 0;
+        border: 1px solid $accent-teal;
+
+        &:hover {
+          color: $white;
+          background: $accent-teal;
+        }
+      }
+
+      &:hover {
+        color: $accent-teal;
+        background-color: $ultra-light-green;
+        border-color: $accent-teal;
+      }
+    }
+  }
+
+  .navbar-light .navbar-brand,
+  .welcome-message>span {
+    color: $white !important;
+  }
+
+  .modal-header {
+    background: $gradient-main !important;
+    color: $white;
+  }
+
+  .modal-body {
+    background-color: $light-green !important;
+  }
+
+  .modal-footer {
+    background-color: $light-green !important;
+  }
+
+  .table-header th {
+    background: $gradient-main !important;
+    color: $white;
+  }
+
+  .table-dark {
+    background-color: $dark-green !important;
+  }
+
+  .child-header {
+    text-align: left;
+    padding-right: 10px;
+    color: $white;
+    font-weight: 500;
+    background: $gradient-main;
+  }
+
+  .first-page .first-row td {
+    background-color: $ultra-light-green !important;
+  }
+
+  .page-item.active .page-link {
+    z-index: 3;
+    background: $gradient-main !important;
+    border-color: $accent-teal !important;
+    color: $white !important;
+  }
+
+  ngb-pagination .page-item.active .page-link {
+    background: $gradient-main !important;
+    border-color: $accent-teal !important;
+    color: $white !important;
+  }
+
+  .custom-header {
+    background: $gradient-main;
+    color: $white;
+    cursor: pointer;
+  }
+
+  .filterIcon:hover {
+    background-color: $accent-teal;
+  }
+
+  td:hover {
+    color: $dark-green !important;
+  }
+}

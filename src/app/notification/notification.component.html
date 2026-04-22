@@ -1,0 +1,64 @@
+<!-- <div *ngIf="notifications?.length > 0; else noNotifications" class="mt-5">
+    <div *ngFor="let notification of notifications">
+      <div class="notification">
+        <p><strong>Description:</strong> {{ notification.description }}</p>
+        <p><strong>Date:</strong> {{ notification.date }}</p>
+      </div>
+    </div>
+  </div>
+  
+  <ng-template #noNotifications>
+    <p>No notifications available.</p>
+  </ng-template>
+   -->
+
+<div *ngIf="notifications?.length > 0; else noNotifications" class="mt-5">
+  <div class="d-flex justify-content-end mb-3">
+    <button class="btn" (click)="clearNotify()">Clear All</button>
+  </div>
+  <div *ngFor="let notification of notifications">
+
+    <div class="notification" (click)="openModal(notification,exportModal)" *ngIf="roleName !== 'QS Engineer'">
+      <div class="icon">
+        <!-- Show different icons based on readYN value -->
+        <span *ngIf="notification.readYN === 0" class="unread-icon">🔔</span>
+        <span *ngIf="notification.readYN === 1" class="read-icon">✔️</span>
+      </div>
+
+      <div class="details">
+        <p><strong>Description:</strong> {{ notification.description }}</p>
+      </div>
+    </div>
+    <div class="notification" (click)="route(notification)" *ngIf="roleName == 'QS Engineer'">
+      <div class="icon">
+        <!-- Show different icons based on readYN value -->
+        <span *ngIf="notification.readYN === 0" class="unread-icon">🔔</span>
+        <span *ngIf="notification.readYN === 1" class="read-icon">✔️</span>
+      </div>
+
+      <div class="details">
+        <p><strong>Description:</strong> {{ notification.description }}</p>
+      </div>
+      <div class="date-time">
+        {{ notification.date }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #exportModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Notification details</h5>
+    <button type="button" class="btn-close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <p><strong>Description:</strong> {{ selectedNotification.description }}</p>
+    <p><strong>Date:</strong> {{ selectedNotification.date | date:'short' }}</p>
+    <p><strong>Read Status:</strong> {{ selectedNotification.readYN === 0 ? 'Unread' : 'Read' }}</p>
+  </div>
+
+</ng-template>
+
+<ng-template #noNotifications>
+  <p class="margin-top">No notifications available.</p>
+</ng-template>

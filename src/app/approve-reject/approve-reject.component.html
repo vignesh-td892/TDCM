@@ -1,0 +1,301 @@
+<div *ngSwitchCase="2">
+    <!-- Your blank page -->
+    <div class="d-flex justify-content-between align-items-center" style="margin-top: 3rem;">
+      <div>
+        <h4>Approval / Reject List</h4>
+      </div>
+      <div class="text-end">
+        <button class="btn btn-primary createBtn" style="line-height: 0.5px;" ngbTooltip="Export Data"
+          [disabled]="!isAnyCheckboxSelected()" (click)="exportToExcel()">
+          <i class="bi bi-download"></i> Export
+        </button>
+      </div>
+    </div>
+    <!------------------------------------------ Approved and Rejected ------------------------------------------>
+    <div class="container mt-3 card shadow-lg p-4 bg-light">
+      <!-- Navigation Tabs -->
+      <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#all" type="button"
+            role="tab" aria-controls="all" aria-selected="true">All</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending" type="button"
+            role="tab" aria-controls="pending" aria-selected="false">Pending</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="approved-tab" data-bs-toggle="tab" data-bs-target="#approved" type="button"
+            role="tab" aria-controls="approved" aria-selected="false">Approved</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="rejected-tab" data-bs-toggle="tab" data-bs-target="#rejected" type="button"
+            role="tab" aria-controls="rejected" aria-selected="false">Rejected</button>
+        </li>
+      </ul>
+
+      <!-- Tab Contents -->
+      <div class="tab-content" id="myTabContent">
+        <!-- All Tab -->
+        <div class="tab-pane fade show active" id="all" role="tabpanel" aria-labelledby="home-tab">
+          <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+            <table class="table table-hover table-bordered mt-3" *ngIf="allList.length > 0; else noDataTemplate">
+              <thead class="table-dark">
+                <tr>
+                  <th class="text-center custom-header">
+                    <input type="checkbox" (change)="apprSelectAll($event)">
+                  </th>
+                  <th class="text-center py-2 custom-header" style="padding: 10px;"
+                    *ngFor="let header of approvedTableHeaders; let index = index" (click)="sortNewTable(index)">
+                    {{ header }}
+                    <span *ngIf="newSortColumn === index">
+                      <i [ngClass]="{
+                        'bi bi-caret-up-fill': newSortDirection === 'asc', 
+                        'bi bi-caret-down-fill': newSortDirection === 'desc'
+                      }">
+                      </i>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let list of allList.slice((allCurrentPageNumber - 1) * itemsPerPage, allCurrentPageNumber * itemsPerPage)">
+                  <td class="py-3 custom-row">
+                    <input type="checkbox" [(ngModel)]="list.isSelected" (change)="apprRowSelect(list)">
+                  </td>
+                  <td class="py-3" style="padding: 12px; width: 15%;">{{ list.boQNo }}</td>
+                  <td class="py-3" style="padding: 12px; width: 20%;">{{ list.activityId }}</td>
+                  <td class="truncate-cell py-3" style="width: 20%; padding: 12px;" [title]="list.activityName">{{
+                    list.activityName }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.executedQty }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.previousQty }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.comments }}</td>
+                  <td class="py-3" style="padding: 12px; width:14%;">
+                    <span class="status-dot" [ngClass]="getStatusClass(list.status)"></span>
+                    {{ getStatusText(list.status) }}
+                  </td>
+                  <td class="py-3" style="padding: 12px;">
+                    <!-- <i class="bi bi-eye-fill btn-md ms-2" ngbTooltip="View timeline"
+                      style="cursor: pointer; color: #381F59;" (click)="goToTimeline(list.id, timelineModal)"></i> -->
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ng-template #noDataTemplate>
+            <p class="text-center mt-3">No data found</p>
+          </ng-template>
+
+          <!-- Pagination and Entries Display -->
+          <div class="d-flex justify-content-end gap-3 mt-3" *ngIf="allList.length > 0">
+            <div class="d-flex align-items-center" style="margin-top: -15px;">
+              <label for="entries" class="form-label me-2 mb-0">Show</label>
+              <select class="form-select entry-select form-select-sm" id="entries" [(ngModel)]="itemsPerPage"
+                (change)="onApprPageSizeChange()">
+                <option *ngFor="let size of availablePageSizes" [value]="size">{{ size }}</option>
+              </select>
+            </div>
+
+            <ngb-pagination [(page)]="allCurrentPageNumber" [pageSize]="itemsPerPage" [collectionSize]="allList.length"
+              (pageChange)="allCurrentPageNumber = $event"></ngb-pagination>
+          </div>
+        </div>
+
+        <!-- Pending Tab -->
+        <div class="tab-pane fade" id="pending" role="tabpanel" aria-labelledby="pending-tab">
+          <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+            <table class="table table-hover table-bordered mt-3" *ngIf="pendingList?.length > 0; else noPendingData">
+              <thead class="table-dark">
+                <tr>
+                  <th class="text-center py-2 custom-header" style="padding: 10px;"
+                    *ngFor="let header of approvedTableHeaders; let index = index" (click)="sortNewTable(index)">
+                    {{ header }}
+                    <span *ngIf="newSortColumn === index">
+                      <i [ngClass]="{
+                        'bi bi-caret-up-fill': newSortDirection === 'asc', 
+                        'bi bi-caret-down-fill': newSortDirection === 'desc'
+                      }">
+                      </i>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let list of pendingList.slice((pendingCurrentPageNumber - 1) * itemsPerPage, pendingCurrentPageNumber * itemsPerPage)">
+                  <td class="py-3" style="padding: 12px;">{{ list.boQNo }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.activityId }}</td>
+                  <td class="truncate-cell py-3" style="width: 20%; padding: 12px;" [title]="list.activityName">{{
+                    list.activityName }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.executedQty }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.previousQty }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.comments }}</td>
+                  <td class="py-3" style="padding: 12px;">
+                    <span class="status-dot" [ngClass]="getStatusClass(list.status)"></span>
+                    {{ getStatusText(list.status) }}
+                  </td>
+                  <td class="py-3" style="padding: 12px;">
+                    <i class="bi bi-check-circle-fill btn-ld me-2"
+                      (click)="approveDprList(list.id, 2, list.updatedBy, '')" ngbTooltip="Approve"
+                      style="cursor: pointer; color: green;"></i>
+                    <i class="bi bi-x-circle-fill btn-md"
+                      (click)="openRejectDialog(list.id, 3, list.updatedBy,rejectReasonTemplate)" ngbTooltip="Reject"
+                      style="cursor: pointer; color: red;"></i>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <ng-template #rejectReasonTemplate let-modal>
+              <div class="modal-header">
+                <h4 class="modal-title">Give the reason for the rejection</h4>
+                <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <textarea class="form-control" [(ngModel)]="rejectReason" rows="4"
+                  placeholder="Enter reason here"></textarea>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="modal.dismiss('Cancel click')">Cancel</button>
+                <button type="button" class="btn btn-danger" (click)="submitRejectReason(modal)">Submit</button>
+              </div>
+            </ng-template>
+          </div>
+
+          <ng-template #noPendingData>
+            <p class="text-center mt-3">No pending items</p>
+          </ng-template>
+
+          <!-- Pagination and Entries Display -->
+          <div class="d-flex justify-content-end gap-3" *ngIf="pendingList.length > 0">
+            <div class="d-flex align-items-center" style="margin-top: -15px;">
+              <label for="entries" class="form-label me-2 mb-0">Show</label>
+              <select class="form-select entry-select form-select-sm" id="entries" [(ngModel)]="itemsPerPage"
+                (change)="onApprPageSizeChange()">
+                <option *ngFor="let size of availablePageSizes" [value]="size">{{ size }}</option>
+              </select>
+            </div>
+
+            <ngb-pagination [(page)]="pendingCurrentPageNumber" [pageSize]="itemsPerPage"
+              [collectionSize]="pendingList.length" (pageChange)="pendingCurrentPageNumber = $event"></ngb-pagination>
+          </div>
+        </div>
+
+        <!-- Approved Tab -->
+        <div class="tab-pane fade" id="approved" role="tabpanel" aria-labelledby="approved-tab">
+          <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+            <table class="table table-hover table-bordered mt-3" *ngIf="approvedList?.length > 0; else noApprovedData">
+              <thead class="table-dark">
+                <tr>
+                  <th class="text-center py-2 custom-header" style="padding: 10px;"
+                    *ngFor="let header of appRejTableHeaders; let index = index" (click)="sortNewTable(index)">
+                    {{ header }}
+                    <span *ngIf="newSortColumn === index">
+                      <i [ngClass]="{
+                        'bi bi-caret-up-fill': newSortDirection === 'asc', 
+                        'bi bi-caret-down-fill': newSortDirection === 'desc'
+                      }">
+                      </i>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let list of approvedList.slice((apprCurrentPageNumber - 1) * itemsPerPage, apprCurrentPageNumber * itemsPerPage)">
+                  <td class="py-3" style="padding: 12px;">{{ list.boQNo }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.activityId }}</td>
+                  <td class="truncate-cell py-3" style="width: 20%; padding: 12px;" [title]="list.activityName">{{
+                    list.activityName }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.executedQty }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.previousQty }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.comments }}</td>
+                  <td class="py-3" style="padding: 12px;">
+                    <span class="status-dot" [ngClass]="getStatusClass(list.status)"></span>
+                    {{ getStatusText(list.status) }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ng-template #noApprovedData>
+            <p class="text-center mt-3">No approved items</p>
+          </ng-template>
+
+          <!-- Pagination and Entries Display -->
+          <div class="d-flex justify-content-end gap-3" *ngIf="approvedList.length > 0">
+            <div class="d-flex align-items-center" style="margin-top: -15px;">
+              <label for="entries" class="form-label me-2 mb-0">Show</label>
+              <select class="form-select entry-select form-select-sm" id="entries" [(ngModel)]="itemsPerPage"
+                (change)="onApprPageSizeChange()">
+                <option *ngFor="let size of availablePageSizes" [value]="size">{{ size }}</option>
+              </select>
+            </div>
+
+            <ngb-pagination [(page)]="apprCurrentPageNumber" [pageSize]="itemsPerPage"
+              [collectionSize]="approvedList.length" (pageChange)="apprCurrentPageNumber = $event"></ngb-pagination>
+          </div>
+        </div>
+
+        <!-- Rejected Tab -->
+        <div class="tab-pane fade" id="rejected" role="tabpanel" aria-labelledby="rejected-tab">
+          <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+            <table class="table table-hover table-bordered mt-3" *ngIf="rejectedList?.length > 0; else noRejectedData">
+              <thead class="table-dark">
+                <tr>
+                  <th class="text-center py-2 custom-header" style="padding: 10px;"
+                    *ngFor="let header of appRejTableHeaders; let index = index" (click)="sortNewTable(index)">
+                    {{ header }}
+                    <span *ngIf="newSortColumn === index">
+                      <i [ngClass]="{
+                        'bi bi-caret-up-fill': newSortDirection === 'asc', 
+                        'bi bi-caret-down-fill': newSortDirection === 'desc'
+                      }">
+                      </i>
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let list of rejectedList.slice((rejectedCurrentPageNumber - 1) * itemsPerPage, rejectedCurrentPageNumber * itemsPerPage)">
+                  <td class="py-3" style="padding: 12px;">{{ list.boQNo }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.activityId }}</td>
+                  <td class="truncate-cell py-3" style="width: 20%; padding: 12px;" [title]="list.activityName">{{
+                    list.activityName }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.executedQty }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.previousQty }}</td>
+                  <td class="py-3" style="padding: 12px;">{{ list.comments }}</td>
+                  <td class="py-3" style="padding: 12px;">
+                    <span class="status-dot" [ngClass]="getStatusClass(list.status)"></span>
+                    {{ getStatusText(list.status) }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ng-template #noRejectedData>
+            <p class="text-center mt-3">No rejected items</p>
+          </ng-template>
+
+          <!-- Pagination and Entries Display -->
+          <div class="d-flex justify-content-end gap-3 mt-3" *ngIf="rejectedList.length > 0">
+            <div class="d-flex align-items-center" style="margin-top: -15px;">
+              <label for="entries" class="form-label me-2 mb-0">Show</label>
+              <select class="form-select entry-select form-select-sm" id="entries" [(ngModel)]="itemsPerPage"
+                (change)="onApprPageSizeChange()">
+                <option *ngFor="let size of availablePageSizes" [value]="size">{{ size }}</option>
+              </select>
+            </div>
+
+            <ngb-pagination [(page)]="rejectedCurrentPageNumber" [pageSize]="itemsPerPage"
+              [collectionSize]="rejectedList.length" (pageChange)="rejectedCurrentPageNumber = $event"></ngb-pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

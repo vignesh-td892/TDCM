@@ -1,0 +1,56 @@
+<div class="row mt-4">
+
+  <!-- Project Selection -->
+  <div class="col-md-4 d-flex align-items-center mt-4">
+    <label class="me-2 fw-bold">Project:</label>
+    <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+      <option value="" disabled>Select Project</option>
+      <option *ngFor="let option of projects" [value]="option.projectNumber">
+        {{ option.projectName }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Chart Type Selection -->
+  <div class="col-md-4 d-flex align-items-center mt-4">
+    <label class="me-2 fw-bold min-wdt">Chart Type:</label>
+    <select class="form-select" [(ngModel)]="selectedChartType" (change)="onChartTypeChange()">
+      <option value="bar">Bar</option>
+      <!-- <option value="pie">Pie</option> -->
+    </select>
+  </div>
+  <div class="col-md-4 d-flex justify-content-end">
+    <div>
+      <button class="btn mt-4" (click)="goBack()">Back</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Chart Card -->
+<div class="row">
+  <div class="col-lg-6 col-md-8 col-12 mt-3">
+    <div class="card p-0 shadow">
+      <h6 class="text-start px-3 pt-3 pb-0">Contract Value (vs) IPA Value (vs) Certified Value</h6>
+
+      <apx-chart [series]="mirbarchartSeries" [chart]="chartOptions" [labels]="mirbarchartLabels"
+        [dataLabels]="dataLabels" [colors]="colors" [plotOptions]="plotOptions" [legend]="legend"
+        [xaxis]="selectedChartType === 'bar' ? barXAxis : emptyXAxis"
+        [yaxis]="selectedChartType === 'bar' ? logYAxis : normalYAxis">
+      </apx-chart>
+
+    </div>
+  </div>
+  <div class="col-lg-6 col-md-8 col-12 mt-3">
+    <div class="card p-0 shadow">
+      <h6 class="text-start px-3 pt-3 pb-0">IPC Netpayable Value (vs) Amount Received (vs) Balance Amount</h6>
+
+      <apx-chart [series]="mirbarchartSeries2" [chart]="chartOptions2" [labels]="mirbarchartLabels2"
+        [dataLabels]="dataLabels" [colors]="colors" [plotOptions]="plotOptions" [legend]="legend"
+        [xaxis]="selectedChartType === 'bar' ? barXAxis : emptyXAxis"
+        [yaxis]="selectedChartType === 'bar' ? logYAxis : normalYAxis">
+      </apx-chart>
+
+    </div>
+  </div>
+</div>

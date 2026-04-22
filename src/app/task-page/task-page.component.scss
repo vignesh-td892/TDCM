@@ -1,0 +1,65 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+th {
+  background-color: #f2f2f2;
+  text-align: left;
+}
+
+button {
+  background: none;
+  border: none;
+}
+
+.quantify {
+  // background-color: #381F59 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 2px;
+}
+
+.margin-top {
+  margin-top: 5em !important;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+.task-page-wrapper {}
+
+.fixed-wrap {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.col-wrap {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.table-responsive table {
+  font-size: 12px;
+}
+
+.hyper-link {
+  color: blue;
+  cursor: pointer;
+  // text-decoration: underline;
+}

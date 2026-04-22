@@ -1,0 +1,169 @@
+<div class="container mt-3">
+  <div class="row">
+    <div class="mt-4 me-3 col-12 p-0" *ngIf="roleName == 'QAQC Manager' || roleName == 'QAQC Admin' ">
+      <h5 class="card-title pull-right fw-bold">QAQC Manager FIR-Activites</h5>
+    </div>
+    <div class="col-md-4 d-flex align-items-center mt-3  p-0" *ngIf="roleName == 'QAQC Admin'">
+      <label for="department" class=" me-2 font-weight-bold fw-bold">Project:</label>
+      <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+        <option value="undefined" selected>Select Project</option>
+        <option *ngFor="let option of projects" [value]="option.projectNumber">{{ option.projectName }}</option>
+      </select>
+    </div>
+    <div class="mt-4 me-3 col-12 p-0 d-flex justify-content-between align-items-center " *ngIf="roleName != 'QAQC Manager'&& roleName !='QAQC Admin'">
+      <h5 class="card-title fw-bold"> FIR-Activities</h5>
+       <button class="btn" (click)="locationBack()">Back</button>
+    </div>
+  </div>
+  <div class="row p-0 mt-3" *ngIf="roleName == 'QAQC Admin'">
+    <div class="col-md-6 card-border">
+      <h6 class="p-2">Fir Inspected</h6>
+      <div class="inspection-widget">
+        <div class="info-row">
+          <div class="info-box blue">
+            <span class="number">{{firCounts?.totalFir ? firCounts?.totalFir : 0}}</span>
+            <span class="label">Total UP to Now</span>
+          </div>
+
+          <div class="info-box orange">
+            <span class="number">{{firCounts?.currentMonthFir ? firCounts?.currentMonthFir : 0}}</span>
+            <span class="label">This Month</span>
+          </div>
+
+          <div class="info-box teal">
+            <span class="number">{{firCounts?.pastMonth ? firCounts?.pastMonth : 0}}</span>
+            <span class="label">Last Month</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 card-border">
+      <h6 class="p-2">IR Status</h6>
+      <apx-chart [series]="overAllFirChart.series" [chart]="overAllFirChart.chart" [colors]="overAllFirChart.colors"
+        [plotOptions]="overAllFirChart.plotOptions" [legend]="overAllFirChart.legend" [labels]="overAllFirChart.labels"
+        [responsive]="overAllFirChart.responsive"></apx-chart>
+    </div>
+    <div class="col-md-6 card-border mt-3">
+      <h6 class="p-2">FIR Review</h6>
+      <div class="chart-container">
+        <!-- <apx-chart class="chart-container d-flex align-items-end justify-content-center"
+                            [series]="dprqReview.series" [chart]="dprqReview.chart" [labels]="dprqReview.labels"
+                            [dataLabels]="dprqReview.dataLabels" [plotOptions]="dprqReview.plotOptions"
+                            [fill]="dprqReview.fill" [legend]="dprqReview.legend">
+                        </apx-chart> -->
+        <apx-chart [series]="dprqReview.series" [chart]="dprqReview.chart" [xaxis]="dprqReview.xaxis"
+          [dataLabels]="dprqReview.dataLabels" [plotOptions]="dprqReview.plotOptions" [tooltip]="dprqReview.tooltip"
+          [legend]="dprqReview.legend" [colors]="dprqReview.colors"></apx-chart>
+      </div>
+    </div>
+    <div class="col-md-6 card-border mt-3">
+      <h6 class="p-2">Fir Status</h6>
+      <apx-chart [series]="firLogChart.series" [chart]="firLogChart.chart" [colors]="firLogChart.colors"
+        [plotOptions]="firLogChart.plotOptions" [legend]="firLogChart.legend" [labels]="firLogChart.labels"
+        [responsive]="firLogChart.responsive"></apx-chart>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <ul class="nav nav-tabs">
+
+      <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="tab" id="i" (click)="currentTab('i')"
+          [class.active]="selectedTab === 'i'">
+          Inprogress</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link " data-bs-toggle="tab" id="a" (click)="currentTab('a')"
+          [class.active]="selectedTab === 'a'">Code A</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link " data-bs-toggle="tab" id="b" (click)="currentTab('b')"
+          [class.active]="selectedTab === 'b'">Code B</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link " data-bs-toggle="tab" id="c" (click)="currentTab('c')"
+          [class.active]="selectedTab === 'c'">Code C</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link " data-bs-toggle="tab" id="d" (click)="currentTab('d')"
+          [class.active]="selectedTab === 'd'">Code D</a>
+      </li>
+    </ul>
+  </div>
+  <div class="d-flex justify-content-between align-items-center mb-2 mt-3">
+    <p>
+      <strong>Count : </strong>{{ this.count }}
+    </p>
+    <div class="d-flex">
+      <input type="text" class="form-control w-100 pull-right" placeholder="Search ..." [(ngModel)]="searchQuery"
+        (keyup)="filterActivities()">
+      <i class="bi bi-funnel filter-div pull-right " (click)="toggleFilter()"></i>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-bordered custom-header">
+      <thead class="bg-light ">
+        <tr>
+          <th *ngFor="let header of headers" (click)="sortData(header)">
+            {{ header }} <span *ngIf="sortColumn === header"> <i [ngClass]="{
+                      'bi bi-caret-up-fill': sortDirection === 'asc',
+                      'bi bi-caret-down-fill': sortDirection === 'desc'
+                    }"></i></span>
+            <input *ngIf="isFiltering" type="text" class="form-control form-control-sm mt-1"
+              [(ngModel)]="filters[header]" (keyup)="applyFilter()" (keydown)="applyFilter()" placeholder="Filter">
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of currentData; index as ind">
+          <td>{{data.issuedFIRNo}}</td>
+          <td>
+            <!-- {{data.description}} -->
+            {{ data.description | slice : 0 : (truncatedDescRow[ind] ? data?.description.length : truncateLimit) }}<span
+              *ngIf="!truncatedDescRow[ind] && data?.description.length > truncateLimit">...</span><span
+              *ngIf="data?.description.length > truncateLimit" style="cursor: pointer" class="text-primary"
+              (click)="truncatedDescRow[ind] = !truncatedDescRow[ind];">
+              {{ truncatedDescRow[ind] ? 'Show Less' : 'Read More' }}
+            </span>
+          </td>
+          <td>{{data.boqNo}}</td>
+          <td>
+            <!-- {{data.shortDescription}} -->
+            {{ data.shortDescription | slice : 0 : (truncatedBoqDescRow[ind] ? data?.shortDescription.length
+            :truncateLimit)}}<span
+              *ngIf="!truncatedBoqDescRow[ind] && data?.shortDescription.length > truncateLimit">...</span><span
+              *ngIf="data?.shortDescription.length > truncateLimit" style="cursor: pointer" class="text-primary"
+              (click)="truncatedBoqDescRow[ind] = !truncatedBoqDescRow[ind];">
+              {{ truncatedBoqDescRow[ind] ? 'Show Less' : 'Read More' }}
+            </span>
+          </td>
+          <td>{{data.divisions}}</td>
+          <td>{{data.fiR_Line.mirNo}}</td>
+          <td>{{data.mirStatus}}</td>
+          <td>{{data.inspectionDate | date:'dd MMM yyyy'}}</td>
+          <td>{{ data.clientApprovalStatus ? data.clientApprovalStatus : 'Inprogress' }}</td>
+          <td>{{data.revisionNo}}</td>
+          <td>{{data.clientSubmissionDate | date:'dd-MM-yyyy'}}</td>
+
+        </tr>
+      </tbody>
+    </table>
+    <h6 *ngIf="firDetails.length == 0" class="text-center">No data found</h6>
+    <div class="d-flex justify-content-start align-items-center " *ngIf="firDetails.length > 0">
+      <div class="d-flex align-items-center">
+        <label for="pageSize" class="mt-2 mb-0">Show</label>
+        <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize" (change)="updatePageSize(pageSize)">
+          <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+
+      <div class="ms-2 d-flex align-items-center">
+        <button class="btn btn-outline-secondary" (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+        <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+        <button class="btn btn-outline-secondary" (click)="nextPage()"
+          [disabled]="currentPage === totalPages()">Next</button>
+      </div>
+    </div>
+  </div>
+
+</div>

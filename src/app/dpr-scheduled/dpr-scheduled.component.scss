@@ -1,0 +1,48 @@
+.custom-header {
+  text-align: center;
+  font-weight: bold;
+}
+
+.truncate-cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-responsive {
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.table-dark {
+  background-color: #343a40;
+  color: white;
+}
+
+.createBtn {
+  padding: 5px 15px;
+  font-size: 14px;
+}
+
+.table th, .table td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.card {
+  padding: 1rem;
+}
+
+.mt-3 {
+  margin-top: 1rem !important;
+}
+
+.ms-2 {
+  margin-left: 0.5rem !important;
+}
+table .custom-header span{
+  width: 100% !important;
+}
+table tbody tr{
+  width: 100% !important;
+}

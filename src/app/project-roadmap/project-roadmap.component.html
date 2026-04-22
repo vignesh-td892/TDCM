@@ -1,0 +1,76 @@
+<div class="mt-5">
+    <h5 class="fw-bold">Project Roadmap</h5>
+    <div class="col-md-4 d-flex align-items-center mt-3" *ngIf="isPdLogin">
+        <label for="department" class="me-2 font-weight-bold fw-bold">Project:</label>
+        <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+            <option value="undefined" disabled hidden selected>Select Project</option>
+            <option value="">All Projects</option>
+            <option *ngFor="let option of projectList" [value]="option.projectNumber">{{ option.projectName }}</option>
+        </select>
+    </div>
+    <ng-container *ngIf="boqList.length">
+        <div class="d-flex justify-content-end gap-2">
+            <button class="btn" (click)="expandAll()" *ngIf="!isExpanded">Expand All</button>
+            <button class="btn" (click)="collapseAll()" *ngIf="isExpanded">Collapse All</button>
+            <button class="btn" (click)="exportRoapmap()"><i class="bi bi-download mr-2"></i> Export</button>
+        </div>
+        <div class="table-container">
+            <table class="boq-table">
+                <!-- Header Row -->
+                <thead>
+                    <tr>
+                        <th class="col-id">BOQ/Activity ID</th>
+                        <th class="col-desc">Description</th>
+                        <th class="col-duration">Duration (days)</th>
+                        <th class="col-small">Planned Start</th>
+                        <th class="col-small">Planned Finish</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Project Row -->
+                    <tr class="project-row">
+                        <td class="col-id" colspan="2">{{ project?.name }}</td>
+                        <td class="col-duration">{{ project?.duration }}</td>
+                        <td class="col-small">{{ project?.startDate | date : 'dd-MM-yyyy' }}</td>
+                        <td class="col-small">{{ project?.endDate | date : 'dd-MM-yyyy' }}</td>
+                    </tr>
+
+                    <!-- BOQ Rows -->
+                    <ng-container *ngFor="let boq of boqList">
+                        <tr class="boq-row">
+                            <td>{{ boq.boqNo }}</td>
+                            <td>
+    <span *ngIf="boq.activities?.length"
+          (click)="toggleActivities(boq)"
+          class="toggle-btn">
+      {{ boq.expanded ? '▼' : '▶' }}
+    </span>
+
+    {{ getBoqDescription(boq) }}
+
+    <span *ngIf="boq.boqDescription?.length > 50"
+          class="read-more"
+          (click)="toggleReadMore(boq)">
+      {{ boq.showMore ? ' Read less' : '... Read more' }}
+    </span>
+  </td>
+                            <td class="col-duration">{{ boq.duration.toFixed(0) }}</td>
+                            <td class="col-small">{{ boq.startDate | date : 'dd-MM-yyyy' }}</td>
+                            <td class="col-small">{{ boq.endDate | date : 'dd-MM-yyyy' }}</td>
+                        </tr>
+
+                        <!-- Activity Rows -->
+                        <tr *ngFor="let act of boq.activities" [hidden]="!boq.expanded" class="activity-row">
+                            <td>{{ act.activityId }}</td>
+                            <td class="activity-description">{{ act.activityName }}</td>
+                            <td class="col-duration">{{ act.duration.toFixed(0) }}</td>
+                            <td class="col-small">{{ act.startDate | date : 'dd-MM-yyyy' }}</td>
+                            <td class="col-small">{{ act.endDate | date : 'dd-MM-yyyy' }}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+    </ng-container>
+</div>

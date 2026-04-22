@@ -1,0 +1,232 @@
+@mixin qsEngineerTheme {
+  // Define color variables for better maintenance
+  $primary-green: #6B46C1;      // Main theme color (darker green)
+  $secondary-green: #553C9A;    // Secondary color for emphasis (darker)
+  $hover-green: #9F7AEA;        // Lighter green for hover states
+  $light-green: #B794F4;        // Very light green for backgrounds
+  $ultra-light-green: #E9D8FD;  // Extremely light green for subtle highlights
+  $neutral-light: #F0F4F1;      // Neutral light color for backgrounds
+  $white: #ffffff;
+
+
+  .form-sections-container{
+    border: 1px #6B46C1 solid;
+  }
+  ::ng-deep button.fc-today-button.fc-button.fc-button-primary {
+    background-color: #553C9A !important ;
+  }
+
+  table tr th{
+    background-color: #6B46C1;
+    color: white;
+
+  }
+  .quantify{
+    background-color: #6B46C1 !important;
+    color: #ffffff !important;
+  }
+  .back-btn{
+    background-color: #6B46C1 !important;
+    columns: #fff;
+    border: none !important;
+    color: #ffffff !important;
+  }
+  .bg-primary{
+    background-color: #6B46C1 !important;
+  }
+
+  // Header and Footer
+  .header {
+    background-color: $primary-green !important;
+    color: $white !important;
+  }
+  h5.navbar-brand.fw-bold.ms-4.mt-2 {
+      color: #ffffff !important;
+  }
+  span.welcome-message.d-none.d-lg-inline.text-white {
+    .fw-bold{
+    color: #ffffff !important;
+    }
+   
+}
+footer.footer.text-center.d-flex {
+  .text-black{
+    color: #ffffff !important;
+  }
+}
+
+  .footer {
+    background-color: $primary-green !important;
+    height: auto;
+    color: $white;
+  }
+
+  // Navigation
+  .sidebar {
+    background-color: $secondary-green !important;
+  }
+
+  .active-submenu {
+    background-color: $secondary-green !important;
+    color: $white !important;
+  }
+
+  .nav-item {
+    .nav-link {
+      &.active {
+        background-color: $secondary-green;
+        color: $white;
+      }
+      &:hover {
+        background-color: $hover-green;
+        color: $white;
+        cursor: pointer;
+      }
+    }
+  }
+
+  // Buttons
+  .btn {
+    line-height: 1;
+    background-color: $secondary-green;
+    color: $white;
+    border-color: $secondary-green;
+    background-color:#6B46C1 ;
+    border-color: #6B46C1;
+
+    &:active {
+      background-color: $secondary-green;
+    }
+
+    &:hover {
+      background-color: $hover-green;
+      border-color: $hover-green;
+    }
+  }
+
+  .btn-link {
+    background-color: transparent !important;
+    color: $hover-green !important;
+    border: none;
+  }
+
+  // Tabs
+  .nav-tabs {
+    .nav-link {
+      &.active {
+        font-weight: bold;
+        color: $white;
+        background-color: $hover-green;
+        border-radius: 5px 5px 0 0;
+        border: 1px solid $hover-green;
+
+        &:hover {
+          background-color: $hover-green;
+          color: $white;
+        }
+      }
+
+      &:hover {
+        color: $secondary-green;
+        background-color: $neutral-light;
+        border-color: $hover-green;
+      }
+    }
+  }
+
+  // Modal
+  .modal-header {
+    background-color: $secondary-green !important;
+    color: $white;
+  }
+
+  .modal-body {
+    background-color: $light-green !important;
+  }
+
+  .modal-footer {
+    background-color: $light-green !important;
+  }
+
+  // Tables
+  .table-dark {
+    background-color: $secondary-green !important;
+  }
+
+  .table-header th {
+    background-color: $hover-green !important;
+    color: $white;
+  }
+
+  .child-header {
+    text-align: left;
+    padding-right: 10px;
+    color: $white;
+    font-weight: 500;
+    background-color: $hover-green;
+  }
+
+  .first-page .first-row td {
+    background-color: $ultra-light-green !important;
+  }
+
+  // Pagination
+  .page-item.active .page-link {
+    background-color: $secondary-green !important;
+    border-color: $secondary-green !important;
+    color: $white !important;
+    z-index: 3;
+  }
+
+  ngb-pagination .page-item.active .page-link {
+    background-color: $secondary-green !important;
+    border-color: $secondary-green !important;
+    color: $white !important;
+  }
+
+  // Custom elements
+  .custom-header {
+    background-color: $secondary-green;
+    color: $white;
+    cursor: pointer;
+  }
+
+  .filterIcon:hover {
+    background-color: $hover-green;
+  }
+
+  td:hover {
+    color: $primary-green !important;
+    // animation: wobble 0.8s ease-in-out;
+  }
+
+  @keyframes wobble {
+    0% {
+      transform: translateX(0);
+    }
+
+    15% {
+      transform: translateX(-5px);
+    }
+
+    30% {
+      transform: translateX(5px);
+    }
+
+    45% {
+      transform: translateX(-5px);
+    }
+
+    60% {
+      transform: translateX(5px);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  //  .custom-progress-chart {
+  //   background: conic-gradient($primary-green 0% calc(var(--percent) * 1%), $ultra-light-green calc(var(--percent) * 1%) 100%);
+  // }
+}

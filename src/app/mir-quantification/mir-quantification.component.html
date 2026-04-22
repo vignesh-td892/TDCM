@@ -1,0 +1,314 @@
+<div class="container mt-5">
+  <!-- Task Page Section -->
+  <!-- <div class="task-page mb-3">
+        <h4 class="text-uppercase">Task Page</h4>
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <p> -->
+  <!-- <strong>MIR Selection:</strong> QS are accountable to quantify only for Code A & B MIRs -->
+  <!-- </p>
+            <select
+              class="form-select"
+              [(ngModel)]="selectedMir"
+              (change)="onMirChange()"
+
+              aria-label="Select MIR"
+            >
+              <option *ngFor="let mir of mirList" [value]="mir">
+                {{ mir }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    MIR Detail Page Section -->
+  <div class="mir-detail-page mt-2" *ngIf="showForm == false">
+    <div class="pull-right">
+      <button class="back-btn" (click)="goBack()">Back</button>
+    </div>
+    <h4 class="text-uppercase">MIR Detail Page</h4>
+
+    <form>
+      <div class="form-group row mb-3">
+        <label for="mirReference" class="col-md-4 col-form-label">MIR No.</label>
+        <div class="col-md-8">
+          <input type="text" id="mirReference" class="form-control" [value]="mirReference" disabled />
+        </div>
+      </div>
+
+      <div class="form-group row mb-3">
+        <label for="mirCode" class="col-md-4 col-form-label">MIR Code</label>
+        <div class="col-md-8">
+          <input type="text" id="mirCode" class="form-control" [value]="mirCode" disabled />
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label for="mirCode" class="col-md-4 col-form-label">Item Code</label>
+        <div class="col-md-8">
+          <input type="text" id="itemCode" class="form-control" [value]="itemCode" disabled />
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label for="mirCode" class="col-md-4 col-form-label">Item Description</label>
+        <div class="col-md-8">
+          <input type="text" id="itemDes" class="form-control" [value]="itemDes" disabled />
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label for="mirCode" class="col-md-4 col-form-label">InspectedQty</label>
+        <div class="col-md-8">
+          <input type="text" id="inspectedQty" class="form-control" [value]="inspectedQty" disabled />
+        </div>
+      </div>
+
+      <div class="form-group row mb-3">
+        <label for="consultantComments" class="col-md-4 col-form-label">Consultant Comments/Remarks</label>
+        <div class="col-md-8">
+          <textarea id="consultantComments" class="form-control" rows="3" [value]="consultantComments"
+            disabled></textarea>
+        </div>
+      </div>
+
+      <div class="form-group row mb-3">
+        <label for="mirDate" class="col-md-4 col-form-label">MIR Date</label>
+        <div class="col-md-8">
+          <input type="text" id="mirDate" class="form-control" [value]="mirDate" disabled />
+        </div>
+      </div>
+
+      <div class="form-group row mb-3">
+        <label for="deliveryNote" class="col-md-4 col-form-label">Delivery Note / GRN Ref. No.</label>
+        <div class="col-md-8">
+          <input type="text" id="deliveryNote" class="form-control" [value]="deliveryNote" disabled />
+        </div>
+      </div>
+      <!-- <div class="form-group row mb-3">
+          <label for="deliveryNote" class="col-md-4 col-form-label">MIR QTY</label>
+          <div class="col-md-8">
+            <input type="text" id="mirqty" class="form-control" [value]="mirqty"  disabled />
+          </div>
+        </div> -->
+      <div class="form-group row mb-3">
+        <label for="deliveryNote" class="col-md-4 col-form-label">BOQ QTY</label>
+        <div class="col-md-8">
+          <input type="text" id="boqqty" class="form-control" [value]="boqqty" disabled />
+        </div>
+      </div>
+      <div class="form-group row mb-3">
+        <label for="deliveryNote" class="col-md-4 col-form-label">BOQ Description</label>
+        <div class="col-md-8">
+          <input type="text" id="boqqty" class="form-control" [value]="boqDec" disabled />
+        </div>
+      </div>
+
+      <!-- <div class="form-group row mb-3">
+          <label for="deliveryNote" class="col-md-4 col-form-label">Delivery Note / GRN Ref. No.</label>
+          <div class="col-md-8">
+            <input type="text" id="deliveryNote" class="form-control" [value]="deliveryNote" disabled />
+          </div>
+        </div> -->
+
+      <!-- GRN/DN Attachment Viewer -->
+      <div class="form-group row mb-3">
+        <label for="attachmentDN" class="col-md-4 col-form-label">Attachment of DN/GRN</label>
+        <div class="col-md-8 d-flex flex-wrap gap-2">
+          <!-- <ng-container *ngIf="mirDocumentPaths?.length > 0; else noGRNAttachment">
+            <div *ngFor="let path of mirDocumentPaths" class="attachment-thumbnail">
+              <img [src]="getImageUrl(path)" alt="DN/GRN Attachment" class="img-thumbnail"
+                style="width: 100px; height: auto; cursor: pointer;" (click)="openImage(getImageUrl(path))" />
+            </div>
+          </ng-container>
+          <ng-template #noGRNAttachment>
+            <span class="text-muted">No DN/GRN attachments found.</span>
+          </ng-template> -->
+
+          <ng-container *ngIf="mirDocumentPaths.length > 0; else noGRNAttachment">
+            <div *ngFor="let doc of mirDocumentPaths" class="attachment-thumbnail">
+
+              <!-- Common wrapper for image & PDF -->
+              <div class="preview-container">
+
+                <!-- Image -->
+                <ng-container *ngIf="!doc.isPdf; else showPdf">
+                  <img [src]="doc.safeUrl" alt="DN/GRN Attachment" class="img-thumbnail preview-content" />
+                </ng-container>
+
+                <!-- PDF -->
+                <ng-template #showPdf>
+                  <iframe [src]="doc.safeUrl" class="preview-content" frameborder="0"></iframe>
+                </ng-template>
+
+                <!-- View icon overlay (for both image and iframe) -->
+                <div class="view-icon" (click)="openImage(doc.rawUrl)">
+                  <i class="bi bi-eye"></i>
+                </div>
+
+              </div>
+
+            </div>
+          </ng-container>
+
+          <ng-template #noGRNAttachment>
+            <span class="text-muted">No DN/GRN attachments found.</span>
+          </ng-template>
+        </div>
+      </div>
+
+      <!-- Client Attachment viewer  -->
+        <div class="form-group row mb-3">
+        <label for="attachmentDN" class="col-md-4 col-form-label">Client Attachment</label>
+        <div class="col-md-8 d-flex flex-wrap gap-2">
+          <ng-container *ngIf="mirClientdocPaths.length > 0; else noClientAttachment">
+            <div *ngFor="let doc of mirClientdocPaths" class="attachment-thumbnail">
+              <!-- Common wrapper for image & PDF -->
+              <div class="preview-container">
+                <!-- Image -->
+                <ng-container *ngIf="!doc.isPdf; else showPdf">
+                  <img [src]="doc.safeUrl" alt="Client Attachment" class="img-thumbnail preview-content" />
+                </ng-container>
+                <!-- PDF -->
+                <ng-template #showPdf>
+                  <iframe [src]="doc.safeUrl" class="preview-content" frameborder="0"></iframe>
+                </ng-template>
+
+                <!-- View icon overlay (for both image and iframe) -->
+                <div class="view-icon" (click)="openImage(doc.rawUrl)">
+                  <i class="bi bi-eye"></i>
+                </div>
+
+              </div>
+
+            </div>
+          </ng-container>
+
+          <ng-template #noClientAttachment>
+            <span class="text-muted">No client attachments found.</span>
+          </ng-template>
+        </div>
+      </div>
+
+      <!-- <div class="text-end">
+            <button type="button" class="btn btn-primary btn-lg back-clr" (click)="showForm = true">Calculate</button>
+          </div> -->
+    </form>
+  </div>
+</div>
+<div class="container my-4">
+  <div class="d-flex justify-content-end mb-2">
+    <!-- <button class="back-btn" (click)="showForm = false">Back</button> -->
+  </div>
+  <form [formGroup]="calculationForm" (ngSubmit)="onSubmit()">
+    <div formArrayName="sections">
+      <div *ngFor="let section of sections.controls; let i = index" [formGroupName]="i" class="card mb-3 shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between back-clr table-dark">
+          <!-- <span>Calculation Section {{ i + 1 }}</span> -->
+          <span>Calculation</span>
+          <button type="button" class="btn btn-sm btn-danger" (click)="removeSection(i)" *ngIf="sections.length > 1">
+            Remove
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <!-- BOQ Ref No -->
+            <div class="col-md-4">
+              <label for="boqRefNo{{ i }}" class="form-label">BOQ Ref No.</label>
+              <input id="boqRefNo{{ i }}" class="form-control" formControlName="boqRefNo" readonly />
+              <div *ngIf="
+                    section.get('boqRefNo')?.invalid &&
+                    section.get('boqRefNo')?.touched
+                  "
+                  class="text-danger small"
+                >
+                  Please select a BOQ Ref No.
+                </div>
+              </div>
+  
+              <!-- Unit of Measurement -->
+              <div class="col-md-4">
+                <label for="unitOfMeasurement{{ i }}" class="form-label">Respective Unit of Measurement</label>
+                <input tSpe="text" class="form-control" formControlName="unitOfMeasurement"/>
+</div>
+              <div class="col-md-4">
+                <label for="prevcurrentQty{{ i }}" class="form-label">Current Quantity</label>
+                <input tSpe="text" class="form-control" formControlName="prevcurrentQty">
+              </div>
+              <div class="col-md-4">
+                <label for="prevQty{{ i }}" class="form-label">Previous Quantity</label>
+                <input tSpe="text" class="form-control" formControlName="prevQty"/>
+              </div>
+              <div class="col-md-4">
+                <label for="cumQty{{ i }}" class="form-label">Cummulative Quantity</label>
+                <input tSpe="text" class="form-control" formControlName="cumQty"/>
+              </div>
+              <!-- <div class="col-md-4">
+                <label for="drawingRefNo{{ i }}" class="form-label">Drawing Ref No</label>
+                <input type="text" class="form-control" formControlName="drawingRefNo"/>
+              </div>
+              <div class="col-md-4">
+                <label for="gridLines{{ i }}" class="form-label">GridLines</label>
+                <input type="text" class="form-control" formControlName="gridLines" />
+              </div> -->
+            <div class="col-md-4">
+              <label for="number{{ i }}" class="form-label">Number</label>
+              <input type="number" class="form-control" formControlName="number" />
+            </div>
+            <div class="col-md-4">
+              <label for="length{{ i }}" class="form-label">Length</label>
+              <input type="number" class="form-control" formControlName="length" />
+            </div>
+            <div class="col-md-4">
+              <label for="breadth{{ i }}" class="form-label">Breadth</label>
+              <input type="number" class="form-control" formControlName="breadth" />
+            </div>
+            <div class="col-md-4">
+              <label for="height{{ i }}" class="form-label">Height</label>
+              <input type="number" class="form-control" formControlName="height" />
+            </div>
+            <!-- Current Qty -->
+            <div class="col-md-4">
+              <label for="currentQty{{ i }}" class="form-label">Mir Qty</label>
+              <input id="currentQty{{ i }}" type="number" class="form-control" formControlName="currentQty"
+                placeholder="Enter quantity" />
+              <div *ngIf="
+                    section.get('currentQty')?.invalid &&
+                    section.get('currentQty')?.touched
+                  " class="text-danger small">
+                Please enter a valid quantity.
+              </div>
+            </div>
+            <!-- <div class="col-md-4">
+  <label for="type{{i}}" class="form-label">Type</label>
+  <select id="type{{i}}"
+          class="form-select"
+          formControlName="type">
+    <option value="td">TD</option>
+    <option value="subcontract">Subcontract</option>
+  </select>
+</div> -->
+
+            <div class="text-end">
+              <button type="button" class="btn btn-primary back-clr" (click)="calculateTotalQuantity()"
+                [disabled]="calculationForm.invalid">
+                Calculate
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-end">
+      <!-- <button type="button" class="btn btn-success me-2" (click)="addSection()">
+          + Add Section
+        </button> -->
+      <button type="submit text-end" class="btn btn-primary back-clr"
+        [disabled]="calculationForm.invalid || !allCurrentQtyValid()">
+        Submit
+      </button>
+    </div>
+    <!-- <div class="alert alert-info mt-4 light-bg">
+        <strong>Total Quantity:</strong> {{ totalQuantity }}
+      </div> -->
+  </form>
+</div>

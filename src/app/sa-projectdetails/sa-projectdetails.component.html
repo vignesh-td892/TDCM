@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <h3>Project Details</h3>
+
+  <!-- Global Search & Filter Toggle Icon -->
+  <div class="d-flex justify-content-end align-items-center mb-2">
+    <input type="text" class="form-control w-25" placeholder="Search..."
+           [(ngModel)]="searchTerm" />
+    <i class="bi bi-funnel ms-3" style="cursor: pointer; font-size: 1.5rem;"
+       (click)="toggleAllFilters()"></i>
+  </div>
+
+  <table class="table table-bordered table-hover">
+    <thead>
+      <tr>
+        <th *ngFor="let header of headers" style="cursor: pointer;">
+          <!-- Column Label & Sort Trigger -->
+          <div (click)="sortData(header.key)">
+            {{ header.label }}
+            <span *ngIf="sortColumn === header.key">
+              {{ sortDirection === 'asc' ? '▲' : '▼' }}
+            </span>
+          </div>
+
+          <!-- Filter input inside same <th> -->
+          <input *ngIf="showFilters" type="text" class="form-control form-control-sm mt-1"
+                 placeholder="Filter"
+                 [(ngModel)]="columnFilters[header.key]"
+                 (focus)="isFiltering = true"
+                 (blur)="isFiltering = false" />
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let project of filteredProjects">
+        <td>{{ project.projectname }}</td>
+        <td>{{ project.client }}</td>
+        <td>{{ project.location }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

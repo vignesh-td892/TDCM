@@ -1,0 +1,9 @@
+.click-link {
+  cursor: pointer;
+  color: #0d6efd;      /* Bootstrap link blue */
+  text-decoration: underline;
+}
+
+.click-link:hover {
+  color: #0a58ca;     /* Darker blue on hover */
+}

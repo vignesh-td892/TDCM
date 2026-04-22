@@ -1,0 +1,119 @@
+ <div class="col-md-4 d-flex align-items-center mt-5"
+    *ngIf="roleName === 'QS Manager'">
+    <label for="department" class="me-2 font-weight-bold fw-bold">Project:</label>
+    <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+      <option value="undefined" disabled selected>Select Project</option>
+      <option *ngFor="let option of projects" [value]="option.projectNumber">{{ option.projectName }}</option>
+    </select>
+  </div>
+
+<div class="container-fluid mt-5" *ngIf="projectDataForGrid.length > 0">
+  <div class="text-start d-flex justify-content-between">
+    <h5 class="fw-bold">Project Details</h5>
+    <div class="d-flex gap-1">
+      <ng-container *ngIf="isQsEngineer">
+        <button *ngIf="!isEditEnable" class="btn mb-1" (click)="editProjectInfo()">Edit</button>
+      </ng-container>
+      <div class="d-flex gap-1" *ngIf="isEditEnable">
+        <button class="btn mb-1" (click)="updateProjectInfo()">Update</button>
+        <button class="btn mb-1" (click)="toggleEdit()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Display the table even if no project is selected -->
+
+  <div class="d-flex justify-content-left" >
+
+    <div class="card shadow-lg p-3 mt-2">
+      <div>
+
+        <table class="table table-bordered align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Field Name</th>
+              <th>
+                Project Information
+                <span [hidden]="!isQsEngineer">(Unifier)</span>
+              </th>
+              <th *ngIf="isQsEngineer">Project Information (QS)</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let header of tableHeaders">
+              <td class="fw-bold">{{ header }}</td>
+
+              <!-- 🔹 Unifier Column -->
+              <td>
+                <ng-container *ngIf="
+            header === 'Commencement Date' ||
+            header === 'Completion Date' ||
+            header === 'New Completion Date';
+            else normalFieldUnifier
+          ">
+                  {{ projectDataForGrid[0]?.[headerToKeyMap[header]] | date: 'd MMM y' }}
+                </ng-container>
+
+                <ng-template #normalFieldUnifier>
+                  {{ projectDataForGrid[0]?.[headerToKeyMap[header]] || '' }}
+                </ng-template>
+              </td>
+
+              <!-- 🔹 QS Column -->
+              <td *ngIf="isQsEngineer">
+                <!-- Date Fields -->
+                <ng-container *ngIf="
+            header === 'Commencement Date' ||
+            header === 'Completion Date' ||
+            header === 'New Completion Date';
+            else normalFieldQS
+          ">
+                  <ng-container *ngIf="!isEditEnable; else editDateQS">
+                    <!-- {{ projectDataForGrid[0]?.[headerToKeyMap2[header]] | date: 'd MMM y' }} -->
+
+                    {{
+                    ( projectDataForGrid[0]?.[headerToKeyMap2[header]] && (
+                    projectDataForGrid[0]?.[headerToKeyMap2[header]] | date: 'yyyy-MM-dd') !== '0001-01-01')
+                    ? ( projectDataForGrid[0]?.[headerToKeyMap2[header]] | date: 'd MMM y')
+                    : ''
+                    }}
+                  </ng-container>
+
+                  <ng-template #editDateQS>
+                    <input type="date" class="form-control editable-field" [value]="
+                projectDataForGrid[0][headerToKeyMap2[header]]
+                  ? (projectDataForGrid[0][headerToKeyMap2[header]] )
+                  : ''
+              " (change)="onDateChange($event, headerToKeyMap2[header])" />
+                  </ng-template>
+                </ng-container>
+
+                <!-- Non-Date Fields -->
+                <ng-template #normalFieldQS>
+                  <ng-container *ngIf="!isEditEnable; else editTextQS">
+                    {{ projectDataForGrid[0]?.[headerToKeyMap2[header]] || '' }}
+                  </ng-container>
+
+                  <ng-template #editTextQS>
+                    <!-- Text Input (for all fields except Project Name & Location) -->
+                    <input *ngIf="header !== 'Project Name' && header !== 'Location'; else textAreaField" [type]="['Contract Value', 'Variation Order Value'].includes(header) ? 'number' : 'text'"
+                      [style.width.px]="800" class="form-control editable-field w-100" [disabled]="header === 'Revised Contract Value'"
+                      (input)="calculateRevisedAmount(header)"
+                      [(ngModel)]="projectDataForGrid[0][headerToKeyMap2[header]]" />
+
+                    <!-- Textarea (for Project Name & Location) -->
+                    <ng-template #textAreaField>
+                      <textarea class="form-control editable-field w-100" rows="3"
+                        [(ngModel)]="projectDataForGrid[0][headerToKeyMap2[header]]"> </textarea>
+                    </ng-template>
+                  </ng-template>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

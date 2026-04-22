@@ -1,0 +1,241 @@
+<div class="container mt-5">
+  <ng-container *ngIf="isPDLogin && showFirstTable">
+    <div class="row">
+      <div class="col-12">
+        <h5 class="fw-bold">Manpower Overview</h5>
+      </div>
+      <div class="col-md-4 d-flex flex-column  mt-3">
+        <label for="project" class=" me-2 font-weight-bold fw-bold">Project:</label>
+        <select class="form-select" [(ngModel)]="selectedPjtId" id="project" (change)="switchPjt()">
+          <option value="undefined" selected>Select Project</option>
+          <option *ngFor="let option of projectList" [value]="option.projectNumber">{{ option.projectName }}</option>
+        </select>
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="projectNumber">
+    <div *ngIf="showFirstTable" [ngClass]="isPDLogin ? 'mt-3' : 'mt-0'">
+      <h5 class="fw-bold" *ngIf="!isPDLogin">Manpower Overview</h5>
+      <div class="row">
+        <div class="col-md-6 card ch-div">
+          <h6>Manpower Details</h6>
+          <div class="ml-56">
+            <apx-chart [series]="donutChartOptions.series" [colors]="donutChartOptions.colors"
+              [chart]="donutChartOptions.chart" [labels]="donutChartOptions.labels"></apx-chart>
+          </div>
+        </div>
+        <div class="col-md-6 card ch-div">
+          <h6>Job Wise Details</h6>
+          <div class="ml-56">
+            <apx-chart [series]="donutjobOptions.series" [colors]="donutjobOptions.colors"
+              [chart]="donutjobOptions.chart" [labels]="donutjobOptions.labels"
+              [plotOptions]="donutjobOptions.plotOptions"  ></apx-chart>
+          </div>
+        </div>
+        <div class="col-md-6 card ch-div">
+          <h6>Site Engineer Wise Assigned Manpower Details</h6>
+          <div class="ml-56">
+            <!-- <apx-chart [series]="donutsiteengineertOptions.series" [chart]="donutsiteengineertOptions.chart" [labels]="donutsiteengineertOptions.labels"></apx-chart> -->
+            <apx-chart [series]="barChartOptions1.series" [colors]="barChartOptions1.colors"
+              [chart]="barChartOptions1.chart" [xaxis]="barChartOptions1.xaxis"
+              [yaxis]="barChartOptions1.yaxis"></apx-chart>
+
+          </div>
+        </div>
+        <!-- <div class="col-md-6 card ch-div">
+        <h6>Man Hours Consumed</h6>
+        <div class="ml-56">
+        <apx-chart  style="width: 26vw;"[colors]="manhourchart.colors" [series]="manhourchart.series" [chart]="manhourchart.chart" [labels]="manhourchart.labels" [legend]="manhourchart.legend" [dataLabels]="manhourchart.dataLabels" [plotOptions]="manhourchart.plotOptions" [xaxis]="manhourchart.xaxis" [yaxis]="manhourchart.yaxis" [fill]="manhourchart.fill">
+        ></apx-chart>
+        </div>
+      </div> -->
+
+        <div class="col-md-6 card ch-div">
+          <h6>Manhours &#64; Site Engineer</h6>
+          <div class="ml-56">
+            <!-- <apx-chart  [series]="barChartOptions.series"  [colors]="barChartOptions.colors" [chart]="barChartOptions.chart" [xaxis]="barChartOptions.xaxis"></apx-chart> -->
+            <apx-chart [series]="barChartOptions.series" [colors]="barChartOptions.colors"
+              [chart]="barChartOptions.chart" [xaxis]="barChartOptions.xaxis" [yaxis]="barChartOptions.yaxis"
+              [legend]="barChartOptions.legend">
+            </apx-chart>
+          </div>
+        </div>
+        <div class="col-md-6 card ch-div">
+          <h6>Project Avg.Monthly Man count - Distribution</h6>
+          <div class="ml-56">
+            <apx-chart [series]="directIndirect.series" [colors]="directIndirect.colors" [chart]="directIndirect.chart"
+              [xaxis]="directIndirect.xaxis"></apx-chart>
+          </div>
+        </div>
+
+      </div>
+
+      <h4 class="fw-bold">Manpower details</h4>
+      <div class="d-flex justify-content-between">
+        <p class="count-p"><strong>Count : </strong>{{ filteredStatusData.length}}</p>
+        <div class="d-flex">
+          <input type="text" class="form-control w-100 " placeholder="Search ..." [(ngModel)]="searchQuery"
+            (keyup)="filterActivities()">
+          <i class="bi bi-funnel iconfilter ms-2" (click)="toggleFilter()"></i>
+        </div>
+      </div>
+
+      <div class="table-responsive mt-2">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <th *ngFor="let header of tableHeaders" (click)="sortData(header)">
+                {{header}}
+                <span *ngIf="sortColumn === header">
+                  <i [ngClass]="{
+              'bi bi-caret-up-fill': sortDirection === 'asc',
+              'bi bi-caret-down-fill': sortDirection === 'desc'
+            }"></i>
+                </span>
+                <input *ngIf="displayFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters[header]" (keyup)="applyFilter()" (keydown)="applyFilter()"
+                  (focus)="isFiltering = true" (blur)="isFiltering = false" placeholder="Filter">
+
+              </th>
+            </tr>
+
+          </thead>
+          <tbody>
+            <tr *ngFor="let manpower of paginatedData; let i = index" (click)="showActivityDetails(manpower)" style="cursor: pointer;">
+                  <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+
+              <td>{{ manpower.employeeId }}</td>
+              <td>{{ manpower.name }}</td>
+              <td>{{ manpower.actualPostion }}</td>
+              <td>{{ manpower.job }}</td>
+              <td>{{ manpower.category }}</td>
+              <td>{{ manpower.type }}</td>
+              <!-- <td>{{ manpower.deployedDate | date: 'dd-MM-yyyy'}}</td> -->
+              <td>{{ manpower.isAssigned ? 'Y':'N' }}</td>
+              <td>{{ manpower.assignedTo }}</td>
+              <td>{{ manpower.assignedFromDate | date: 'dd MMM yyyy'}}</td>
+              <td>{{ manpower.assignedEndDate | date: 'dd MMM yyyy'}}</td>
+              <td>{{ manpower.daysAssigned }}</td>
+              <td>{{ manpower.cumWorkingDays }}</td>
+              <td>{{ manpower.normalWorkingHours }}</td>
+              <td>{{ manpower.otWorkingHours }}</td>
+              <td>{{ manpower.overAllWorkingHours }}</td>
+            <td>{{ manpower.averageWorkingHours | number:'1.0-0' }}</td>
+
+            </tr>
+            <tr *ngIf="paginatedData.length > 0" class="table-secondary fw-bold">
+              <td colspan="10">Total</td>
+              <td>{{ getTotal('daysAssigned') }}</td>
+              <td>{{ getTotal('workingDays') }}</td>
+              <td>{{ getTotal('normalWorkingHours') }}</td>
+              <td>{{ getTotal('otWorkingHours') }}</td>
+              <td>{{ getTotal('overAllWorkingHours') }}</td>
+              <td>{{ getTotal('averageWorkingHours') }}</td>
+            </tr>
+            <tr *ngIf="filteredStatusData.length === 0">
+              <td colspan="11" class="text-center">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-start align-items-center mt-2 " *ngIf="filteredStatusData.length > 0">
+        <div class="d-flex align-items-center">
+          <label for="pageSize" class="mt-2 mb-0">Show</label>
+          <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+            (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+          <button class="btn btn-outline-secondary" (click)="prevPage()"
+            [disabled]="currentPage === 1">Previous</button>
+          <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+          <button class="btn btn-outline-secondary" (click)="nextPage()"
+            [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!showFirstTable">
+      <h5>Manpower Activity Details</h5>
+      <div class="d-flex justify-content-between">
+        <p class="mt-2"><strong>Count : </strong>{{filteredStatusData1.length}}</p>
+        <div class="d-flex">
+          <p class="mt-2"><strong>Assigned SIte Engineer : </strong>{{ reporterName }}</p>
+          <button class="btn btn-primary mb-3 ms-3" (click)="goBack()">Back</button>
+          <i class="bi bi-funnel iconfilter ms-2" (click)="toggleFilter()"></i>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th *ngFor="let header of productivityHeaders" (click)="sortData2(header)">
+                {{ header }}
+                <span *ngIf="sortColumn2 === header">
+                  <i [ngClass]="{
+                'bi bi-caret-up-fill': sortDirection2 === 'asc',
+                'bi bi-caret-down-fill': sortDirection2 === 'desc'
+              }"></i>
+                </span>
+                <input *ngIf="displayFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filtersStatus[header]" (keyup)="applyStatusFilter()" (keydown)="applyStatusFilter()"
+                  (focus)="isFiltering = true" (blur)="isFiltering = false" placeholder="Filter">
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let activity of paginatedData1; index as i">
+              <!-- <td>{{ reporterName}}</td> -->
+              <td>{{ activity.activityId }}</td>
+              <td>{{ activity.date | date: 'dd-MM-yyyy' }}</td>
+              <td>{{ activity.isPresent ? 'Y':'N'}}</td>
+              <td>
+                <!-- {{ activity.activityDescription }} -->
+                {{ activity.activityDescription | slice : 0 : (truncatedRow[i] ? activity?.activityDescription.length : truncateLimit) }}
+                <span *ngIf="!truncatedRow[i] && activity?.activityDescription.length > truncateLimit">...</span>
+                <span *ngIf="activity?.activityDescription.length > truncateLimit" style="cursor: pointer" class="text-primary"
+                  (click)="truncatedRow[i] = !truncatedRow[i];">
+                  {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+
+              </td>
+              <td>{{ activity.shiftStartTime | date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+              <td>{{ activity.shiftEndTime | date: 'dd-MM-yyyy HH:mm:ss' }}</td>
+              <td>{{ activity.breakTime | date: 'dd-MM-yyyy HH:mm:ss' }}</td>
+              <td>{{ activity.hoursWorked }}</td>
+              <td>{{ activity.overTimeHours }}</td>
+              <td>{{ activity.totalHoursWorked }}</td>
+              <td>{{ activity.plannedProductivity }}</td>
+              <td>{{ activity.actualProductivity }}</td>
+            </tr>
+            <tr *ngIf="paginatedData1.length === 0">
+              <td colspan="10" class="text-center">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-start align-items-center mt-2 " *ngIf="filteredStatusData1.length > 0">
+        <div class="d-flex align-items-center">
+          <label for="pageSize" class="mt-2 mb-0">Show</label>
+          <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+            (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+          <button class="btn btn-outline-secondary" (click)="prevPage()"
+            [disabled]="currentPage === 1">Previous</button>
+          <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+          <button class="btn btn-outline-secondary" (click)="nextPage()"
+            [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+      </div>
+
+    </div>
+
+  </ng-container>
+</div>

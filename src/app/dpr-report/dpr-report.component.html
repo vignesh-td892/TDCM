@@ -1,0 +1,567 @@
+<div class="container mt-5">
+  <div *ngIf="!isDetailView">
+    <div class="text-start d-flex">
+      <h5 class="fw-bold">Activity Report</h5>
+      <button class="btn pull-right" (click)="goBack()">Back</button>
+    </div>
+    <div class="dpr-report-container mt-4">
+      <!-- Table to display the fetched data -->
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead class="thead-dark">
+            <tr>
+              <th>DPR ID</th>
+              <th>Site Engineer</th>
+              <th>Created On</th>
+              <th>Activity ID</th>
+              <th>Activity Name</th>
+              <th>BOQ Number</th>
+              <th>BOQ Description</th>
+              <th>Executed Qty</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of paginatedDetails; index as i">
+              <td>{{ item.dprId }}</td>
+              <td>{{ item.name }}</td>
+              <td>{{ item.createdOn | date: 'dd-MM-yyyy' }}</td>
+              <td>{{ item.activityId }}</td>
+              <td>{{ item.activityName }}</td>
+              <td>{{ item.boqNumber }}</td>
+              <td>
+                <!-- {{ item.boqDesc }} -->
+                {{ item.boqDesc | slice : 0 : (truncatedRow[i] ? item?.boqDesc.length : truncateLimit) }}
+                <span *ngIf="!truncatedRow[i] && item?.boqDesc.length > truncateLimit">...</span>
+                <span *ngIf=item?.boqDesc.length> truncateLimit" style="cursor: pointer" class="text-primary"
+                  (click)="truncatedRow[i] = !truncatedRow[i];">
+                  {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+              </td>
+              <td>{{ item.executedQty }}</td>
+            </tr>
+            <tr *ngIf="paginatedDetails.length === 0">
+              <td colspan="8" class="text-center">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="d-flex justify-content-start align-items-center " *ngIf="paginatedDetails.length > 0">
+        <div class="d-flex align-items-center">
+          <label for="pageSize" class="mt-2 mb-0">Show</label>
+          <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+            (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+          <button class="btn btn-outline-secondary" (click)="prevPage()"
+            [disabled]="currentPage === 1">Previous</button>
+          <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+          <button class="btn btn-outline-secondary" (click)="nextPage()"
+            [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div *ngIf="isDetailView" class="mt-5 force-black" id="pdfContent">
+    <div class="d-flex justify-content-end">
+      <div class="d-flex gap-2">
+        <button class="btn btn-secondary opacity-1" [disabled]="isPrinting" (click)="printHidden()">Print</button>
+        <button class="btn btn-secondary" (click)="onBack()">Back</button>
+      </div>
+    </div>
+    <div class="d-flex flex-column">
+      <p>
+        <strong>Selected DPR Id :</strong>
+        <span class="wrap-text">
+          {{ isExpanded ? activityId : (activityId | slice:0:100) }}
+          <span *ngIf="activityId.length > 100">...</span>
+          <a *ngIf="activityId.length > 100" (click)="isExpanded = !isExpanded" class="read-toggle">
+            {{ isExpanded ? 'Read Less' : 'Read More' }}
+          </a>
+        </span>
+      </p>
+      <p class="mt-2"><strong>Selected Site Engineer Name : </strong>{{ siteEngName }}</p>
+    </div>
+    <div *ngIf="selectedDprDetails">
+      <div class="row">
+        <!-- DPR Activity Details -->
+        <div class="col-md-12">
+          <h5 class="fw-bold">DPR Activity Details</h5>
+          <div class="table-responsive class">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>DPR Id</th>
+                  <th>BoQ No</th>
+                  <th>Activity ID</th>
+                  <th>Activity Name</th>
+                  <!-- <th>Status</th> -->
+                  <!-- <th>Comments</th>
+                  <th>Employees Comments</th> -->
+                  <th> Comments</th>
+                  <th>Created At</th>
+                  <th>Previous Qty</th>
+                  <th>Executed Qty</th>
+                  <th>BoQ Qty</th>
+                  <th>BoQ Description</th>
+                  <!-- <th>Employee Limit</th>
+              <th>Asset Limit</th>
+              <th>Asset Work Hours</th>
+              <th>Upload Limit</th>
+              <th>Material Limit</th> -->
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let detail of selectedDprDetails1; index as i">
+                  <td>{{ detail.id }}</td>
+                  <td>{{ detail.boQNo }}</td>
+                  <td>{{ detail.activityId }}</td>
+                  <td>{{ detail.activityName }}</td>
+                  <!-- <td>{{ detail.status }}</td> -->
+                  <!-- <td>{{ detail.comments }}</td>
+
+                  <td>{{ detail.employeeesComments }}</td> -->
+                  <td>{{ detail.assetComments }}</td>
+                  <td>{{ detail.createdAt | date:'dd-MMM-yyyy' }}</td>
+                  <td>{{ detail.previousQty }}</td>
+                  <td>{{ detail.execuetedQty }}</td>
+                  <td>{{ detail.boqQty }}</td>
+
+
+                  <td [attr.data-fulltext]="detail.boqDescription">
+                    {{ detail.boqDescription | slice : 0 : (expandedRows[i] ? detail.boqDescription?.length : 50) }}
+                    <span *ngIf="!truncatedRow[i] && detail?.boqDescription.length > truncateLimit">...</span>
+                    <span *ngIf="detail?.boqDescription.length > 50" style="cursor: pointer" class="text-primary"
+                      (click)="expandedRows[i] = !expandedRows[i];">
+                      {{ expandedRows[i] ? 'Show Less' : 'Read More' }}
+                    </span>
+                  </td>
+
+                  <!-- <td>{{ detail.emplimt }}</td>
+              <td>{{ detail.assetLimit }}</td>
+              <td>{{ detail.assetWorkHr }}</td>
+              <td>{{ detail.uploadLimit }}</td>
+              <td>{{ detail.materialLimit }}</td> -->
+                </tr>
+                <tr *ngIf="!selectedDprDetails1.length">
+                  <td colspan="4" class="text-center">No Data Found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Asset Details Table -->
+      <div class="row">
+        <div class="col-md-12">
+          <h5 class="fw-bold">Plant and Equipments</h5>
+          <div class="table-responsive class">
+            <table class="table table-bordered" style="color: black !important;">
+              <thead style="color: black !important;">
+                <tr style="color: black !important;">
+                  <th>DPR Id</th>
+                  <!-- <th>Asset</th> -->
+                  <th>Asset No</th>
+                  <th>Description</th>
+                  <th>Comments</th>
+                  <th>Model No</th>
+                  <!-- <th>Dpr Id</th> -->
+                  <th>Previous Hours</th>
+                  <th>Consumed Hours</th>
+                  <th>Boq No</th>
+                  <th>Activity Id</th>
+                </tr>
+              </thead>
+              <tbody style="color: black !important;">
+                <!-- <ng-container *ngFor="let assetGroup of selectedDprDetails?.assetDetails"> -->
+                <tr *ngFor="let assetGroup of selectedDprDetails?.assetDetails" style="color: black !important;">
+                  <td>{{ assetGroup.dpR_ID }}</td>
+                  <!-- <td>{{ assetGroup.asset }}</td> -->
+                  <td>{{ assetGroup.assetNo }}</td>
+                  <td>{{ assetGroup.description }}</td>
+                  <td>{{ selectedDprDetails.assetComments }}</td>
+                  <td>{{ assetGroup.modelNo }}</td>
+                  <!-- <td>{{ assetGroup.dpR_ID }}</td> -->
+                  <td>{{ assetGroup.previousHours }}</td>
+                  <td>{{ assetGroup.consumedHours }}</td>
+                  <td>{{ assetGroup.boqNo }}</td>
+                  <td>{{ assetGroup.activeId }}</td>
+                </tr>
+                <!-- </ng-container> -->
+
+                <tr *ngIf="!selectedDprDetails?.assetDetails?.length">
+                  <td colspan="4" class="text-center">No Data Found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Employee Details Table -->
+      <div class="row">
+        <div class="col-md-12">
+          <h5 class="fw-bold">Employee Details</h5>
+          <div class="table-responsive class">
+            <table class="table table-bordered" style="color: black;">
+              <thead style="color: black !important;">
+                <tr style="color: black !important;">
+                  <th>DPR Id</th>
+                  <th>Emp Id</th>
+                  <th>Employee Name</th>
+                  <th>Role</th>
+                  <!-- <th>Dpr Id</th> -->
+                  <th>Regular Hours</th>
+                  <th>Previous Regular Hours</th>
+                  <th>OT Hours</th>
+                  <th>Previous OT Hours</th>
+                  <th>Comments</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let emp of selectedDprDetails?.employeeDetails">
+                  <td>{{ emp.dprid }}</td>
+                  <td>{{ emp.empId }}</td>
+                  <td>{{ emp.name }}</td>
+                  <td>{{ emp.roleName }}</td>
+                  <!-- <td>{{ emp.dprid }}</td> -->
+                  <td>{{ emp.regularHours }}</td>
+                  <td>{{ emp.previousRegularHrs }}</td>
+                  <td>{{ emp.otHours }}</td>
+                  <td>{{ emp.previousOTHrs }}</td>
+                  <td>{{selectedDprDetails.employeeesComments}}</td>
+                </tr>
+                <tr *ngIf="!selectedDprDetails?.employeeDetails?.length">
+                  <td colspan="4" class="text-center">No Data Found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Material Details Table -->
+      <div class="row">
+        <div class="col-md-12">
+          <h5 class="fw-bold">Material Details</h5>
+          <div class="table-responsive class">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <!-- <th>Id</th> -->
+                  <th>Dpr Id</th>
+                  <th>Item Code</th>
+                  <th>Item Description</th>
+                  <th>UOM</th>
+                  <th>Qty</th>
+                  <th>Previous Qty</th>
+                  <th>Consumed Qty</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let material of selectedDprDetails?.materialDetails; index as i">
+                  <!-- <td>{{ material.id }}</td> -->
+                  <td>{{ material.dprId }}</td>
+                  <td>{{ material.itemCode }}</td>
+                  <td>
+                    <!-- {{ material.itemDescription }} -->
+                    {{ material.itemDescription | slice : 0 : (truncatedItemDesc1Row[i] ?
+                    material?.itemDescription.length : truncateLimit) }}
+                    <span
+                      *ngIf="!truncatedItemDesc1Row[i] && material?.itemDescription.length > truncateLimit">...</span>
+                    <span *ngIf="material?.itemDescription.length > truncateLimit" style="cursor: pointer"
+                      class="text-primary" (click)="truncatedItemDesc1Row[i] = !truncatedItemDesc1Row[i];">
+                      {{ truncatedItemDesc1Row[i] ? 'Show Less' : 'Read More' }}
+                    </span>
+                  </td>
+                  <td>{{ material.uom }}</td>
+                  <td>{{ material.qty }}</td>
+                  <td>{{ material.previousQty }}</td>
+                  <td>{{ material.consumedQty }}</td>
+                </tr>
+                <tr *ngIf="!selectedDprDetails?.materialDetails?.length">
+                  <td colspan="5" class="text-center">No Data Found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- File Details Table -->
+      <div class="row">
+        <div class="col-md-12">
+          <h5 class="fw-bold">File Details</h5>
+          <div class="table-responsive class">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>DPR Id</th>
+                  <th>File Name</th>
+                  <th>File Path</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- <tr *ngFor="let file of selectedDprDetails?.files">
+                <td>{{ file.fileName }}</td>
+                <td>{{ file.filePath }}</td>
+              </tr> -->
+                <tr *ngFor="let file of selectedDprDetails?.files">
+                  <td>{{file.id}}</td>
+                  <td>{{ file.fileName }}</td>
+                  <td>
+                    <!-- Add a click event to open the file when clicked -->
+                    <a (click)="onFileClick(file.filePath)" class="text-primary">
+                      {{ file.filePath }}
+                    </a>
+                  </td>
+                </tr>
+                <tr *ngIf="!selectedDprDetails?.files?.length">
+                  <td colspan="2" class="text-center">No Data Found</td>
+                </tr>
+                <tr *ngIf="!selectedDprDetails?.files?.length">
+                  <td colspan="2" class="text-center">No Data Found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Limits Table -->
+      <!-- <div class="row">
+        <div class="col-md-12">
+          <h5 class="fw-bold">Limits</h5>
+          <div class="table-resonsive class">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Employee Limit</th>
+                  <th>Asset Limit</th>
+                  <th>Asset Work Hours</th>
+                  <th>Upload Limit</th>
+                  <th>Material Limit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let detail of selectedDprDetails1">
+                  <td>{{ detail.emplimt }}</td>
+                  <td>{{ detail.assetLimit }}</td>
+                  <td>{{ detail.assetWorkHr }}</td>
+                  <td>{{ detail.uploadLimit }}</td>
+                  <td>{{ detail.materialLimit }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div> -->
+    </div>
+  </div>
+</div>
+
+
+<!-- Don't remove it will print for dpr report -->
+<ng-template #printTemplate>
+  <div class="dpr-report-container">
+    <img style="width: 130px; height: auto; object-fit: contain; margin-left: 10px;" src="assets/images/TDC logo.png"
+      alt="">
+    <h3 class="title">DPR Report</h3>
+
+    <!-- DPR Info -->
+    <div class="dpr-info">
+      <h5>Project Name: <span>{{ projectName }}</span></h5>
+      <h5>Selected DPR Id: <span class="wrap-text">{{ activityId }}</span></h5>
+      <h5>Selected Site Engineer Name: <span>{{ siteEngName }}</span></h5>
+      <h5>Report Generated On <span>{{currentDateTime | date:'dd-MM-yyyy HH:mm'}}</span></h5>
+    </div>
+
+    <!-- DPR Activity Details Table -->
+    <div class="table-container">
+      <h3 class="table-title">DPR Activity Details</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>DPR Id</th>
+            <th>BoQ No</th>
+            <th>Activity ID</th>
+            <th>Activity Name</th>
+            <!-- <th>Status</th> -->
+            <th>Comments</th>
+            <th>Created At</th>
+            <th>Previous Qty</th>
+            <th>Executed Qty</th>
+            <th>BoQ Qty</th>
+            <!-- <th class="description">BoQ Description</th> -->
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let detail of selectedDprDetails1">
+            <td>{{ detail.id || '-' }}</td>
+            <td>{{ detail.boQNo || '-' }}</td>
+            <td>{{ detail.activityId || '-' }}</td>
+            <td>{{ detail.activityName || '-' }}</td>
+            <!-- <td>{{ detail.status || '-' }}</td> -->
+            <td>{{ detail.assetComments || '-' }}</td>
+            <td>{{ (detail.createdAt | date:'dd-MMM-yyyy') || '-' }}</td>
+            <td>{{ detail.previousQty || '-' }}</td>
+            <td>{{ detail.executedQty || '-' }}</td>
+            <td>{{ detail.boqQty || '-' }}</td>
+            <!-- <td class="description">{{ detail.boqDescription }}</td> -->
+          </tr>
+          <tr *ngIf="!selectedDprDetails1?.length">
+            <td colspan="11" class="text-center">No Data Found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Plant and Equipments Table -->
+    <div class="table-container">
+      <h3>Plant and Equipments</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>DPR Id</th>
+            <!-- <th>Asset</th> -->
+            <th>Asset No</th>
+            <th>Description</th>
+            <th>Comments</th>
+            <th>Model No</th>
+            <th>Previous Hours</th>
+            <th>Consumed Hours</th>
+            <th>BoQ No</th>
+            <th>Activity Id</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let asset of selectedDprDetails?.assetDetails; index as i">
+            <td>{{ asset.dpR_ID || '-'}}</td>
+            <td>{{ asset.assetNo|| '-' }}</td>
+            <td>
+              {{ asset.description|| '-' }}
+            </td>
+            <td>{{ selectedDprDetails.assetComments || '-' }}</td>
+            <td>{{ asset.modelNo || '-' }}</td>
+            <td>{{ asset.previousHours || '-' }}</td>
+            <td>{{ asset.consumedHours }}</td>
+            <td>{{ asset.boqNo || '-' }}</td>
+            <td>{{ asset.activityId || '-'}}</td>
+          </tr>
+          <tr *ngIf="!selectedDprDetails?.assetDetails?.length">
+            <td colspan="10" class="text-center">No Data Found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Employee Details Table -->
+    <div class="table-container">
+      <h3 class="table-title">Employee Details</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>DPR Id</th>
+            <th>Emp Id</th>
+            <th>Employee Name</th>
+            <th>Role</th>
+            <th>Regular Hours</th>
+            <th>Previous Regular Hours</th>
+            <th>OT Hours</th>
+            <th>Previous OT Hours</th>
+            <th>Comments</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let emp of selectedDprDetails?.employeeDetails">
+            <td>{{ emp.dprid || '-'}}</td>
+            <td>{{ emp.empId || '-' }}</td>
+            <td>{{ emp.name || '-' }}</td>
+            <td>{{ emp.roleName || '-' }}</td>
+            <td>{{ emp.regularHours || '-' }}</td>
+            <td>{{ emp.previousRegularHrs || '-' }}</td>
+            <td>{{ emp.otHours || '-' }}</td>
+            <td>{{ emp.previousOTHrs || '-' }}</td>
+            <td>{{ selectedDprDetails.employeeComments || '-' }}</td>
+          </tr>
+          <tr *ngIf="!selectedDprDetails?.employeeDetails?.length">
+            <td colspan="9" class="text-center">No Data Found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Material Details Table -->
+    <div class="table-container">
+      <h3 class="table-title">Material Details</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>DPR Id</th>
+            <th>Item Code</th>
+            <th>Item Description</th>
+            <th>UOM</th>
+            <th>Qty</th>
+            <th>Previous Qty</th>
+            <th>Consumed Qty</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let material of selectedDprDetails?.materialDetails">
+            <td>{{ material.dprId || '-' }}</td>
+            <td>{{ material.itemCode || '-' }}</td>
+            <td>{{ material.itemDescription || '-' }}</td>
+            <td>{{ material.uom || '-' }}</td>
+            <td>{{ material.qty || '-' }}</td>
+            <td>{{ material.previousQty || '-' }}</td>
+            <td>{{ material.consumedQty || '-' }}</td>
+          </tr>
+          <tr *ngIf="!selectedDprDetails?.materialDetails?.length">
+            <td colspan="7" class="text-center">No Data Found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Files Table -->
+    <div class="table-container">
+      <h3 class="table-title">DPR Files</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>DPR Id</th>
+            <th>File Name</th>
+            <th>File Path</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let file of selectedDprDetails?.files">
+            <td>{{ file.id || '-' }}</td>
+            <td>{{ file.fileName || '-' }}</td>
+            <td>
+              <a [href]="actualBaseURL+ '/' + file.filePath" class="text-primary">
+                {{ file.filePath || '-' }}
+              </a>
+            </td>
+          </tr>
+          <tr *ngIf="!selectedDprDetails?.files?.length">
+            <td colspan="3" class="text-center">No Data Found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Don't remove it will print for dpr report -->

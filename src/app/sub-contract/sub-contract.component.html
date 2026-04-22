@@ -1,0 +1,76 @@
+<div class="container mt-5">
+  <div class="d-flex align-items-center mb-3">
+    <label for="vendorSelect" class="me-2 fw-bold">Select Vendor Type:</label>
+    <select
+      id="vendorSelect"
+      class="form-select w-auto"
+      [(ngModel)]="selectedVendorType"
+      (change)="onVendorTypeChange()"
+    >
+      <option [ngValue]="undefined" disabled selected>Select Type</option>
+      <option *ngFor="let type of vendorTypes" [value]="type.vendorId">
+        {{ type.vendorDescription }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Display the data in a table -->
+<div *ngIf="vendorData.length > 0; else noData">
+  <!-- Header row with Generate Bill button -->
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h5 class="m-0">Vendor List</h5>
+    <button class="btn btn-primary" (click)="generateBill()">
+      Generate Bill
+    </button>
+  </div>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>
+          <!-- ✅ Select All checkbox -->
+          <input
+            type="checkbox"
+            [(ngModel)]="selectAll"
+            (change)="toggleSelectAll()"
+          />
+        </th>
+        <th>S.No</th>
+        <th>FIR No</th>
+        <th>Boq No</th>
+        <th>Activity Id</th>
+        <th>Vendor Id</th>
+        <th>Vendor Name</th>
+        <th>Workdone Qty</th>
+        
+        <!-- <th>Location</th> -->
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let vendor of vendorData; let i = index">
+        <td>
+          <!-- ✅ Individual row checkbox -->
+          <input
+            type="checkbox"
+            [(ngModel)]="vendor.selected"
+            (change)="onCheckboxChange()"
+          />
+        </td>
+        <td>{{ i + 1 }}</td>
+        <td>{{ vendor.firNumber }}</td>
+        <td>{{ vendor.boqno }}</td>
+        <td>{{vendor.activityId}}</td>
+        <td>{{vendor.vendorId}}</td>
+        <td>{{ vendor.vendorName }}</td>
+        <td>{{vendor.quantifyQuantity}}</td>
+        
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #noData>
+  <p>No data found for selected vendor type.</p>
+</ng-template>
+
+</div>

@@ -1,0 +1,228 @@
+<div class="mt-5 me-3 col-12 p-0">
+    <h5 class="card-title pull-right fw-bold">QS Charts</h5>
+</div>
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <div class="d-flex align-items-center">
+        <label class=" me-2 font-weight-bold fw-bold">Project:</label>
+        <select class="form-select styled-select" [(ngModel)]="selectedProject" (ngModelChange)="onProjectChange()">
+            <option value=""  selected>All Project</option>
+            <option [value]="data.projectNumber" *ngFor="let data of projectList">{{data?.projectName}}</option>
+        </select>
+    </div>
+    <div class="d-flex">
+        <!-- <input type="text" class="form-control" placeholder="Search ..." [(ngModel)]="searchQuery"
+            (keyup)="globalSearch()"> -->
+
+        <!-- <i class="bi bi-funnel filter-div" (click)="toggleFilter()"></i> -->
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 col-12 mb-3 mt-3 card-border">
+        <div class="main-chart-container">
+            <h6 class="p-2">QAQC VS QS</h6>
+            <div class="main-chart-content">
+                <ng-container>
+                    <apx-chart #chart [series]="chartOptions.series" [chart]="chartOptions.chart"
+                        [dataLabels]="chartOptions.dataLabels" [plotOptions]="chartOptions.plotOptions"
+                        [yaxis]="chartOptions.yaxis" [legend]="chartOptions.legend" [fill]="chartOptions.fill"
+                        [stroke]="chartOptions.stroke" [tooltip]="chartOptions.tooltip"
+                        [xaxis]="chartOptions.xaxis"></apx-chart></ng-container>
+            </div>
+        </div>
+    </div>
+    <!-- DISTRIBUTED BAR CHART -->
+    <div class="col-md-6 col-12 mb-3 mt-3 card-border">
+        <div class="main-chart-container">
+            <h6 class="p-2">Contract Summary</h6>
+            <div class="main-chart-content">
+                <apx-chart #chart2 [series]="chartOptions2.series" [chart]="chartOptions2.chart"
+                    [plotOptions]="chartOptions2.plotOptions" [dataLabels]="chartOptions2.dataLabels"
+                    [xaxis]="chartOptions2.xaxis" [yaxis]="chartOptions2.yaxis">
+                </apx-chart>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <div class="row g-3 mt-2 d-flex align-items-center">
+    <div class="col-lg-3 col-md-6 col-12 d-flex align-items-center">
+        <label class=" me-2 font-weight-bold fw-bold">Project:</label>
+        <select class="form-select styled-select" [(ngModel)]="selectedProject" (ngModelChange)="onProjectChange()">
+            <option value="undefined" disabled selected>Select Project</option>
+            <option [value]="data.projectNumber" *ngFor="let data of projectList">{{data?.projectName}}</option>
+        </select>
+    </div>
+</div> -->
+<!-- <div class="d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center">
+        <label class=" me-2 font-weight-bold fw-bold">Project:</label>
+        <select class="form-select styled-select" [(ngModel)]="selectedProject" (ngModelChange)="onProjectChange()">
+            <option value="undefined" disabled selected>Select Project</option>
+            <option [value]="data.projectNumber" *ngFor="let data of projectList">{{data?.projectName}}</option>
+        </select>
+    </div>
+</div> -->
+<div class="table-responsive mt-3 " *ngIf="selectedProject">
+    <table class="table table-bordered boq-table">
+        <thead>
+            <tr class="text-center align-middle">
+                <th rowspan="2" class="align-middle">S.No</th>
+                <th rowspan="2" class="align-middle">BOQ NO</th>
+                <th rowspan="2" class="align-middle">DPR Qty Progress</th>
+                <th rowspan="2" class="align-middle">FIR Qty Progress</th>
+                <th rowspan="2" class="align-middle">IPC Qty Progress</th>
+                <th rowspan="2" class="align-middle">Description</th>
+                <th rowspan="2" class="align-middle">Unit</th>
+
+                <th colspan="3" class="yellow-bg text-center">Contract Qty</th>
+                <th colspan="2" class="blue-bg text-center">Progress as per DPR</th>
+                <th colspan="2" class="green-bg text-center">FIR Quantified by QS</th>
+                <th colspan="2" class="orange-bg text-center">Progress as per Last IPC</th>
+            </tr>
+
+            <tr class="text-center align-middle">
+                <!-- Contract Qty Subcolumns -->
+                <th>Contract Qty</th>
+                <th>Rate</th>
+                <th>Amount</th>
+
+                <!-- DPR Subcolumns -->
+                <th>Contract Qty</th>
+                <th>Amount</th>
+
+                <!-- FIR Subcolumns -->
+                <th>Contract Qty</th>
+                <th>Amount</th>
+
+                <!-- IPC Subcolumns -->
+                <th>Contract Qty</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let boq of tableData; index as i">
+                    <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+                <td>{{boq.boqNo}}</td>
+
+                <!-- Column 1: Donut 1 -->
+                <td>
+                    <div class="position-relative">
+                        <div class="custom-progress-chart"
+                            [style.--progress-color]="setBoqStatusColor(boq.comparisionDprQty)"
+                            [ngStyle]="{'--percent': boq.comparisionDprQty * 100}">
+                        </div>
+                        <span class="custom-progress-chart-label">
+                            {{ (boq.comparisionDprQty * 100) | number:'1.0-0' }}%
+                        </span>
+                    </div>
+                </td>
+
+                <!-- Column 2: Donut 2 -->
+                <td>
+                    <div class="position-relative">
+                        <div class="custom-progress-chart"
+                            [style.--progress-color]="setBoqStatusColor(boq.comparisionFIRQty)"
+                            [ngStyle]="{'--percent': boq.comparisionFIRQty * 100}">
+                        </div>
+                        <span class="custom-progress-chart-label">
+                            {{ (boq.comparisionFIRQty * 100) | number:'1.0-0' }}%
+                        </span>
+                    </div>
+                </td>
+
+                <!-- Column 3: Donut 3 -->
+                <td>
+                    <div class="position-relative">
+                        <div class="custom-progress-chart"
+                            [style.--progress-color]="setBoqStatusColor(boq.comparisionIPCQty)"
+                            [ngStyle]="{'--percent': boq.comparisionIPCQty * 100}">
+                        </div>
+                        <span class="custom-progress-chart-label">
+                            {{ (boq.comparisionIPCQty * 100) | number:'1.0-0' }}%
+                        </span>
+                    </div>
+                </td>
+
+                <!-- Description -->
+                <td>
+                    {{ boq.descriptionEnglish
+                    ? (boq.descriptionEnglish | slice:0:(truncatedRow[i] ? boq?.descriptionEnglish.length :
+                    truncateLimit))
+                    : 'N/A' }}
+                    <span
+                        *ngIf="!truncatedRow[i] && boq.descriptionEnglish && boq?.descriptionEnglish.length > truncateLimit">...</span>
+                    <span *ngIf="boq?.descriptionEnglish && boq?.descriptionEnglish.length > truncateLimit"
+                        style="cursor: pointer" class="text-primary" (click)="truncatedRow[i] = !truncatedRow[i];">
+                        {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                    </span>
+                </td>
+
+                <!-- Unit -->
+                <td>{{ boq.unitEnglish }}</td>
+
+                <!-- Contract Qty -->
+                <td>{{ boq.contractQty }}</td>
+                <td>{{ boq.rate }}</td>
+                <td>{{ boq.amount }}</td>
+
+                <!-- DPR -->
+                <td>{{ boq.dprContractQty }}</td>
+                <td>{{ boq.progressAsPerDPR }}</td>
+
+                <!-- FIR -->
+                <td>{{ boq.firContractQty }}</td>
+                <td>{{ boq.progressAsPerFIR }}</td>
+
+                <!-- IPC -->
+                <td>{{ boq.ipcContractQty }}</td>
+                <td>{{ boq.progressAsPerIPC }}</td>
+
+            </tr>
+            <tr class="fw-bold total-row">
+                <td colspan="6" class="text-end">Total</td>
+
+                <!-- Contract Qty Totals -->
+                <td>{{ boqContractTotal | number: '1.2-2' }}</td> <!-- contractQty not summed normally -->
+                <td></td> <!-- rate -->
+                <td>{{ totalContractAmount | number: '1.2-2' }}</td>
+
+                <!-- DPR -->
+                <td>{{ dprContractTotal | number: '1.2-2' }}</td> <!-- dpr qty -->
+                <td>{{ totalDprAmount | number: '1.2-2'}}</td>
+
+                <!-- FIR -->
+                <td>{{ firContractTotal | number: '1.2-2' }}</td>
+                <td>{{ totalFirAmount | number: '1.2-2'}}</td>
+
+                <!-- IPC -->
+                <td>{{ ipcContractTotal | number: '1.2-2' }}</td>
+                <td>{{ totalIpcAmount | number: '1.2-2' }}</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+
+
+
+</div>
+
+<!-- Pagination controls -->
+<!-- <div class="d-flex justify-content-start align-items-center mb-3" *ngIf="paginatedData.length > 0">
+    <div class="d-flex align-items-center">
+        <label for="pageSize" class="mt-2 mb-0">Show</label>
+        <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize" (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+    </div>
+
+    <div class="ms-2 d-flex align-items-center">
+        <button class="btn btn-outline-secondary" (click)="prevPage()" [disabled]="currentPage === 1">
+            Previous
+        </button>
+        <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+        <button class="btn btn-outline-secondary" (click)="nextPage()" [disabled]="currentPage === totalPages()">
+            Next
+        </button>
+    </div>
+</div> -->

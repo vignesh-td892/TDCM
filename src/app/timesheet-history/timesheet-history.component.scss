@@ -1,0 +1,81 @@
+.timesheet-history-wrapper {
+  .filters-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+  }
+
+  .submit-col {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .history-card {
+    background: #fff;
+    border: 1px solid #e6e9ef;
+    border-radius: 6px;
+    padding: 12px 12px 0 12px;
+  }
+
+  .history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .count {
+    font-weight: 600;
+  }
+
+  .history-tabs {
+    margin-top: 8px;
+    border-bottom: 1px solid #e1e6ef;
+
+    .nav-link {
+      font-weight: 600;
+    }
+  }
+
+  .history-table {
+    thead th {
+      font-weight: 600;
+      font-size: 13px;
+    }
+  }
+
+  .icon-col {
+    width: 36px;
+    text-align: center;
+  }
+
+  .row-icon {
+    font-size: 18px;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 768px) {
+  .timesheet-history-wrapper {
+    .filters-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+}
+.status-red {
+  color: red;
+  font-weight: bold;
+}
+
+.status-green {
+  color: green;
+  font-weight: bold;
+}

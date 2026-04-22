@@ -1,0 +1,359 @@
+<div class="pd-dashboard-wrapper mt-5 mb-4" id="dashboardPdf">
+   <div class="row align-items-center">
+    <div class="col">
+        <h5 class="mb-0">Dashboard</h5>
+    </div>
+
+    <div class="col-auto d-flex gap-2">
+        <select class="styled-select"
+                [(ngModel)]="projectNumber"
+                (ngModelChange)="swtichPjt()">
+            <option value="" hidden>All Project</option>
+            <option [value]="data.projectNumber"
+                    *ngFor="let data of projectList">
+                {{ data?.projectName }}
+            </option>
+        </select>
+
+        <button class="btn btn-outline-primary"
+                (click)="downloadPdf()">
+            Export as PDF
+        </button>
+        <button class="btn btn-outline-primary"
+            (click)="goBack()">
+        Back
+    </button>
+    </div>
+
+    <!-- Floating Back Button -->
+    
+</div>
+
+
+
+    <!-- Dashboard header cards  -->
+    <div class="row mt-3">
+        <div class="col-md-3 col-sm-12 mb-3" *ngFor="let header of headerCardList">
+            <div class="card shadow-sm dashboard-card" [style.background]="header.cardColor"
+                (click)="navigateCardPage(header.link,header.type)">
+                <div class="card-body d-flex flex-column justify-content-between" style="height: 150px;">
+                    <div class="card-head">
+                        <i [class]="header.cardIcon" class="fa-2x me-3" [style.color]="header.textColor"></i>
+                        <div class="ms-auto text-end">
+                             
+                            <h3 [class.font-size]="['Billed Value', 'Contract Value'].includes(header.cardName)" class="card-title mb-0 text-center" [style.color]="header.textColor">
+                                <span   *ngIf="['Contract Value', 'Billed Value'].includes(header.cardName)">
+                                    SAR
+                                </span>{{
+                                dashboardCount[header.cardValue] || 0 }}
+                                <span *ngIf="['Planned Progress', 'Actual Progress'].includes(header.cardName)">
+                                    %
+                                </span>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="card-text" [style.color]="header.textColor">{{header.cardName}}</p>
+                    </div>
+                    <!-- FIR Status Counts -->
+                    <div class="status-container d-flex justify-content-between text-center"
+                        *ngIf="header.cardName === 'FIR Posted'">
+
+                        <div class="status-item">
+                            <div class="status-count">
+                                {{ dashboardCount?.firNot_Started || 0 }}
+                            </div>
+                            <div class="status-label">Not Initiated</div>
+                        </div>
+
+                        <div class="status-item">
+                            <div class="status-count">
+                                {{ firInprogress }}
+                            </div>
+                            <div class="status-label">In Progress</div>
+                        </div>
+
+                        <div class="status-item">
+                            <div class="status-count">
+                                {{ firCompleted }}
+                            </div>
+                            <div class="status-label">Completed</div>
+                        </div>
+
+                    </div>
+
+                    <!-- MIR Status Counts -->
+                    <div class="status-container d-flex justify-content-between text-center"
+                        *ngIf="header.cardName === 'MIR Posted'">
+
+                        <div class="status-item">
+                            <div class="status-count">
+                                {{ dashboardCount?.material_NotStart || 0 }}
+                            </div>
+                            <div class="status-label">Not Initiated</div>
+                        </div>
+
+                        <div class="status-item">
+                            <div class="status-count">
+                                {{ mirInprogress }}
+                            </div>
+                            <div class="status-label">In Progress</div>
+                        </div>
+
+                        <div class="status-item">
+                            <div class="status-count">
+                                {{ mirCompleted }}
+                            </div>
+                            <div class="status-label">Completed</div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Dashboard header cards  -->
+
+    <!-- Dashboard Charts  -->
+    <div class="charts-container ">
+        <h5>Project Overview</h5>
+        <div class="dash-chart-wrapper mt-3">
+            <div class="chart-container">
+                <div class="chart-title d-flex justify-content-between">
+                    <div> Assigned Activity Status</div>
+                    <div>
+                        <select id="siteEngineer" class="form-select" [style.width.px]="150"
+                            [(ngModel)]="selectedEngineerId" (change)="onEngineerChange(selectedEngineerId)">
+                            <option value="">All Engineers</option>
+                            <option *ngFor="let engineer of siteEngineerList" [value]="engineer.siteengineerID">
+                                {{ engineer.siteEngineerName }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="chart-region">
+                    <apx-chart [series]="activityStatusChartOption.series" [chart]="activityStatusChartOption.chart"
+                        [title]="activityStatusChartOption.title" [labels]="activityStatusChartOption.labels"
+                        [dataLabels]="activityStatusChartOption.dataLabels"
+                        [plotOptions]="activityStatusChartOption.plotOptions" [fill]="activityStatusChartOption.fill"
+                        [legend]="activityStatusChartOption.legend" [labels]="activityStatusChartOption.labels">
+                    </apx-chart>
+                </div>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">
+                    Site Engineers Activity
+                </div>
+                <div class="chart-region">
+                    <!-- Chart area -->
+                    <ng-container>
+                        <ng-container>
+                            <apx-chart [series]="siteEngineerActChartOption.series"
+                                [chart]="siteEngineerActChartOption.chart" [colors]="siteEngineerActChartOption.colors"
+                                [plotOptions]="siteEngineerActChartOption.plotOptions"
+                                [legend]="siteEngineerActChartOption.legend"
+                                [labels]="siteEngineerActChartOption.labels"
+                                [responsive]="siteEngineerActChartOption.responsive"></apx-chart>
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">
+                    MIR Status (Count)
+                </div>
+                <div class="chart-region">
+                    <!-- Chart area -->
+                    <ng-container>
+                        <ng-container>
+                            <apx-chart [series]="mirLog.series" [chart]="mirLog.chart" [colors]="mirLog.colors"
+                                [plotOptions]="mirLog.plotOptions" [legend]="mirLog.legend" [labels]="mirLog.labels"
+                                [responsive]="mirLog.responsive"></apx-chart>
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">
+                    BOQ overview
+                </div>
+                <div class="chart-region">
+                    <ng-container>
+                        <apx-chart (click)="navigateByBoqType(-1)" [series]="boqChartOption.series"
+                            [chart]="boqChartOption.chart" [colors]="boqChartOption.colors"
+                            [plotOptions]="boqChartOption.plotOptions" [legend]="boqChartOption.legend"
+                            [labels]="boqChartOption.labels" [responsive]="boqChartOption.responsive"></apx-chart>
+                    </ng-container>
+                </div>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">
+                    FIR Status (Count)
+                </div>
+                <div class="chart-region">
+                    <!-- Chart area -->
+                    <ng-container>
+                        <ng-container>
+                            <apx-chart [series]="firLogChart.series" [chart]="firLogChart.chart"
+                                [colors]="firLogChart.colors" [plotOptions]="firLogChart.plotOptions"
+                                [legend]="firLogChart.legend" [labels]="firLogChart.labels"
+                                [responsive]="firLogChart.responsive"></apx-chart>
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">
+                    FIR Status (Qty)
+                </div>
+                <div class="chart-region d-flex align-items-center justify-content-around">
+                    <!-- Chart area -->
+                    <div>
+                        <ng-container>
+                            <apx-chart [series]="firQtyChart.series" [chart]="firQtyChart.chart"
+                                [labels]="firQtyChart.labels" [plotOptions]="firQtyChart.plotOptions"
+                                [colors]="firQtyChart.colors || []" [stroke]="firQtyChart.stroke || {}"
+                                [legend]="firQtyChart.legend || {}" [responsive]="firQtyChart.responsive || []">
+                            </apx-chart>
+                        </ng-container>
+                    </div>
+                    <!-- Values on Right -->
+                    <div class="chart-right">
+                        <div class="value-block">
+                            <span class="label">Contract Quantity</span>
+                            <span class="amount contract">
+                                {{ (collectionValues?.totalBoqQtyEachProject || 0) | number:'1.0-0' }}
+                            </span>
+                        </div>
+
+                        <div class="value-block">
+                            <span class="label">FIR Quantity</span>
+                            <span class="amount fir">
+                                {{ (collectionValues?.totalFirQuantifiedQty || 0) | number:'1.0-0' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">
+                    Actual FIR Status (Value)
+                </div>
+                <div class="chart-region d-flex align-items-center justify-content-around">
+                    <!-- Chart area -->
+                    <div>
+                        <ng-container>
+                            <apx-chart *ngIf="billedValueChart" [series]="firValueChart.series"
+                                [chart]="firValueChart.chart" [labels]="firValueChart.labels"
+                                [plotOptions]="firValueChart.plotOptions" [colors]="firValueChart.colors || []"
+                                [stroke]="firValueChart.stroke || {}" [legend]="firValueChart.legend || {}"
+                                [responsive]="firValueChart.responsive || []">
+                            </apx-chart>
+                        </ng-container>
+                    </div>
+                    <!-- Values on Right -->
+                    <div class="chart-right">
+                        <div class="value-block">
+                            <span class="label">Contract Value</span>
+                            <span class="amount contract">
+                                SAR {{ (collectionValues?.contractValue || 0) | number:'1.0-0' }}
+                            </span>
+                        </div>
+
+                        <div class="value-block">
+                            <span class="label">FIR Value</span>
+                            <span class="amount fir" style="color: #28C76F !important;">
+                                SAR {{ (collectionValues?.totalFIRQuantifiedValue || 0) | number:'1.0-0' }}
+                            </span>
+                        </div>
+                        <div class="value-block">
+                            <span class="label" > Value (Without FIR)</span>
+                            <span class="amount fir" style="color: #EA5455 !important;">
+                                SAR {{ (collectionValues?.mobilizationFIRContractValue || 0) | number:'1.0-0' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">
+                    Billing Status (Value)
+                </div>
+                <div class="chart-region d-flex align-items-center justify-content-around">
+                    <!-- Chart area -->
+                    <div>
+                        <ng-container>
+                            <apx-chart *ngIf="billedValueChart" [series]="billedValueChart.series"
+                                [chart]="billedValueChart.chart" [labels]="billedValueChart.labels"
+                                [plotOptions]="billedValueChart.plotOptions" [colors]="billedValueChart.colors || []"
+                                [stroke]="billedValueChart.stroke || {}" [legend]="billedValueChart.legend || {}"
+                                [responsive]="billedValueChart.responsive || []">
+                            </apx-chart>
+                        </ng-container>
+                    </div>
+                    <!-- Values on Right -->
+                    <div class="chart-right">
+                        <div class="value-block">
+                            <span class="label">Contract Value</span>
+                            <span class="amount contract">
+                                SAR {{ (collectionValues?.contractValue || 0) | number:'1.0-0' }}
+                            </span>
+                        </div>
+
+                        <div class="value-block">
+                            <span class="label">IPC Value</span>
+                            <span class="amount fir">
+                                SAR {{ (collectionValues?.totalIPCContractValue || 0) | number:'1.0-0' }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="chart-container">
+                <div class="chart-title">
+                    Earned Value vs Billed Value
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="earned-value-chart-container" style="width: 100%;">
+                        <apx-chart #chart [series]="earnedValueCharts.series" [chart]="earnedValueCharts.chart"
+                            [dataLabels]="earnedValueCharts.dataLabels" [plotOptions]="earnedValueCharts.plotOptions"
+                            [yaxis]="earnedValueCharts.yaxis" [legend]="earnedValueCharts.legend"
+                            [fill]="earnedValueCharts.fill" [tooltip]="earnedValueCharts.tooltip"
+                            [xaxis]="earnedValueCharts.xaxis"></apx-chart>
+                    </div>
+                </div>
+            </div> -->
+
+            <div class="chart-container">
+                <div class="chart-title">
+                    SE DPR Posted Details
+                </div>
+                <div class="chart-region">
+                    <div class="table-responsive custom-table">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Site Engineer Name </th>
+                                    <th>Last DPR posted date</th>
+                                    <th>Color Code</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let row of tableData">
+                                    <td>{{ row.name }}</td>
+                                    <td>{{ row.lastDPRPostedDate | date: 'd MMM y' }}</td>
+                                    <td
+                                        [ngClass]="isBeforeYesterday(row.lastDPRPostedDate) ? 'bg-danger' : 'bg-success'">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Dashboard Charts  -->
+
+</div>

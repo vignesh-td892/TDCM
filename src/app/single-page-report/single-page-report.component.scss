@@ -1,0 +1,652 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  background: #f4f6f9;
+}
+
+.report-container {
+  // width: 794px;
+  background: #fff;
+  margin: auto;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+}
+
+/* WATERMARK */
+.watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+}
+
+.watermark img {
+  width: 350px;
+  opacity: 0.06;
+}
+
+/* HEADER */
+.report-header {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #1f3c88;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.logo-section img {
+  width: 70px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  padding-bottom: 10px;
+}
+
+.company-logo {
+  max-width: 180px;
+  height: auto;
+  object-fit: contain;
+}
+.title-section {
+  flex: 1;
+  text-align: center;
+}
+
+.title-section h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f3c88;
+}
+
+.title-section p {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+/* PROJECT INFO */
+// .project-info {
+//   display: flex;
+//   grid-template-columns: repeat(3, 1fr);
+//   font-size: 11px;
+//   margin-bottom: 14px;
+//   position: relative;
+//   z-index: 2;
+// }
+.project-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 40px;
+  row-gap: 20px;
+  font-size: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0; /* Important Fix */
+}
+
+.label {
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.value {
+  color: #374151;
+  white-space: nowrap;   /* Prevent breaking */
+}
+/* CHART GRID */
+// .charts-grid {
+//   display: grid;
+//   grid-template-columns: repeat(auto-fit, minmax(229px, 1fr));
+//   // grid-template-columns: 1fr 1fr;
+//   gap: 10px;
+//   position: relative;
+//   z-index: 2;
+// }
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 1 row = 3 charts */
+  gap: 12px;
+  width: 100%;
+}
+.chart-box,
+.boq-chart-box {
+  min-height: 250px;
+  width: 100%;
+}
+
+.chart-box {
+  // padding: 10px;
+  
+  border-radius: 6px;
+  border: 1px solid #2f3349;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+   overflow: hidden;   /* prevents overflow */
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  // overflow: visible !important;
+}
+.chart-box1 {
+  padding: 10px;
+  
+  border-radius: 6px;
+  border: 1px solid #c1c2c5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+   overflow: hidden;   /* prevents overflow */
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  // overflow: visible !important;
+}
+
+
+.chart-box apx-chart {
+  width: 100% !important;
+  height: 100% !important;
+}
+.chart-box1 apx-chart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.chart-box h3 {
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 6px;
+  text-align: left;
+}
+.chart-box1 h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f3c88;
+  margin-bottom: 6px;
+  text-align: left;
+}
+/* NO DATA MESSAGE */
+.no-data-msg {
+  color: red;
+  font-weight: bold;
+  text-align: center;
+  font-size: 14px;
+  width: 100%;
+}
+
+/* FOOTER */
+.report-footer {
+  text-align: center;
+  font-size: 10px;
+  margin-top: 14px;
+  border-top: 1px solid #ccc;
+  padding-top: 6px;
+}
+
+/* DOWNLOAD BUTTON */
+.download-btn {
+  background-color: #1f3c88;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  background-color: #16316c;
+}
+
+table thead {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
+
+th {
+  font-size: 13px;
+  color: #000000 !important;
+  background-color: #ffffff !important;
+
+}
+
+/* Chart box base (same for charts & DPR) */
+.chart-box {
+  background: #2f3349;
+  border-radius: 6px;
+  // padding: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  // height: 260px;
+  display: flex;
+  flex-direction: column;
+}
+.chart-box1 {
+  background: #fff;
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  // height: 260px;
+  display: flex;
+  flex-direction: column;
+}
+/* DPR title */
+.dpr-box h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Scrollable DPR table area */
+.dpr-table-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+      width: 282px;
+}
+
+/* Sticky table header */
+.dpr-table-wrapper thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Compact table for chart layout */
+.dpr-box table {
+  font-size: 12px;
+}
+
+
+.dpr-box th,
+.dpr-box td {
+  padding: 6px;
+  white-space: nowrap;
+}
+
+/* Hide scrollbars in PDF */
+@media print {
+  .dpr-table-wrapper {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+}
+
+.se-table {
+
+// max-height: 350px;
+overflow-x: auto;
+overflow-y: auto;
+max-width: -webkit-fill-available;
+}
+.top-info {
+  display: flex;
+  gap: 40px;
+  font-size: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+.card-section {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr); /* 🔥 5 cards per row */
+  gap: 12px;
+  margin-top: 15px;
+}
+.info-card {
+  height: 70px;          /* 🔥 smaller height */
+  padding: 6px;          /* 🔥 less padding */
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  transition: 0.3s ease;
+}
+
+/* Hover small effect */
+.info-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Title small */
+.card-title {
+  font-size: 11px;      /* 🔥 smaller font */
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+/* Value small */
+.card-value {
+  font-size: 12px;      /* 🔥 smaller font */
+  font-weight: 600;
+}
+
+.card-title {
+  font-size: 13px;   /* 🔥 smaller */
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.card-value {
+  font-size: 12px;   /* 🔥 smaller */
+  font-weight: 600;
+}
+@media (max-width: 1200px) {
+  .card-section {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .card-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .card-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-card {
+  padding: 16px;
+  border-radius: 10px;
+  color: white;
+  transition: 0.3s ease;
+}
+
+/* 🔴 Negative → Red */
+.negative-card {
+  background: linear-gradient(135deg, #ff5252, #d32f2f);
+}
+
+/* 🟢 Positive → Green */
+.positive-card {
+  background: linear-gradient(135deg, #00c853, #2e7d32);
+}
+.boq-scroll {
+  max-height: 300px;     /* Fixed professional size */
+  overflow-y: auto;      /* Vertical scroll */
+  overflow-x: hidden;
+  padding-right: 6px;
+}
+.split-card {
+  height: 70px;     /* match normal card height */
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* Top half */
+.top-half {
+  height: 57%;
+  font-size: 10px;  /* smaller */
+
+  padding: 4px;
+      background: green;
+}
+
+/* Bottom half */
+.bottom-half {
+  height: 53%;
+  font-size: 12px;  /* smaller */
+  padding: 4px;
+}
+/* Remove old title/value spacing */
+.split-card .card-title {
+  margin: 0;
+}
+
+.split-card .card-value {
+  margin: 0;
+      padding-top: 8px;
+      color: black;
+}
+
+/* Bottom Positive */
+.positive-bottom {
+  // background: linear-gradient(135deg, #00c853, #2e7d32);
+  color: green;
+}
+
+/* Bottom Negative */
+.negative-bottom {
+  // background: linear-gradient(135deg, #ff5252, #d32f2f);
+  color: red;
+}
+/* Bottom half always white */
+.bottom-half {
+  background: #ffffff;
+  height: 55%;
+  font-size: 12px;
+  padding: 4px;
+}
+
+/* Negative value text */
+.text-negative {
+  color: #d32f2f !important;   /* red */
+     font-weight: 600;
+}
+
+/* Positive value text */
+.text-positive {
+  color: #2e7d32 !important;   /* green */
+    font-weight: 600;
+}
+
+
+
+
+.boq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  table-layout: fixed;
+}
+
+/* HEADER FIX */
+.boq-table th {
+  padding: 10px 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 10px;
+  border: 1px solid #e5e7eb;
+    font-size: 11px;
+  white-space: normal;        /* Allow wrap */
+  word-break: break-word;     /* Break long words */
+  line-height: 1.3;
+}
+
+/* BODY FIX */
+.boq-table td {
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+  text-align: center;
+
+  white-space: normal;
+  word-break: break-word;
+}
+.pdf-mode .boq-table {
+  font-size: 9px;
+}
+
+.pdf-mode .boq-table th,
+.pdf-mode .boq-table td {
+  padding: 4px;
+  white-space: nowrap;   /* 🔥 Important */
+}
+
+
+
+table {
+  page-break-inside: auto;
+}
+
+tr {
+  page-break-inside: avoid;
+  page-break-after: auto;
+}
+
+td, th {
+  word-break: break-word;
+}
+/* ================= PDF MODE FIX ================= */
+
+// .pdf-mode .boq-scroll,
+// .pdf-mode .dpr-table-wrapper,
+// .pdf-mode .se-table {
+//   max-height: none !important;
+//   height: auto !important;
+//   overflow: visible !important;
+// }
+
+// .pdf-mode .chart-box {
+//   overflow: visible !important;
+// }
+
+// .pdf-mode .boq-table {
+//   table-layout: auto !important;
+// }
+
+// .pdf-mode tr {
+//   page-break-inside: avoid !important;
+// }
+
+// .pdf-mode td,
+// .pdf-mode th {
+//   white-space: nowrap !important;
+// }
+// .boq-scroll {
+//   max-height: 300px;
+//   overflow-y: auto;
+// }
+// @media print {
+//   .boq-scroll {
+//     max-height: none;
+//     overflow: visible;
+//   }
+// }
+// .pdf-mode .boq-table th {
+//   font-weight: 600;
+// }
+
+// .pdf-mode .boq-table {
+//   table-layout: fixed;
+// }
+#headerSection .info-card {
+  border: 1px solid #000000 !important;   /* 🔥 strong black border */
+  box-shadow: none !important;            /* remove shadow (PDF safe) */
+}
+.info-card {
+  background: #ffffff;
+  border: 1.5px solid #222 !important;   /* force visible border */
+  border-radius: 6px;
+}
+.pdf-mode .info-card {
+  border: 1px solid #000 !important;
+}
+.status-on {
+  color: #16a34a;   /* green */
+  font-weight: 600;
+}
+.status-complete {
+  color: #16a34a;   /* green */
+  font-weight: 600;
+}
+.status-delay {
+  color: #dc2626;   /* red */
+  font-weight: 600;
+}
+// .red-color{
+//   color: red;
+//   font-weight: 600;
+// }
+
+// .green-color{
+//   color: green;
+
+//   font-weight: 600;
+// }
+#performanceTable {
+  width: 100%;
+  table-layout: fixed;
+}
+
+#performanceTable th,
+#performanceTable td {
+  word-break: break-word;
+}
+.float-positive {
+  color: rgb(119, 218, 119);
+  font-weight: 600;
+}
+
+.float-negative {
+  color: red;
+  font-weight: 600;
+}
+.apexcharts-marker {
+  display: block !important;
+}
+.section-title{
+  color: #1f3c88;
+  font-weight: 600;
+}
+/* ================= BOQ LARGE CHART ================= */
+
+// .boq-large {
+//   grid-column: span 2;     /* Takes 2 columns */
+//   min-height: 420px;       /* Bigger height */
+// }
+
+// .boq-large apx-chart {
+//   width: 100% !important;
+//   height: 360px !important;
+// }
+/* BOQ schedule card */
+/* BOQ special container */
+.boq-chart-box {
+  grid-column: span 1;        /* take 2 columns */
+  background: #2f3349;
+  border-radius: 6px;
+  border: 1px solid #2f3349;
+  padding: 15px;
+  width: 100%;
+
+  display: block;             /* important */
+}
+
+/* title */
+.boq-chart-box h3 {
+  font-size: 12px;
+  color: white;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* chart full width */
+.boq-chart-box apx-chart {
+  width: 100% !important;
+  display: block;
+}

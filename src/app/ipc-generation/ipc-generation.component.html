@@ -1,0 +1,194 @@
+<div class="mt-5">
+    <div class="d-flex w-100">
+        <h5 class="fw-bold mb-0">Interim Payment Certificate</h5>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+        <h6><b>IPC NO : </b> {{currentIPCNumber || '-'}}</h6>
+        <div class="d-flex">
+            <button class="btn btn-success" style="margin-right: 12px;" [disabled]="flowStatus != 3"
+                (click)="generateIPC()">Generate</button>
+            <button class="btn btn-success" style="margin-right: 12px;" (click)="generateInvoice()"
+                [disabled]="flowStatus != 4">Generate Invoice</button>
+            <!-- [disabled]="!isFreezeGenerate" -->
+        </div>
+    </div>
+    <div class="ipc-table-region">
+        <div class="table-responsive my-3">
+            <table class="table table-bordered text-center align-middle">
+                <thead class="thead-fixed">
+                    <!-- Header Groups -->
+                    <tr>
+                        <th *ngFor="let group of headerGroups" [attr.colspan]="group.colspan > 0 ? group.colspan : null"
+                            [attr.rowspan]="group.colspan === 0 ? 2 : null" class="text-center">
+                            {{ group.title }}
+                        </th>
+                    </tr>
+
+                    <!-- Sub Headers -->
+                    <tr>
+                        <!-- <th>
+                            <input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()" />
+                        </th> -->
+                        <th *ngFor="let header of headers" class="">
+                            {{ header }}
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let item of boqIpcCollection; index as i">
+                        <!-- <td>
+                            <input type="checkbox" [(ngModel)]="item.selected" (change)="checkIfAllSelected()" />
+                        </td> -->
+
+                        <td (click)="openFirQtyModel(item.boqno)">
+                            <span class="hyper-link">{{ item.boqno }}</span>
+                        </td>
+                        <td class="text-start">
+                            <!-- {{ item.boqDescription }} -->
+
+                            {{ item.boqDescription
+                            ? (item.boqDescription | slice:0:(truncatedRow[i] ? item?.boqDescription.length :
+                            truncateLimit))
+                            : '' }}
+                            <span
+                                *ngIf="!truncatedRow[i] && item.boqDescription && item?.boqDescription.length > truncateLimit">...</span>
+                            <span *ngIf="item?.boqDescription && item?.boqDescription.length > truncateLimit"
+                                style="cursor: pointer" class="text-primary"
+                                (click)="truncatedRow[i] = !truncatedRow[i];">
+                                {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                            </span>
+                        </td>
+                        <td>{{ item.unit }}</td>
+
+                        <td>{{ item.contractQty }}</td>
+                        <td>{{ item.rate }}</td>
+                        <td>{{ item.boqContractAmount | number: '1.2-2' }}</td>
+
+                        <!-- <td>{{ item.ipcCummulativeQty }}</td> -->
+                        <td>{{item.cumulativeQty}}</td>
+                        <td>{{ item.cumulativeAmount | number: '1.2-2' }}</td>
+                        <td>{{ item.cumulativePercent}}</td>
+
+                        <td>{{ item.ipcPreviousQty }}</td>
+                        <td>{{ item.previousAmount | number: '1.2-2' }}</td>
+                        <td>{{ item.previousPercentage }}</td>
+
+                        <td>
+                            <!-- <input type="number" [min]="0" [max]="item.ipaCurrentQty"
+                                (ngModelChange)="onQtyChange(item)" [style.width.px]="100"
+                                [(ngModel)]="item.editableFirQty" class="form-control text-end" />
+                            <input type="number" [min]="0" [max]="item.baseIpaCurrentQty" [style.width.px]="100"
+                                class="form-control text-end" [(ngModel)]="item.editableFirQty"
+                                [disabled]="flowStatus != 3" (focus)="clearIfZero(item)"
+                                (input)="restrictToBaseQty($event, item)" /> -->
+                            <input type="number" [min]="0" readonly [style.width.px]="100" class="form-control text-end"
+                                [(ngModel)]="item.editableFirQty" [disabled]="flowStatus != 3" />
+                        </td>
+                        <td>{{ item.currentAmount | number: '1.2-2' }}</td>
+                        <td>{{ item.currentPercentage}}</td>
+                        <!-- <td>{{item.variance}}</td> -->
+                    </tr>
+                </tbody>
+                <tfoot class="tfoot-fixed ">
+                    <tr class="fw-bold ">
+                        <td colspan="5">Total</td>
+                        <td colspan="1">{{boqTotalAmount | number : '1.2-2'}}</td>
+                        <!-- <td colspan="1" class="text-end">Cumulative Total</td> -->
+                        <td colspan="1" class="text-end"></td>
+                        <td>{{ cummulativeAmount | number: '1.2-2' }}
+                        </td>
+                        <td colspan="1" class="text-end"></td>
+                        <!-- <td colspan="1" class="text-end">Previous Total</td> -->
+                        <td colspan="1" class="text-end"></td>
+                        <td>{{ previousAmount | number: '1.2-2' }}</td>
+                        <td colspan="1" class="text-end"></td>
+
+                        <td colspan="1" class="text-end"></td>
+                        <!-- <td colspan="2" class="text-end">Current Total</td> -->
+                        <td>{{ currentAmount | number: '1.2-2' }}</td>
+                        <td colspan="1" class="text-end"></td>
+                        <!-- <td colspan="1"></td> -->
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<!--  Fir details  modal  -->
+<div class="overlay" [ngStyle]="{'display' : isShowDialog ? 'block' : 'none'}">
+    <div class="dialog">
+        <div class="w-100 d-flex justify-content-between align-items-center">
+            <h2>FIR Details</h2>
+            <button (click)="cancelDialog()" class="btn">X</button>
+        </div>
+        <div class="w-100 d-flex justify-content-between align-items-center mt-3">
+            <div>
+                <h6> <strong>BOQ No</strong> - {{currentBoqNo}} </h6>
+                <h6 class="mb-0"> <strong>Total Current Qty</strong> - {{firCummulativeQty}} </h6>
+            </div>
+            <div>
+                <button class="btn btn-confirm" [disabled]="flowStatus != 3"
+                    (click)="updateEligibleQty()">Update</button>
+                <button class="btn btn-confirm" [disabled]="flowStatus != 3" (click)="resetCurrentQty()"
+                    style="margin-left: 12px;">Reset</button>
+            </div>
+        </div>
+        <div class="table-responsive child-table mt-4">
+            <table class="table table-bordered ">
+                <thead class="table-header">
+                    <th class="text-center"> <input style="cursor: pointer;" [(ngModel)]="selectAllFir"
+                            (change)="selectAllFirQty($event)" type="checkbox"></th>
+                    <th class="text-center">Fir No.</th>
+                    <th class="text-center">Activity Id</th>
+                    <th class="text-center">Eligible Qty</th>
+                    <th class="text-center">Current Qty</th>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let fir of boqFirList; index as i">
+                        <td class="text-center">
+                            <input type="checkbox" style="cursor: pointer;" (change)="selectFirQty($event, i)"
+                                [(ngModel)]="fir.isChecked">
+                        </td>
+                        <td>{{fir.issuedFIRNo}}</td>
+                        <td>{{fir.activityId}}</td>
+                        <td class="text-center">{{fir.eligibleQty}}</td>
+                        <td><input type="number" min="0" [max]="fir.eligibleQty" [disabled]="!fir.isChecked"
+                                [(ngModel)]="fir.isEditableQty" (focus)="clearIfZero(fir)"
+                                (input)="restrictQty($event, fir)" class="form-control"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!--  Fir details  modal -->
+
+<!-- MIR Warning Popup -->
+<div class="overlay" [ngStyle]="{'display': showMirWarning ? 'block' : 'none'}">
+    <div class="dialog">
+
+        <!-- Header -->
+        <div class="w-100 d-flex justify-content-between align-items-center">
+            <h2>MIR Not Available</h2>
+            <button (click)="closeMirWarning(false)" class="btn">X</button>
+        </div>
+
+        <!-- Content -->
+        <div class="mt-3">
+            <p>
+                FIR No(s): <strong>{{ missingMirFirNos }}</strong> do not have MIR available.
+            </p>
+            <p>Do you want to continue updating the quantity?</p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-secondary me-2" (click)="closeMirWarning(false)">No</button>
+            <button class="btn btn-primary" (click)="closeMirWarning(true)">Yes</button>
+        </div>
+
+    </div>
+</div>

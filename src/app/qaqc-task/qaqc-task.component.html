@@ -1,0 +1,180 @@
+<div class="container mt-5">
+    <div class="row">
+      <!-- <div class="mt-5 me-3">
+        <h5 class="fw-bold">Material Approval Details</h5>
+      </div> -->
+    </div>
+    <div class="col-md-12 d-flex justify-content-between align-items-center mt-3 mb-3" *ngIf="roleName === 'QAQC Admin'">
+
+  <!-- Left: Project Selection -->
+  <div class="d-flex align-items-center">
+    <label for="department" class="me-2 fw-bold">Project:</label>
+    <select class="form-select w-50" [(ngModel)]="selectedProject" 
+            (change)="onProjectChange(selectedProject)">
+      <option value="undefined" disabled selected>Select Project</option>
+      <option *ngFor="let option of projects" [value]="option.projectNumber">
+        {{ option.projectName }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Right: Date Picker -->
+  <div class="d-flex align-items-center">
+    <label for="date" class="me-2 fw-bold">Date:</label>
+    <input type="date" class="form-control w-auto" id="date" 
+           [(ngModel)]="selectedDate" (change)="getFilterData()">
+  </div>
+
+</div>
+
+  
+    <div class="d-flex align-items-center mb-2 gap-3">
+     
+      <h3>Pending MIR</h3>
+       <p class="mt-auto mb-auto">
+        <strong>Count: </strong>{{mirCount}}
+      </p>
+      <!-- <input type="text" class="form-control w-25 pull-right " placeholder="Search ..." [(ngModel)]="searchQuery" (input)="filterActivities()">
+      <i class="bi bi-funnel filter-div pull-right ms-2 iconfilter fs-4"  (click)="toggleFilter()"></i> -->
+    </div>
+
+  
+    <div class="table-responsive height-auto">
+      <table class="table table-bordered custom-header">
+        <thead class="bg-light">
+          <tr class="custom-header">
+            <th *ngFor="let header of qaqcMirHeader">
+              {{ header }}
+              <!-- <span *ngIf="sortColumn === header">
+                <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection === 'asc',
+                  'bi bi-caret-down-fill': sortDirection === 'desc'
+                }"></i>
+              </span>  -->
+            
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of paginatedDetails; index as i">
+            <td>{{ data.grnNo }}</td>
+            <!-- <td>{{ data.itemCode }}</td> -->
+            <!-- <td>
+                {{ data.itemDes | slice : 0 : (truncatedItemDesRow[i] ? data?.itemDes.length : truncateLimit) }}
+                <span *ngIf="!truncatedItemDesRow[i] && data?.itemDes.length > truncateLimit">...</span>
+                <span *ngIf="data?.itemDes.length > truncateLimit" style="cursor: pointer" class="text-primary"
+                  (click)="truncatedItemDesRow[i] = !truncatedItemDesRow[i];">
+                  {{ truncatedItemDesRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+            </td> -->
+            <td>{{ data.supplier }}</td>
+            <!-- <td>{{ data.receiptQuantity }}</td> -->
+            <td>{{data.deliveryDate | date:'dd-MM-yyyy'}}</td>
+            <td>{{data.pendingdays}}</td>
+          </tr>
+        </tbody>
+      </table>
+      <h6 *ngIf="paginatedDetails.length == 0" class="text-center">No data found</h6>
+    </div>
+    <div class="d-flex align-items-center mb-2 gap-3">
+      
+      <h3>Pending FIR</h3>
+      <p class="mt-auto mb-auto">
+        <strong>Count: </strong>{{firCount}}
+      </p>
+      <!-- <input type="text" class="form-control w-25 pull-right " placeholder="Search ..." [(ngModel)]="searchQueryFir" (input)="filterFirActivities()">
+      <i class="bi bi-funnel filter-div pull-right ms-2 iconfilter fs-4"  (click)="toggleFilter()"></i> -->
+    </div>
+    
+    <div class="table-responsive height-auto">
+      <table class="table table-bordered custom-header">
+        <thead class="bg-light">
+          <tr class="custom-header">
+            <th *ngFor="let header of qaqcFirHeader">
+              {{ header }}
+              <!-- <span *ngIf="sortColumn === header">
+                <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection === 'asc',
+                  'bi bi-caret-down-fill': sortDirection === 'desc'
+                }"></i>
+              </span> -->
+             
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of paginatedDetailsFir; index as i">
+            <td>{{ data.activityId }}</td>
+            <td>{{ data.boQNo }}</td>
+            <td>
+              {{ data.boQDesc }}
+              {{ data.boQDesc | slice : 0 : (truncatedBOQDesRow[i] ? data?.boQDesc.length : truncateLimit) }}
+                <span *ngIf="!truncatedBOQDesRow[i] && data?.boQDesc.length > truncateLimit">...</span>
+                <span *ngIf="data?.boQDesc.length > truncateLimit" style="cursor: pointer" class="text-primary"
+                  (click)="truncatedBOQDesRow[i] = !truncatedBOQDesRow[i];">
+                  {{ truncatedBOQDesRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+            </td>
+            <td>{{ data.inspectedDate | date:'dd-MM-yyyy'}}</td>
+            <td>{{data.pendingdays}}</td>
+            
+          </tr>
+        </tbody>
+      </table>
+      <h6 *ngIf="paginatedDetailsFir.length == 0" class="text-center">No data found</h6>
+    </div>
+  
+    <!-- <div class="d-flex justify-content-start align-items-center" *ngIf="paginatedDetails.length > 0">
+      <div class="d-flex align-items-center">
+        <label for="pageSize" class="mt-2 mb-0">Show</label>
+        <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize" (change)="updatePageSize(pageSize)">
+          <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+  
+      <div class="ms-2 d-flex align-items-center">
+        <button class="btn btn-outline-secondary" (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+        <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+        <button class="btn btn-outline-secondary" (click)="nextPage()" [disabled]="currentPage === totalPages()">Next</button>
+      </div> -->
+
+      <div class="d-flex align-items-center mb-2 gap-3">
+      
+      <h3>Pending NCR</h3>
+      <p>
+        <strong>Count: </strong>{{ncrCount}}
+      </p>
+      <!-- <input type="text" class="form-control w-25 pull-right " placeholder="Search ..." [(ngModel)]="searchQueryFir" (input)="filterFirActivities()">
+      <i class="bi bi-funnel filter-div pull-right ms-2 iconfilter fs-4"  (click)="toggleFilter()"></i> -->
+    </div>
+    <div class="table-responsive height-auto">
+      <table class="table table-bordered custom-header">
+        <thead class="bg-light">
+          <tr class="custom-header">
+            <th *ngFor="let header of qaqcNcrHeader">
+              {{ header }}
+              <!-- <span *ngIf="sortColumn === header">
+                <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection === 'asc',
+                  'bi bi-caret-down-fill': sortDirection === 'desc'
+                }"></i>
+              </span> -->
+
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of paginatedDetailsNcr">
+            <td>{{ data.ncrno }}</td>
+            <td>{{ data.details }}</td>
+            <td>{{ data.discipline}}</td>
+            <td>{{data.pendingdays}}</td>
+            
+          </tr>
+        </tbody>
+      </table>
+      <h6 *ngIf="paginatedDetailsNcr.length == 0" class="text-center">No data found</h6>
+    </div>
+    </div>
+  
+  

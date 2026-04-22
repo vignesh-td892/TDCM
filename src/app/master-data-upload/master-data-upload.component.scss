@@ -1,0 +1,231 @@
+:host {
+    --panel: #ffffff;
+    --border: #e5e7eb;
+    --text: #0f172a;
+    --muted: #6b7280;
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.page {
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* Header */
+.page-header {
+    margin-bottom: 24px;
+
+    h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    .breadcrumb {
+        font-size: 13px;
+        color: var(--muted);
+    }
+}
+
+/* Card */
+.card {
+    background: var(--panel);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* CONTROL WRAPPER (single container) */
+.control-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: #f9fafb;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+}
+
+/* Vertical divider between controls */
+.divider-vertical {
+    width: 1px;
+    height: 42px;
+    background: var(--border);
+}
+
+/* Individual control (NO BORDER) */
+.control {
+    flex: 1;
+
+    label {
+        display: block;
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 4px;
+    }
+
+    select {
+        width: 100%;
+        border: none;
+        background: transparent;
+        font-size: 15px;
+        padding: 4px 0;
+
+        &:focus {
+            outline: none;
+        }
+    }
+}
+
+/* Upload */
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.upload-box {
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    cursor: pointer;
+    background: #f9fafb;
+
+    input {
+        display: none;
+    }
+
+    &:hover {
+        border-color: var(--primary);
+        background: #eef2ff;
+    }
+}
+
+.upload-text strong {
+    font-size: 15px;
+}
+
+.upload-text span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* File preview */
+.file-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 10px;
+
+    .file-name {
+        font-size: 14px;
+    }
+
+    .remove-btn {
+        border: none;
+        background: transparent;
+        color: var(--danger);
+        font-size: 16px;
+        cursor: pointer;
+    }
+}
+
+/* Button */
+.btn-primary {
+    align-self: flex-end;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+}
+
+/* Logs */
+.logs-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead th {
+        font-size: 12px;
+        text-align: left;
+        padding-bottom: 12px;
+    }
+
+    tbody td {
+        padding: 14px 0;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+    }
+}
+
+/* Status */
+.status {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+
+    &.success {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+
+    &.danger {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+}
+
+/* Select border only */
+.control select {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 8px 12px;
+    background: #ffffff;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* Hover */
+.control select:hover {
+    border-color: #c7d2fe;
+}
+
+/* Mandatory asterisk */
+.required {
+    color: #dc2626;
+    margin-left: 2px;
+    font-weight: 600;
+}
+
+/* Optional: invalid select border (Angular-friendly) */
+.control select.ng-invalid.ng-touched {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.logs-header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}

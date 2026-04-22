@@ -1,0 +1,245 @@
+<div class="container mt-5">
+  <h4 class="fw-bold mb-3">DPR Report</h4>
+
+  <div class="report-filter-wrapper">
+    <div class="d-flex align-items-center">
+      <input type="radio" class="big-radio" name="dateFilter" id="Planned" value="Planned" [(ngModel)]="dateFilterDate">
+      <label for="Planned" class="radio-label" style="cursor: pointer;">Planned</label>
+
+      <input type="radio" class="big-radio radio-margin" name="dateFilter" id="Actual" value="Actual"
+        [(ngModel)]="dateFilterDate">
+      <label for="Actual" class="radio-label" style="cursor: pointer;">Actual</label>
+    </div>
+    <div class="input-filter-container">
+      <div class="filter-section">
+        <label>{{dateFilterDate}} Range (From - To)</label>
+        <ng-container *ngIf="dateFilterDate === 'Planned'">
+          <input type="date" class="form-control mb-2" [(ngModel)]="filterData.PlanStartOriginal" />
+          <input type="date" class="form-control mb-2" [(ngModel)]="filterData.PlanFinishOriginal" />
+        </ng-container>
+         <ng-container  *ngIf="dateFilterDate === 'Actual'">
+          <input type="date" class="form-control mb-2" [(ngModel)]="filterData.fromDate" />
+          <input type="date" class="form-control mb-2" [(ngModel)]="filterData.toDate" />
+        </ng-container>
+      </div>
+      <div class="filter-section">
+        <label>Discipline</label>
+        <select class="form-select mb-2" [(ngModel)]="filterData.discipline" (ngModelChange)="onDisciplineChange()">
+          <option value="">Select</option>
+          <option *ngFor="let d of disciplines" [value]="d">{{ d }}</option>
+        </select>
+
+      </div>
+      <div class="filter-section">
+        <label>WBS System</label>
+        <select class="form-select mb-2" [(ngModel)]="filterData.wbsSystem">
+          <option value="">Select</option>
+          <option *ngFor="let wbs of wbsSystem" [value]="wbs">{{ wbs }}</option>
+        </select>
+
+      </div>
+      <div class="filter-section">
+        <label>Construction Manager</label>
+        <select class="form-select mb-2" [(ngModel)]="filterData.constructionManager"
+          (ngModelChange)="getSiteEngineers()">
+          <option value="">Select</option>
+          <option *ngFor="let mgr of constructionManagers" [value]="mgr.constructionID">
+            {{ mgr.constructionManagerName }}
+          </option>
+        </select>
+      </div>
+      <div class="filter-section">
+        <label>Work Status</label>
+        <select class="form-select mb-2" [(ngModel)]="filterData.workStatus">
+          <option value="">Select</option>
+          <option *ngFor="let status of workStatuses" [value]="status">{{ status }}</option>
+        </select>
+      </div>
+      <div class="filter-section">
+        <label>Activity ID</label>
+        <select class="form-select mb-2" [(ngModel)]="filterData.activityID">
+          <option value="">Select</option>
+          <option *ngFor="let activity of activityList" [value]="activity">
+            {{ activity }}
+          </option>
+          <div class="form-check mt-1">
+            <input type="checkbox" class="form-check-input" id="showActivityDesc"
+              [(ngModel)]="filterData.showActivityDesc" />
+            <label for="showActivityDesc" class="form-check-label">Show Description</label>
+          </div>
+        </select>
+      </div>
+      <div class="filter-section">
+        <label>Site Engineer</label>
+        <select class="form-select mb-2" [(ngModel)]="filterData.siteEngineer">
+          <option value="">Select</option>
+          <option *ngFor="let eng of siteEngineerList" [value]="eng.siteengineerID">
+            {{ eng.siteEngineerName }}
+          </option>
+        </select>
+      </div>
+      <div class="filter-section">
+        <label>BOQ No</label>
+        <select class="form-select mb-2" [(ngModel)]="filterData.boqNo">
+          <option value="">Select</option>
+          <option *ngFor="let boq of boqList" [value]="boq">
+            {{ boq }}
+          </option>
+        </select>
+        <div class="form-check mt-1 d-flex">
+          <input type="checkbox" class="form-check-input" id="showBOQDesc" [(ngModel)]="filterData.showBOQDesc" />
+          <label for="showBOQDesc" class="form-check-label">Show Description</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="resources-section d-flex">
+      <label class="mr-2"><b>Resources:</b></label>
+
+      <div style="margin-left: 12px;" class="d-flex">
+        <div class="form-check form-check-inline d-flex align-items-center">
+          <input type="checkbox" class="form-check-input" id="manpower" [(ngModel)]="filterData.manpower" />
+          <label for="manpower" class="form-check-label">Manforce</label>
+        </div>
+
+        <div class="form-check form-check-inline d-flex align-items-center">
+          <input type="checkbox" class="form-check-input" id="material" [(ngModel)]="filterData.material" />
+          <label for="material" class="form-check-label">Material</label>
+        </div>
+
+        <div class="form-check form-check-inline d-flex align-items-center">
+          <input type="checkbox" class="form-check-input" id="equipment" [(ngModel)]="filterData.equipment" />
+          <label for="equipment" class="form-check-label">Equipment</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="w-100 d-flex">
+      <button class="btn btn-primary" (click)="dataSubmit()">Submit</button>
+      <button class="btn btn-primary ms-3" (click)="resetFilter()">Reset</button>
+      <button class="btn btn-primary ms-3" (click)="dataSubmit()">View Online</button>
+      <button class="btn btn-primary ms-3" (click)="exportPDF()">Export PDF</button>
+    </div>
+  </div>
+  <!-- Filtered Data Table -->
+  <div class="mt-3">
+    <p><strong>Count : </strong>{{ filteredData.length }}</p>
+    <div class="table-responsive mt-4" *ngIf="actualSourceData.length > 0">
+      <table class="table table-bordered table-sm">
+        <thead>
+          <tr>
+            <th *ngFor="let header of tableHeaders" [hidden]="!header.isShow">
+              {{ header.headerName }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of paginatedData; index as i">
+            <td *ngFor="let header of tableHeaders" [hidden]="!header.isShow">
+              <!-- Handle S.No -->
+              <ng-container *ngIf="header.field === 'sNo'">{{ i + 1 }}</ng-container>
+
+              <!-- Normal fields -->
+              <ng-container
+                *ngIf="['activityId','discipline','boqNo','duration','workStatus', 'scheduleCompletePercent', 'performanceCompletePercent', 'executedQty'].includes(header.field)">
+                {{ item[header.field] || '-' }}
+              </ng-container>
+
+              <!-- Truncate field  -->
+              <ng-container *ngIf="['boqDescription'].includes(header.field)">
+                <!-- {{ item[header.field] || '-' }} -->
+
+                {{ item[header.field]
+                ? (item[header.field] | slice:0:(truncatedBoqDes[i] ?item[header.field].length : truncateLimit))
+                : '-' }}
+                <span
+                  *ngIf="!truncatedBoqDes[i] && item[header.field] && item[header.field].length > truncateLimit">...</span>
+                <span *ngIf="item[header.field] && item[header.field].length > truncateLimit" style="cursor: pointer"
+                  class="text-primary" (click)="truncatedBoqDes[i] = !truncatedBoqDes[i];">
+                  {{ truncatedBoqDes[i] ? 'Show Less' : 'Read More' }}
+                </span>
+              </ng-container>
+
+              <ng-container *ngIf="['wbsSystem'].includes(header.field)">
+                <!-- {{ item[header.field] || '-' }} -->
+
+                {{ item[header.field]
+                ? (item[header.field] | slice:0:(truncatedWbsDes[i] ?item[header.field].length : truncateLimit))
+                : '-' }}
+                <span
+                  *ngIf="!truncatedWbsDes[i] && item[header.field] && item[header.field].length > truncateLimit">...</span>
+                <span *ngIf="item[header.field] && item[header.field].length > truncateLimit" style="cursor: pointer"
+                  class="text-primary" (click)="truncatedWbsDes[i] = !truncatedWbsDes[i];">
+                  {{ truncatedWbsDes[i] ? 'Show Less' : 'Read More' }}
+                </span>
+              </ng-container>
+
+              <ng-container *ngIf="['activityName'].includes(header.field)">
+                <!-- {{ item[header.field] || '-' }} -->
+
+                {{ item[header.field]
+                ? (item[header.field] | slice:0:(truncatedActDes[i] ?item[header.field].length : truncateLimit))
+                : '-' }}
+                <span
+                  *ngIf="!truncatedActDes[i] && item[header.field] && item[header.field].length > truncateLimit">...</span>
+                <span *ngIf="item[header.field] && item[header.field].length > truncateLimit" style="cursor: pointer"
+                  class="text-primary" (click)="truncatedActDes[i] = !truncatedActDes[i];">
+                  {{ truncatedActDes[i] ? 'Show Less' : 'Read More' }}
+                </span>
+              </ng-container>
+
+              <!-- Date fields -->
+              <ng-container
+                *ngIf="['actualPlanStartOriginallStart','actualPlanFinishOriginal', 'actualStart', 'actualEnd'].includes(header.field)">
+                {{ item[header.field] ? (item[header.field] | date:'d MMM y') : '-' }}
+              </ng-container>
+
+              <!-- Array fields (Manforce, Material, Equipment) -->
+              <ng-container *ngIf="['manpower','materials','equipment'].includes(header.field)">
+                <ol style="padding-left: 0; margin: 0 0 0 12px;">
+                  <li
+                    *ngFor="let sub of (expandedRows[i]?.[header.field] ? item[header.field] : (item[header.field] | slice:0:1)); index as idx">
+                    {{ sub?.employeeName || sub?.itemDescription || sub?.equipmentDescription }}
+                  </li>
+
+                  <!-- Read More / Show Less toggle -->
+                  <span *ngIf="item[header.field]?.length > 1" class="text-primary"
+                    style="cursor: pointer; margin-left: 12px;" (click)="toggleExpandedRow(i, header.field)">
+                    {{ expandedRows[i][header.field] ? 'Show Less' : 'Read More' }}
+                  </span>
+                </ol>
+
+                <!-- Show dash if empty -->
+                <span *ngIf="!item[header.field]?.length">-</span>
+              </ng-container>
+            </td>
+          </tr>
+          <tr *ngIf="actualSourceData.length === 0">
+            <td class="text-center" colspan="15">No Data Found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="d-flex justify-content-start align-items-center " *ngIf="filteredData.length > 0">
+      <div class="d-flex align-items-center">
+        <label for="pageSize" class="mt-2 mb-0">Show</label>
+        <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize" (change)="updatePageSize(pageSize)">
+          <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+      <div class="ms-2 d-flex align-items-center">
+        <button class="btn btn-outline-secondary" (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+        <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+        <button class="btn btn-outline-secondary" (click)="nextPage()"
+          [disabled]="currentPage === totalPages()">Next</button>
+      </div>
+    </div>
+    <!-- No Data Message -->
+    <ng-container *ngIf="actualSourceData.length === 0">
+      <div class="text-center mt-3 text-muted">
+        {{ hasSubmitted ? 'No data found matching the filters.' : 'No Records Found.' }}
+      </div>
+    </ng-container>
+  </div>
+</div>

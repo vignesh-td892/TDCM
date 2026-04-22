@@ -1,0 +1,348 @@
+<div class="container mt-5">
+    <!-- Header counts  -->
+    <div class="row p-0" *ngIf="roleName !== 'Project Director'">
+        <!-- DPR Card -->
+        <div class="col-md-6 col-sm-12 mb-3">
+            <div class="card shadow-sm dashboard-card"
+                [ngStyle]="{'background': 'linear-gradient(to right, #E3F2FD, #BBDEFB)'}">
+                <div class="card-body d-flex flex-column justify-content-between" style="height: 150px;"
+                    [routerLink]="['/projectDetails']">
+                    <div class="card-head d-flex align-items-center">
+                        <i class="fa fa-users fa-2x me-3" [style.color]="'#000000'"></i>
+                        <div class="ms-auto text-end">
+                            <h3 class="card-title mb-0 text-center" [style.color]="'#000000'">{{ projectCount }}
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="card-text" [style.color]="'#000000'">Total Projects</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NCR Card -->
+        <!-- <div class="col-md-3 col-sm-12 mb-3">
+                <div class="card shadow-sm dashboard-card"
+                    [ngStyle]="{'background': 'linear-gradient(to right, #FCE4EC, #F8BBD0)'}">
+                    <div class="card-body d-flex flex-column justify-content-between" style="height: 150px;">
+                        <div class="card-head d-flex align-items-center">
+                            <i class="fa fa-spinner fa-2x me-3" [style.color]="'#000000'"></i>
+                            <div class="ms-auto text-end">
+                                <h3 class="card-title mb-0 text-center" [style.color]="'#000000'">{{ ncrCount }}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <p class="card-text" [style.color]="'#000000'">NCR <br>
+                                Opened({{ncrOpen}})/Closed({{ncrClosed}})</p>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+        <!-- MIR Card -->
+        <!-- <div class="col-md-3 col-sm-12 mb-3">
+                <div class="card shadow-sm dashboard-card"
+                    [ngStyle]="{'background': 'linear-gradient(to right, #FFF3E0, #FFCC80)'}">
+                    <div class="card-body d-flex flex-column justify-content-between" style="height: 150px;">
+                        <div class="card-head d-flex align-items-center">
+                            <i class="fa fa-leaf fa-2x me-3" [style.color]="'#000000'"></i>
+                            <div class="ms-auto text-end">
+                                <h3 class="card-title mb-0 text-center" [style.color]="'#000000'">{{ mirCount |
+                                    number:'1.0-0'}}%
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <p class="card-text" [style.color]="'#000000'">MIR Approved Status</p>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+        <!-- FIR Card -->
+        <!-- <div class="col-md-3 col-sm-12 mb-3">
+                <div class="card shadow-sm dashboard-card"
+                    [ngStyle]="{'background': 'linear-gradient(to right, #E8F5E9, #A5D6A7)'}">
+                    <div class="card-body d-flex flex-column justify-content-between" style="height: 150px;">
+                        <div class="card-head d-flex align-items-center">
+                            <i class="fa fa-recycle fa-2x me-3" [style.color]="'#000000'"></i>
+                            <div class="ms-auto text-end">
+                                <h3 class="card-title mb-0 text-center" [style.color]="'#000000'">{{ firCount |
+                                    number:'1.0-0'}}%
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <p class="card-text" [style.color]="'#000000'">FIR Approved Status</p>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+        <!-- QA/QC Card -->
+        <div class="col-md-6 col-sm-12 mb-3">
+            <div class="card shadow-sm dashboard-card"
+                [ngStyle]="{'background': 'linear-gradient(to right, #FFEBEE, #EF9A9A)'}">
+                <div class="card-body d-flex flex-column justify-content-between" style="height: 150px;"
+                    [routerLink]="['/project-qaqc']">
+                    <div class="card-head d-flex align-items-center">
+                        <i class="fa fa-puzzle-piece fa-2x me-3" [style.color]="'#000000'"></i>
+                        <div class="ms-auto text-end">
+                            <h3 class="card-title mb-0 text-center" [style.color]="'#000000'">{{ qaqcCount }}
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="card-text" [style.color]="'#000000'">QA/QC Engineer Count</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- header charts  -->
+    <div class="row p-0" *ngIf="roleName !== 'Project Director'">
+        <div class="col-md-4 col-sm-12 mb-3 cursor-pointer" routerLink="/ncr">
+            <div class="header-chart-container">
+                <div class="chart-header">NCR Status</div>
+                <div class="chart-content">
+                    <ng-container *ngIf="(ncrOpen || ncrClosed); else noRecord">
+                        <apx-chart [series]="overAllNcr.series" [chart]="overAllNcr.chart" [dataLabels]="overAllNcr.dataLabels" [labels]="overAllNcr.labels"
+                            [legend]="overAllNcr.legend" [responsive]="overAllNcr.responsive"
+                            [colors]="overAllNcr.colors">
+                        </apx-chart>
+                    </ng-container>
+                    <ng-template #noRecord>
+                        <div class="card-text">
+                            No Data Found
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-12 mb-3 cursor-pointer" routerLink="/mirqaqc">
+            <div class="header-chart-container">
+                <div class="chart-header">MIR Approved Status</div>
+                <div class="chart-content mt-5">
+                    <apx-chart [series]="overAllMir.series" [chart]="overAllMir.chart"
+                        [plotOptions]="overAllMir.plotOptions" [colors]="overAllMir.colors"
+                        [tooltip]="overAllMir.tooltip">
+                    </apx-chart>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-12 mb-3 cursor-pointer" routerLink="/qaqcManagerfir">
+            <div class="header-chart-container">
+                <div class="chart-header">Fir Approved Status</div>
+                <div class="chart-content mt-5">
+                    <apx-chart [series]="overAllFir.series" [chart]="overAllFir.chart"
+                        [plotOptions]="overAllFir.plotOptions" [colors]="overAllFir.colors"
+                        [tooltip]="overAllFir.tooltip">
+                    </apx-chart>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- header charts  -->
+
+
+    <!-- New QAQC Charts Sections  -->
+    <div class="row p-0" *ngIf="roleName == 'QAQC Admin' || roleName == 'Project Director'">
+        <div class="col-12 mb-3">
+            <div class="main-chart-container">
+                <div class="d-flex justify-content-between align-items-center flex-wrap mb-2">
+                    <div class="title-border">
+                        <h3 class="mb-2 mb-md-0">NCR</h3>
+                        <div class="d-flex gap-2 ">
+                            <!-- Month Select -->
+                            <select class="form-select cursor-pointer" [(ngModel)]="selectedMonth"
+                                (change)="switchNcrMonth(selectedMonth)" aria-label="Select Month">
+                                <option selected disabled [ngValue]="null">Month</option>
+                                @for (month of monthCollection; track $index) {
+                                <option [ngValue]="month">{{ month.monthName }}</option>
+                                }
+                            </select>
+
+                            <!-- Year Select -->
+                            <select class="form-select cursor-pointer" (change)="switchNcryear($event)"
+                                [(ngModel)]="selectedYear" aria-label="Select Year">
+                                <option selected disabled>Year</option>
+                                @for (year of yearCollection; track $index) {
+                                <option [value]="year">{{year}}</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-chart-content">
+                    <ng-container *ngIf="projectWiseNcr?.series?.length">
+                        <apx-chart [series]="projectWiseNcr.series" [chart]="projectWiseNcr.chart"
+                            [plotOptions]="projectWiseNcr.plotOptions" [colors]="projectWiseNcr.colors"
+                            [responsive]="projectWiseNcr.responsive" [xaxis]="projectWiseNcr.xaxis"
+                            [legend]="projectWiseNcr.legend" [fill]="projectWiseNcr.fill">
+                        </apx-chart>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-12 mb-3">
+            <div class="main-chart-container">
+                <h3 class="title-border">Material Receipt</h3>
+                <div class="main-chart-content">
+                    <ng-container *ngIf="materialReceipt?.series?.length">
+                        <apx-chart [series]="materialReceipt.series" [chart]="materialReceipt.chart"
+                            [plotOptions]="materialReceipt.plotOptions" [colors]="materialReceipt.colors"
+                            [responsive]="materialReceipt.responsive" [xaxis]="materialReceipt.xaxis"
+                            [legend]="materialReceipt.legend" [fill]="materialReceipt.fill"></apx-chart>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-12 mb-3">
+            <div class="main-chart-container">
+                <h3 class="title-border">Inspection Request</h3>
+                <div class="main-chart-content">
+                    <ng-container *ngIf="inspectionReport?.series?.length">
+                        <apx-chart [series]="inspectionReport.series" [chart]="inspectionReport.chart"
+                            [dataLabels]="inspectionReport.dataLabels" [plotOptions]="inspectionReport.plotOptions"
+                            [legend]="inspectionReport.legend" [fill]="inspectionReport.fill"
+                            [colors]="inspectionReport.colors" [xaxis]="inspectionReport.xaxis"></apx-chart>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="col-md-6 col-12 mb-3">
+            <div class="main-chart-container">
+                <h3 class="title-border">MIR Log</h3>
+                <div class="main-chart-content">
+                    <apx-chart [series]="mirLogChart.series" [chart]="mirLogChart.chart" [colors]="mirLogChart.colors"
+                     [legend]="mirLogChart.legend"
+                        [labels]="mirLogChart.labels" [responsive]="mirLogChart.responsive"></apx-chart>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-12 mb-3">
+            <div class="main-chart-container">
+                <h3 class="title-border">FIR Log</h3>
+                <div class="main-chart-content">
+                    <apx-chart [series]="firLogChart.series" [chart]="firLogChart.chart" [colors]="firLogChart.colors"
+                     [legend]="mirLogChart.legend"
+                        [labels]="firLogChart.labels" [responsive]="firLogChart.responsive"></apx-chart>
+                </div>
+            </div>
+        </div> -->
+    </div>
+    <!-- New QAQC Charts Sections  -->
+
+
+    <!-- QAQC Charts Section -->
+    <div class="card mt-3 p-3 shadow-container" *ngIf="roleName !== 'Project Director'">
+
+        <!-- <div class="dropdown-container " style="position: relative;display: flex;">
+      <label for="department" class=" fw-bold mt-2">Project : </label>
+      <select class="form-select w-25 ms-2" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+        <option value="undefined" disabled selected>Select Project</option>
+        <option *ngFor="let option of projects" [value]="option.projectNumber">
+          {{ option.projectName }}
+        </option>
+      </select>
+    </div> -->
+        <div class="dropdown-container d-flex" *ngIf="roleName == 'QAQC Admin'">
+            <label for="department" class="fw-bold mt-2">Project : </label>
+            <ng-select class="ms-2" [(ngModel)]="selectedProject" (change)="onProjectChange($event)" [items]="projects"
+                bindLabel="projectName" bindValue="projectNumber" placeholder="Select Project" [virtualScroll]="true"
+                [dropdownPosition]="'bottom'" [searchable]="false">
+            </ng-select>
+
+            <!-- (change)="onProjectChange(selectedProject)" -->
+        </div>
+
+        <h5 class="fw-bold mt-2">QAQC Charts</h5>
+        <div class="p-3">
+            <div class="row mt-4">
+                <div class="col-md-6 card">
+                    <h6>Material Receipt</h6>
+                    <div class="chart-container">
+                        <apx-chart [series]="materialReceiptChart.series" [chart]="materialReceiptChart.chart"
+                            [dataLabels]="materialReceiptChart.dataLabels" [yaxis]="materialReceiptChart.yaxis"
+                            [xaxis]="materialReceiptChart.xaxis" [title]="materialReceiptChart.title">
+                        </apx-chart>
+                    </div>
+                </div>
+                <div class="col-md-6 card">
+                    <h6>MIR</h6>
+                    <div class="chart-container">
+                        <!-- <apx-chart [series]="mirChart.series" [chart]="mirChart.chart"
+                            [dataLabels]="mirChart.dataLabels" [yaxis]="mirChart.yaxis" [xaxis]="mirChart.xaxis"
+                            [title]="mirChart.title">
+                        </apx-chart> -->
+                        <ng-container *ngIf="mirLogChart?.series?.length">
+                            <apx-chart [series]="mirLogChart.series" [chart]="mirLogChart.chart"
+                                [colors]="mirLogChart.colors" [legend]="mirLogChart.legend"
+                                [plotOptions]="mirLogChart.plotOptions" [labels]="mirLogChart.labels"
+                                [responsive]="mirLogChart.responsive"></apx-chart>
+                        </ng-container>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6 card">
+                    <h6>DPR q Review</h6>
+                    <div class="chart-container">
+                        <apx-chart class="chart-container d-flex align-items-end justify-content-center"
+                            [series]="dprqReview.series" [chart]="dprqReview.chart" [labels]="dprqReview.labels"
+                            [dataLabels]="dprqReview.dataLabels" [plotOptions]="dprqReview.plotOptions"
+                            [fill]="dprqReview.fill" [legend]="dprqReview.legend">
+                        </apx-chart>
+                    </div>
+                </div>
+                <div class="col-md-6 card">
+                    <h6>Inspection Request</h6>
+                    <div class="chart-container">
+                        <apx-chart class="chart-container d-flex align-items-end justify-content-center"
+                            [series]="inspectionRequestChart.series" [chart]="inspectionRequestChart.chart"
+                            [labels]="inspectionRequestChart.labels" [dataLabels]="inspectionRequestChart.dataLabels"
+                            [plotOptions]="inspectionRequestChart.plotOptions" [fill]="inspectionRequestChart.fill"
+                            [legend]="inspectionRequestChart.legend">
+                        </apx-chart>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6 card">
+                    <h6>FIR</h6>
+                    <div class="chart-container">
+                        <!-- <apx-chart [series]="firChartOptions.series" [chart]="firChartOptions.chart"
+                            [dataLabels]="firChartOptions.dataLabels" [plotOptions]="firChartOptions.plotOptions"
+                            [xaxis]="firChartOptions.xaxis">
+                        </apx-chart> -->
+                        <ng-container *ngIf="firLogChart?.series?.length">
+                            <apx-chart [series]="firLogChart.series" [chart]="firLogChart.chart"
+                                [colors]="firLogChart.colors" [plotOptions]="firLogChart.plotOptions"
+                                [legend]="firLogChart.legend" [labels]="firLogChart.labels"
+                                [responsive]="firLogChart.responsive"></apx-chart>
+                        </ng-container>
+
+                    </div>
+                </div>
+
+                <div class="col-md-6 card">
+                    <h6>NCR</h6>
+                    <div class="chart-container">
+                        <apx-chart [series]="ncrChartOptions.series" [chart]="ncrChartOptions.chart"
+                            [dataLabels]="ncrChartOptions.dataLabels" [plotOptions]="ncrChartOptions.plotOptions"
+                            [xaxis]="ncrChartOptions.xaxis">
+                        </apx-chart>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

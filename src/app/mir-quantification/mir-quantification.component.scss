@@ -1,0 +1,60 @@
+// .back-clr{
+//     background-color: #381F59 !important;
+//     box-shadow: none !important;
+//     border: none !important;
+// }
+.light-bg {
+  // background: #EBE8FC !important;
+  box-shadow: none;
+  border: none;
+
+}
+
+.pull-right {
+  float: right !important;
+}
+
+.back-btn {
+  padding: 0px 12px;
+  border-radius: 5px;
+  // background-color: #381F59;
+  color: #ffffff !important;
+}
+
+.preview-container {
+  position: relative;
+  width: 100px;
+  height: auto;
+  display: inline-block;
+  margin: 8px 8px 0 0;
+}
+
+.preview-content {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* View icon hidden by default */
+.view-icon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 14px;
+  display: none;
+  /* <== Hide initially */
+}
+
+/* Show icon only when hovering over the container */
+.preview-container:hover .view-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

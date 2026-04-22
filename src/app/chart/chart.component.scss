@@ -1,0 +1,92 @@
+
+
+/* Header Styling */
+.text-center h3 {
+  font-size: 1.8rem;
+  color: #333;
+  font-weight: bold;
+}
+
+/* First Chart Section */
+.col-md-6.text-center {
+  margin-bottom: 30px;
+}
+
+/* Button Styles */
+button.btn {
+  margin: 5px;
+  font-size: 1rem;
+  padding: 8px 16px;
+  background-color: #3498db;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+button.btn:hover {
+  background-color: #2980b9;
+}
+
+button.btn-secondary {
+  background-color: #95a5a6;
+}
+
+button.btn-secondary:hover {
+  background-color: #7f8c8d;
+}
+
+/* Chart Container Styling */
+.apx-chart {
+  height: 500px !important; /* Adjust the height of the charts */
+}
+
+/* Text Under Charts */
+p {
+  font-size: 1.1rem;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #555;
+}
+
+/* Second Chart Container */
+.col-md-6.text-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.col-md-6.text-center p {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+/* Back to Main Categories Button */
+button.btn-secondary.mt-3 {
+  background-color: #e74c3c;
+  color: white;
+}
+
+button.btn-secondary.mt-3:hover {
+  background-color: #c0392b;
+}
+
+
+
+
+// /* Overall Page Styling */
+// body {
+//   font-family: 'Arial', sans-serif;
+//   background-color: #f8f9fa;
+//   padding: 20px;
+// }
+
+// .row {
+//   margin-top: 20px;
+// }

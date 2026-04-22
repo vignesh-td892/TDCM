@@ -1,0 +1,398 @@
+
+
+<div class="container mt-4">
+
+  <!-- 🔷 Header Bar -->
+  <div class="project-header-bar"
+       *ngIf="roleName === 'Super Admin' || roleName == 'Project Director' || roleName == 'Operational Director'">
+
+    <div class="title">
+      Material List
+    </div>
+
+    <div class="right-section">
+      <div class="project-select">
+       <select class="form-select"
+        [(ngModel)]="selectedProject"
+        (change)="onProjectChange(selectedProject)">
+
+  <option [ngValue]="null" disabled>
+    Select Project Name
+  </option>
+
+  <option *ngFor="let option of projects"
+          [ngValue]="option.projectNumber">
+    {{ option.projectName }}
+  </option>
+
+</select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔷 MAIN CARD -->
+  <div class="global-card mt-3">
+
+    <!-- 🔷 Tabs -->
+    <ul class="nav nav-tabs mb-3">
+      <li class="nav-item">
+        <a class="nav-link"
+           [class.active]="activeTab === 'receivedMaterial'"
+           (click)="setActiveTab('receivedMaterial')">Received Material</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link"
+           [class.active]="activeTab === 'po'"
+           (click)="setActiveTab('po')">PO</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link"
+           [class.active]="activeTab === 'mr'"
+           (click)="setActiveTab('mr')">MR</a>
+      </li>
+    </ul>
+
+    <!-- ================= RECEIVED MATERIAL ================= -->
+    <div *ngIf="activeTab === 'receivedMaterial'">
+
+      <div class="card-header-actions">
+        <h6 class="mb-0">Count : {{ materialListCollection.length }}</h6>
+
+        <div class="action-buttons">
+          <input type="text"
+                 class="form-control"
+                 placeholder="Search ..."
+                 [(ngModel)]="searchQuery"
+                 (input)="globalSearch()">
+
+          <button class="app-btn success"
+                  (click)="exportMaterialList()"
+                  ngbTooltip="Export Data">
+            <i class="bi bi-download"></i> Export
+          </button>
+
+          <i class="bi bi-funnel filter-header-icon"
+             (click)="toggleFilter()"></i>
+        </div>
+      </div>
+
+      <div class="table-responsive mt-3">
+        <table class="global-table">
+          <thead>
+            <tr>
+              <th *ngFor="let header of mlHeaders"
+                  (click)="sortTable(header)">
+                {{ header }}
+                <span *ngIf="sortColumn === header">
+                  <i [ngClass]="{
+                    'bi bi-caret-up-fill': sortOrder === 'asc',
+                    'bi bi-caret-down-fill': sortOrder === 'desc'
+                  }"></i>
+                </span>
+
+                <input *ngIf="isShowSearch"
+                       type="text"
+                       class="form-control form-control-sm mt-1"
+                       [(ngModel)]="filters[header]"
+                       (input)="columnSearch()"
+                       placeholder="Filter">
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngIf="filterMlCollection.length === 0">
+              <td colspan="12" class="text-center">No Data Found</td>
+            </tr>
+
+            <tr *ngFor="let asset of filterMlCollection; index as i">
+              <td>{{ asset.id }}</td>
+              <td>{{ asset.poReceipt }}</td>
+              <td>{{ asset.grnSlipNoTdc }}</td>
+              <td>{{ asset.grnDate | date: 'dd-MM-yyyy'}}</td>
+              <td>{{ asset.itemCodeNew }}</td>
+              <td>
+                {{ asset.itemDescription | slice : 0 : (truncatedMatDesRow[i] ? asset.itemDescription.length : truncateLimit) }}
+                <span *ngIf="!truncatedMatDesRow[i] && asset.itemDescription?.length > truncateLimit">...</span>
+                <span *ngIf="asset.itemDescription?.length > truncateLimit"
+                      class="text-primary"
+                      style="cursor:pointer"
+                      (click)="truncatedMatDesRow[i] = !truncatedMatDesRow[i]">
+                  {{ truncatedMatDesRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+              </td>
+              <td>{{ asset.uomrM3 }}</td>
+              <td>{{ asset.qtyPO }}</td>
+              <td>{{ asset.receiptAcc }}</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination-wrapper" *ngIf="materialListCollection.length > 0">
+        <div class="page-size">
+          <label>Show</label>
+          <select class="form-select"
+                  [(ngModel)]="pageSize"
+                  (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes"
+                    [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="paginator-center">
+          <button class="app-btn secondary"
+                  (click)="prevPage()"
+                  [disabled]="currentPage === 1">Previous</button>
+
+          <span class="page-info">
+            Page {{ currentPage }} of {{ totalPages() }}
+          </span>
+
+          <button class="app-btn secondary"
+                  (click)="nextPage()"
+                  [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PO TAB ================= -->
+ <div *ngIf="activeTab === 'po'">
+
+  <!-- Header Actions -->
+  <div class="card-header-actions">
+    <h6 class="mb-0">Count : {{ poListCollection.length }}</h6>
+
+    <div class="action-buttons">
+      <input type="text"
+             class="form-control"
+             placeholder="Search ..."
+             [(ngModel)]="searchQuery"
+             (input)="globalSearch()">
+
+      <button class="app-btn success"
+              (click)="exportPoList()"
+              ngbTooltip="Export Data">
+        <i class="bi bi-download"></i> Export
+      </button>
+
+      <i class="bi bi-funnel filter-header-icon"
+         (click)="toggleFilter()"></i>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive mt-3">
+    <table class="global-table">
+
+      <thead>
+        <tr>
+          <th *ngFor="let header of poHeaders"
+              (click)="sortTable(header)">
+            {{ header }}
+
+            <span *ngIf="sortColumn === header">
+              <i [ngClass]="{
+                'bi bi-caret-up-fill': sortOrder === 'asc',
+                'bi bi-caret-down-fill': sortOrder === 'desc'
+              }"></i>
+            </span>
+
+            <input *ngIf="isShowSearch"
+                   type="text"
+                   class="form-control form-control-sm mt-1"
+                   [(ngModel)]="filters[header]"
+                   (input)="columnSearch()"
+                   placeholder="Filter">
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="filterPoCollection.length === 0">
+          <td colspan="12" class="text-center">No Data Found</td>
+        </tr>
+
+        <tr *ngFor="let assest of filterPoCollection; index as i">
+          <td>{{assest.emrNo}}</td>
+          <td>{{assest.poNo}}</td>
+          <td>{{assest.poDate | date : 'dd-MM-yyyy' }}</td>
+          <td>{{assest.category}}</td>
+          <td>{{assest.itemCode}}</td>
+          <td>
+            {{ assest.itemDescription | slice : 0 : (truncatedItemDesRow[i] ? assest.itemDescription.length : truncateLimit) }}
+            <span *ngIf="!truncatedItemDesRow[i] && assest.itemDescription?.length > truncateLimit">...</span>
+            <span *ngIf="assest.itemDescription?.length > truncateLimit"
+                  class="text-primary"
+                  style="cursor:pointer"
+                  (click)="truncatedItemDesRow[i] = !truncatedItemDesRow[i]">
+              {{ truncatedItemDesRow[i] ? 'Show Less' : 'Read More' }}
+            </span>
+          </td>
+          <td>{{assest.uom}}</td>
+          <td>{{assest.qty}}</td>
+          <td>{{assest.status}}</td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-wrapper" *ngIf="poListCollection.length > 0">
+
+    <div class="page-size">
+      <label>Show</label>
+      <select class="form-select"
+              [(ngModel)]="pageSize"
+              (change)="updatePageSize(pageSize)">
+        <option *ngFor="let size of pageSizes"
+                [value]="size">{{ size }}</option>
+      </select>
+    </div>
+
+    <div class="paginator-center">
+      <button class="app-btn secondary"
+              (click)="prevPage()"
+              [disabled]="currentPage === 1">
+        Previous
+      </button>
+
+      <span class="page-info">
+        Page {{ currentPage }} of {{ totalPages() }}
+      </span>
+
+      <button class="app-btn secondary"
+              (click)="nextPage()"
+              [disabled]="currentPage === totalPages()">
+        Next
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+    <!-- ================= MR TAB ================= -->
+<div *ngIf="activeTab === 'mr'">
+
+  <!-- Header Actions -->
+  <div class="card-header-actions">
+    <h6 class="mb-0">Count : {{ mrListCollection.length }}</h6>
+
+    <div class="action-buttons">
+      <input type="text"
+             class="form-control"
+             placeholder="Search ..."
+             [(ngModel)]="searchQuery"
+             (input)="globalSearch()">
+
+      <button class="app-btn success"
+              (click)="exportMrList()"
+              ngbTooltip="Export Data">
+        <i class="bi bi-download"></i> Export
+      </button>
+
+      <i class="bi bi-funnel filter-header-icon"
+         (click)="toggleFilter()"></i>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive mt-3">
+    <table class="global-table">
+
+      <thead>
+        <tr>
+          <th *ngFor="let header of mrHeaders"
+              (click)="sortTable(header)">
+            {{ header }}
+
+            <span *ngIf="sortColumn === header">
+              <i [ngClass]="{
+                'bi bi-caret-up-fill': sortOrder === 'asc',
+                'bi bi-caret-down-fill': sortOrder === 'desc'
+              }"></i>
+            </span>
+
+            <input *ngIf="isShowSearch"
+                   type="text"
+                   class="form-control form-control-sm mt-1"
+                   [(ngModel)]="filters[header]"
+                   (input)="columnSearch()"
+                   placeholder="Filter">
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="filterMrCollection.length === 0">
+          <td colspan="12" class="text-center">No Data Found</td>
+        </tr>
+
+        <tr *ngFor="let assest of filterMrCollection; index as i">
+          <td>{{assest.umrno}}</td>
+          <td>{{assest.umrDate}}</td>
+          <td>{{assest.emrno}}</td>
+          <td>{{assest.emrDate | date : 'dd-MM-yyyy' }}</td>
+          <td>{{assest.itemCode}}</td>
+          <td>
+            {{ assest.itemDescription | slice : 0 : (truncatedItem2DesRow[i] ? assest.itemDescription.length : truncateLimit) }}
+            <span *ngIf="!truncatedItem2DesRow[i] && assest.itemDescription?.length > truncateLimit">...</span>
+            <span *ngIf="assest.itemDescription?.length > truncateLimit"
+                  class="text-primary"
+                  style="cursor:pointer"
+                  (click)="truncatedItem2DesRow[i] = !truncatedItem2DesRow[i]">
+              {{ truncatedItem2DesRow[i] ? 'Show Less' : 'Read More' }}
+            </span>
+          </td>
+          <td>{{assest.category}}</td>
+          <td>{{assest.uom}}</td>
+          <td>{{assest.qty}}</td>
+          <td>{{assest.status}}</td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-wrapper" *ngIf="mrListCollection.length > 0">
+
+    <div class="page-size">
+      <label>Show</label>
+      <select class="form-select"
+              [(ngModel)]="pageSize"
+              (change)="updatePageSize(pageSize)">
+        <option *ngFor="let size of pageSizes"
+                [value]="size">{{ size }}</option>
+      </select>
+    </div>
+
+    <div class="paginator-center">
+      <button class="app-btn secondary"
+              (click)="prevPage()"
+              [disabled]="currentPage === 1">
+        Previous
+      </button>
+
+      <span class="page-info">
+        Page {{ currentPage }} of {{ totalPages() }}
+      </span>
+
+      <button class="app-btn secondary"
+              (click)="nextPage()"
+              [disabled]="currentPage === totalPages()">
+        Next
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<!--The content below is only a placeholder and can be replaced.-->
+<div class="container mt-5">
+    <div>
+        <h3>{{charttitle}} Status</h3>
+        <div>
+          
+        </div>
+    </div>
+    <div class="common-charts">
+      <div>
+      <apx-chart 
+        [series]="chartOptions.series" 
+        [chart]="chartOptions.chart" 
+        [labels]="chartOptions.labels ?? []" 
+        [responsive]="chartOptions.responsive ?? []">
+      </apx-chart>
+    </div>
+    <!-- <div class="wd-50" *ngIf="dprChart">
+      <apx-chart  
+        [series]="stackedColumnChartOptions.series" 
+        [chart]="stackedColumnChartOptions.chart" 
+        [xaxis]="stackedColumnChartOptions.xaxis ?? {}" 
+        [yaxis]="stackedColumnChartOptions.yaxis ?? {}" 
+        [title]="stackedColumnChartOptions.title ?? {}" 
+        [plotOptions]="stackedColumnChartOptions.plotOptions ?? {}" 
+        [legend]="stackedColumnChartOptions.legend ?? {}"       
+        [stroke]="stackedColumnChartOptions.stroke ?? {}">
+      </apx-chart>
+    </div> -->
+    <div class="wd-50" *ngIf="mirChart">
+      <app-mir-status-dashboard></app-mir-status-dashboard>
+    </div>
+    <div class="wd-50" *ngIf="firChart">
+      <app-fir-status-dashboard></app-fir-status-dashboard>
+    </div>
+    </div>
+    

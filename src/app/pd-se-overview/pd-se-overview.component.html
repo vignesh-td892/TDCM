@@ -1,0 +1,66 @@
+<div class="container mt-5 table-responsive">
+    <h4 class="d-flex justify-content-start">Project Progress Status</h4>
+<table class="table table-bordered table-striped mt-3">
+  <thead class="table-dark">
+    <tr>
+      <th>S.No.</th>
+      <th>Project No.</th>
+      <th>Project Description</th>
+      <th>Project Start</th>
+      <th >Project End Date</th>
+      <th>Schedule % as on date</th>
+      <th>Performance %</th>
+      <th>Variance %</th>
+      <th colspan="3" class="text-center">Project Employee Count</th>
+      <th>Manpower</th>
+      <th>Material</th>
+      <th>Equipment</th>
+    </tr>
+
+    <tr>
+      <th colspan="8"></th>
+      <th>Direct</th>
+      <th>In-Direct</th>
+      <th>Total</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of projectList; let i = index">
+  <td>{{ i + 1 }}</td>
+  <td>{{ p.projectnumber }}</td>
+  <td>{{ p.projectName }}</td>
+
+  <td>{{ p.startDate | date: 'dd/MM/yyyy' }}</td>
+
+  <!-- Clickable like link -->
+  <td class="click-link" (click)="navigateTo(p.projectnumber, 'project')">
+    {{ p.endDate | date: 'dd/MM/yyyy' }}
+  </td>
+
+  <td>{{ p.schedulePerformance }}%</td>
+  <td>{{ p.performance }}%</td>
+
+  <td [style.color]="p.variance < 0 ? 'red' : 'green'">
+    {{ p.variance }}%
+  </td>
+
+  <td>{{ p.directEmployeeCount }}</td>
+  <td>{{ p.indirectEmployeeCount }}</td>
+  <td>{{ p.totalemployeeCount }}</td>
+
+  <!-- Another clickable like link -->
+  <td class="click-link" (click)="navigateTo(p.projectnumber, 'manpower')">
+    {{ p.totalemployeeCount }}
+  </td>
+
+  <td>{{ p.materialCount }}</td>
+  <td>{{ p.equipmentCount }}</td>
+</tr>
+
+  </tbody>
+</table>
+</div>

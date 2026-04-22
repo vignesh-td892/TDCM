@@ -1,0 +1,67 @@
+// .form-check{
+//     display: inline-flex;
+// }
+// .form-align{
+//     display: contents;
+// }
+.row-align {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping to the next row if space is limited */
+    gap: 16px; /* Space between checkboxes */
+    align-items: end; /* Vertically aligns checkboxes with their labels */
+    width: auto;
+    align-items: center;
+  }
+  // .btn.btn-danger{
+  //   background-color: #381F59 !important;
+  //   border: none !important;
+  //   box-shadow: none;
+
+  // }
+  .pull-left{
+    float: left;
+    margin-right: auto !important;
+  }
+  .custom-bold {
+    font-weight: bold;
+}
+
+
+  .page-item.active .page-link {
+    z-index: 3;
+    color: #fff;
+    // background-color: #381F59;
+    // border-color: #381F59;
+    color: white;
+  }
+  ngb-pagination .page-item.active .page-link {
+    // background-color: #381F59 !important; /* Change to your desired color */
+    // border-color: #381F59 !important;    /* Match the border to the background */
+    color: white !important;             /* Text color */
+  }
+  .nav-tabs{
+    border: none !important;
+  }
+  .font-size{
+    font-size: 14px !important;
+  }
+  .wd-30{
+    width: 30% !important;
+
+  }
+  .card-body{
+    padding-top: 0;
+  }
+  .card-title{
+    margin-left: 12px; 
+    font-size: 21px;
+  }
+.tab-content{
+  padding-left: 0rem !important;
+}
+.assign-btn{
+  margin-top: 11px;
+}
+.dis-ruby{
+  display: ruby;
+}

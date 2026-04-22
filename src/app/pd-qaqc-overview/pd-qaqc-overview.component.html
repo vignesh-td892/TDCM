@@ -1,0 +1,115 @@
+<ng-container *ngIf="isShowChart">
+    <div class="mt-5">
+        <!-- header  -->
+        <h5 class="card-title pull-right fw-bold">QA/QC Details</h5>
+        <div class="col-md-4 d-flex align-items-center mt-3">
+            <label for="department" class="me-2 font-weight-bold fw-bold">Project:</label>
+            <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+                <option value="undefined" disabled selected>Select Project</option>
+                <option value="">All Projects</option>
+                <option *ngFor="let option of projectList" [value]="option.projectNumber">{{ option.projectName }}
+                </option>
+            </select>
+        </div>
+        <!-- header  -->
+
+        <!-- chart region -->
+        <div class="charts-container mb-3">
+            <div class="dash-chart-wrapper mt-3">
+                <div class="chart-container" (click)="navigatePages('mir')">
+                    <div class="chart-title">
+                        MIR Status
+                    </div>
+                    <div class="chart-region">
+                        <ng-container>
+                            <apx-chart [series]="mirLog.series" [chart]="mirLog.chart" [colors]="mirLog.colors"
+                                [plotOptions]="mirLog.plotOptions" [legend]="mirLog.legend" [labels]="mirLog.labels"
+                                [responsive]="mirLog.responsive"></apx-chart>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="chart-container" >
+                    <div class="chart-title">
+                        MIR Status Overview
+                    </div>
+                    <div class="chart-region">
+                        <ng-container>
+                            <apx-chart [series]="mirStatus.series" [chart]="mirStatus.chart" [xaxis]="mirStatus.xaxis"
+                                [dataLabels]="mirStatus.dataLabels" [plotOptions]="mirStatus.plotOptions"
+                                [tooltip]="mirStatus.tooltip" [legend]="mirStatus.legend"
+                                [colors]="mirStatus.colors"></apx-chart>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="chart-container" (click)="navigatePages('fir')">
+                    <div class="chart-title">
+                        FIR Status
+                    </div>
+                    <div class="chart-region">
+                        <ng-container>
+                            <apx-chart [series]="firLogChart.series" [chart]="firLogChart.chart"
+                                [colors]="firLogChart.colors" [plotOptions]="firLogChart.plotOptions"
+                                [legend]="firLogChart.legend" [labels]="firLogChart.labels"
+                                [responsive]="firLogChart.responsive"></apx-chart>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="chart-container" >
+                    <div class="chart-title">
+                        FIR Status Overview
+                    </div>
+                    <div class="chart-region">
+                        <ng-container>
+                            <apx-chart [series]="firStatus.series" [chart]="firStatus.chart" [xaxis]="firStatus.xaxis"
+                                [dataLabels]="firStatus.dataLabels" [plotOptions]="firStatus.plotOptions"
+                                [tooltip]="firStatus.tooltip" [legend]="firStatus.legend"
+                                [colors]="firStatus.colors"></apx-chart>
+                        </ng-container>
+                    </div>
+                </div>
+                <div class="chart-container" (click)="navigatePages('ncr')">
+                    <div class="chart-title">
+                        NCR Status
+                    </div>
+                    <div class="chart-region">
+                        <ng-container>
+                            <apx-chart [series]="ncrLog.series" [chart]="ncrLog.chart" [labels]="ncrLog.labels"
+                                [dataLabels]="ncrLog.dataLabels" [plotOptions]="ncrLog.plotOptions" [fill]="ncrLog.fill"
+                                [legend]="ncrLog.legend">
+                            </apx-chart>
+                        </ng-container>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- chart region -->
+    </div>
+</ng-container>
+<ng-container *ngIf="!isShowChart">
+
+    <!-- mir  -->
+    <ng-container *ngIf="viewModeScreen === 'mir'">
+        <div class="mt-4">
+            <app-qaqc-mir [projectData]="selectedProject" [chartClickEvent]="mirCurrentStatus" (goBack)="showChartPage()"></app-qaqc-mir>
+        </div>
+    </ng-container>
+    <!-- mir  -->
+
+    <!-- fir  -->
+    <ng-container *ngIf="viewModeScreen === 'fir'">
+        <div class="mt-4">
+            <app-qaqc-manager-fir [chartClickEvent]="firCurrentStatus" [projectData]="selectedProject" (goBack)="showChartPage()"></app-qaqc-manager-fir>
+        </div>
+    </ng-container>
+    <!-- fir  -->
+
+
+    <!-- ncr  -->
+    <ng-container *ngIf="viewModeScreen === 'ncr'">
+        <app-ncr [projectData]="selectedProject" (goBack)="showChartPage()"></app-ncr>
+    </ng-container>
+    <!-- ncr  -->
+
+
+</ng-container>
+

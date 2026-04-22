@@ -1,0 +1,314 @@
+.rf-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Label */
+.rf-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Dropdown */
+.rf-input {
+  width: 260px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* Two-column grid ONLY */
+.rf-pages-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+/* Page card */
+.rf-page {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+  transition: 0.25s ease;
+}
+
+/* Page title */
+.rf-page-title {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Field row (clickable) */
+.rf-field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Field name */
+.rf-field-name {
+  font-size: 14px;
+  color: #374151;
+}
+
+/* Checkbox */
+.rf-field-row input[type="checkbox"] {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+/* Hover */
+.rf-field-row:hover {
+  border-color: #6366f1;
+  background: #eef2ff;
+}
+
+// /* Page hover */
+// .rf-page:hover {
+//   border-color: #6366f1;
+//   box-shadow: 0 6px 14px rgba(99, 102, 241, 0.15);
+// }
+
+.rf-disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  pointer-events: none;
+  /* fully lock clicks */
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .rf-pages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rf-input {
+    width: 100%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* Base */
+.form-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, .04),
+    0 6px 24px rgba(0, 0, 0, .06);
+}
+
+/* Labels & Inputs */
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5f6368;
+  margin-bottom: 6px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #dfe3ea;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, .15);
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8a8f98;
+}
+
+/* Section Header */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Add Button */
+.add-btn {
+  background: #eef2ff;
+  color: #4f46e5;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Fields Grid */
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Field Card */
+.field-card {
+  position: relative;
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, .04),
+    0 10px 30px rgba(0, 0, 0, .06);
+}
+
+/* Required */
+.required-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #444;
+}
+
+/* Switch */
+.switch {
+  width: 42px;
+  height: 22px;
+  position: relative;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #cfd3da;
+  border-radius: 999px;
+  transition: 0.3s;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  top: 2px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.switch input:checked+.slider {
+  background: #4f46e5;
+}
+
+.switch input:checked+.slider::before {
+  transform: translateX(20px);
+}
+
+/* Remove */
+.remove-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  color: #9aa0a6;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  color: #d32f2f;
+}
+
+/* Footer */
+.footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.primary-btn {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.ghost-btn {
+  background: transparent;
+  border: 1px solid #dfe3ea;
+  padding: 12px 18px;
+  border-radius: 10px;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .form-shell {
+    padding: 16px;
+  }
+}
+
+.edit-cls {
+  cursor: pointer;
+  font-size: 16px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  top: -4px;
+  right: 2px;
+}

@@ -1,0 +1,100 @@
+<div class="container mt-5 overflow-x-unset">
+  <div class="d-flex">
+    <h5 class="fw-bold">Material list for Inspection</h5>
+    <!-- <button class="btn btn-primary createBtn pull-right" style="line-height: 0.5px;" (click)="exportAssetData()"
+      ngbTooltip="Export Data">
+      <i class="bi bi-download"></i> Export
+    </button> -->
+  </div>
+  <div class="col-md-4 d-flex align-items-center mt-3 mb-3" *ngIf="roleName == 'QAQC Admin' ">
+    <label for="department" class=" me-2 font-weight-bold fw-bold">Project:</label>
+    <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+      <option value="undefined" selected>Select Project</option>
+      <option *ngFor="let option of projects" [value]="option.projectNumber">{{ option.projectName }}</option>
+    </select>
+  </div>
+  <div class="mt-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <!-- Left Side: Count -->
+      <h5 class="mb-0">Count : {{ grnList.length }}</h5>
+
+      <!-- Right Side: Date + Search -->
+      <div class="d-flex align-items-center gap-2">
+        <input type="date" class="form-control w-auto" [(ngModel)]="selectedDate" (change)="getGrn()">
+        <input type="text" class="form-control w-auto border-none" placeholder="Search ..." [(ngModel)]="searchQuery"
+          (keyup)="filterActivities()">
+        <i class="bi bi-funnel iconfilter ms-2" (click)="toggleFilter()"></i>
+      </div>
+    </div>
+
+
+
+    <div class="table-responsive mt-3">
+      <table class="table table-hover mt-2">
+        <thead class="table-dark">
+          <tr>
+            <th
+              *ngFor="let header of (['QAQC Manager', 'QAQC Admin'].includes(roleName) ? assetHeaders : headersForAdmin)"
+              class="text-left custom-header" (click)="sortData(header)">
+              {{ header }} <span *ngIf="sortColumn === header"> <i [ngClass]="{
+                'bi bi-caret-up-fill': sortDirection === 'asc',
+                'bi bi-caret-down-fill': sortDirection === 'desc'
+              }"></i>
+              </span>
+              <input *ngIf="isShowSearchInput(header)" type="text" class="form-control form-control-sm mt-1"
+                [(ngModel)]="filtersStatus[header]" (keyup)="applyStatusFilter()" (keydown)="applyStatusFilter()"
+                placeholder="Filter">
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let grn of displayedGrnList; let i = index">
+            <!-- Parent Row -->
+            <tr class="text-center justify-content-center">
+              <td class="text-left">{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+              <td class="text-left">{{ grn.grnNo }}</td>
+              <td class="text-left">{{ grn.supplier }}</td>
+              <td class="text-left">{{ grn.boqNo }}</td>
+              <td class="text-left">{{ grn.grnDate | date: 'd MMM y' }}</td>
+              <td class="text-left">{{ grn.itemCode }}</td>
+              <td class="text-left">
+                <!-- {{ grn.itemDescription }} -->
+                {{ grn.itemDescription | slice : 0 : (truncatedRow[i] ? grn?.itemDescription.length : truncateLimit) }}
+                <span *ngIf="!truncatedRow[i] && grn?.itemDescription.length > truncateLimit">...</span>
+                <span *ngIf="grn?.itemDescription.length > truncateLimit" style="cursor: pointer" class="text-primary"
+                  (click)="truncatedRow[i] = !truncatedRow[i];">
+                  {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+              </td>
+              <td class="text-center" *ngIf="roleName != 'Construction Manager'">
+                <input type="checkbox" [(ngModel)]="grn.isBOQ" [disabled]="grn.miRtrue == true" />
+              </td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-primary"
+                  *ngIf="roleName !=  'Construction Manager'" (click)="updateIsBoq(grn)"
+                  [disabled]="grn.miRtrue == true">Update</button>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+      <h6 *ngIf="grnList.length == 0">No data found</h6>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="d-flex justify-content-start align-items-center" *ngIf="grnList.length > 0">
+      <div class="d-flex align-items-center">
+        <label for="pageSize" class="mt-2 mb-0">Show</label>
+        <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize" (change)="updatePageSize(pageSize)">
+          <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+
+      <div class="ms-2 d-flex align-items-center">
+        <button class="btn btn-outline-secondary" (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+        <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+        <button class="btn btn-outline-secondary" (click)="nextPage()"
+          [disabled]="currentPage === totalPages()">Next</button>
+      </div>
+    </div>
+  </div>

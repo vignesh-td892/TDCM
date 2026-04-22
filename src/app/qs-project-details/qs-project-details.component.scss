@@ -1,0 +1,26 @@
+.card {
+  width: 100%;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: middle;
+  width: 33.33%;
+  word-break: break-word;
+}
+
+.editable-field {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+textarea.editable-field {
+  resize: vertical;
+  min-height: 40px;
+}
+
+.table {
+  table-layout: fixed;
+}

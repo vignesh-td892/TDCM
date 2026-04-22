@@ -1,0 +1,105 @@
+<div class="container mt-5">
+
+  <!-- Heading -->
+  <header class="page-header">
+    <h1>Master Data Management</h1>
+    <p class="breadcrumb">Projects / Master Data</p>
+  </header>
+
+  <!-- MAIN CARD -->
+  <section class="card main-card">
+
+    <!-- ONE CONTAINER FOR CONTROLS -->
+    <div class="control-wrapper">
+      <div class="control">
+        <label>Project <span class="required">*</span></label>
+        <select [(ngModel)]="selectedProject">
+          <option value="" hidden>Select project</option>
+          <option *ngFor="let data of projectList" [value]="data.projectNumber">{{data.projectName}}</option>
+        </select>
+      </div>
+
+      <div class="divider-vertical"></div>
+
+      <div class="control">
+        <label>Master Type <span class="required">*</span></label>
+        <select [(ngModel)]="selectedMaster">
+          <option value="" hidden>Select Type</option>
+          <option *ngFor="let data of masterList" [value]="data">{{data}}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Upload -->
+    <div class="upload-area">
+
+      <label class="upload-box">
+        <input type="file" #fileInput (change)="onFileSelect($event)" accept=".xls,.xlsx,.csv" />
+        <div class="upload-text">
+          <strong>Click to upload file</strong>
+          <span style="margin-left: 8px;">Excel / CSV · Max 10MB</span>
+        </div>
+      </label>
+
+      <div class="file-preview" *ngIf="selectedFile?.name">
+        <span class="file-name">{{selectedFile?.name}}</span>
+        <button class="remove-btn" (click)="removeFile()">✕</button>
+      </div>
+
+      <button class="btn btn-primary" [disabled]="!canUpload" (click)="uploadFile()">Upload</button>
+    </div>
+
+  </section>
+
+  <!-- LOGS -->
+  <section class="card logs">
+
+    <div class="logs-header">
+      <h2>Upload History</h2>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="text-center">S.No</th>
+          <th class="text-center">Date</th>
+          <th class="text-center">Project</th>
+          <th class="text-center">Master</th>
+          <th class="text-center">File</th>
+          <th class="text-center">Records</th>
+          <th class="text-center">Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- <tr>
+          <td>i</td>
+          <td>04 Jan 11:20</td>
+          <td>Project Alpha</td>
+          <td>BOQ</td>
+          <td>boq.xlsx</td>
+          <td>245</td>
+          <td><span class="status success">Success</span></td>
+        </tr> -->
+        <ng-container *ngIf="uploadLogList.length; else norecord">
+          <tr *ngFor="let data of uploadLogList; index as i">
+            <td  class="text-center"  >{{i+1}}</td>
+          <td class="text-center">{{data.excelDataUploadDate | date: 'dd-MM-yyyy'}}</td>
+          <td class="text-center">{{data.projectNo}}</td>
+          <td class="text-center">{{data.excelMasterType}}</td>
+          <td class="text-center">{{data.excelFileName}}</td>
+          <td class="text-center">{{data.uploadedRecords}}</td>
+          <td class="text-center"><span class="status " [ngClass]="data.status === 'SUCCESS' ? 'success' : 'danger'">{{data.status}}</span></td>
+          </tr>
+        </ng-container>
+        <ng-template #norecord>
+          <tr>
+            <td colspan="7" class="text-center">No Records</td>
+          </tr>
+        </ng-template>
+      </tbody>
+    </table>
+
+  </section>
+
+</div>

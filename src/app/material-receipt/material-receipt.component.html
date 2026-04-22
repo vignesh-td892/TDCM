@@ -1,0 +1,75 @@
+<div class="container">
+    <div class="row">
+        <div class="mt-4 me-3">
+            <h5 class="card-title pull-right fw-bold">Material Receipt Line Items</h5>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex align-items-center mt-3" *ngIf="roleName == 'QAQC Admin' " >
+    <label for="department" class=" me-2 font-weight-bold fw-bold">Project:</label>
+    <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+      <option value="undefined" selected>Select Project</option>
+      <option *ngFor="let option of projects" [value]="option.projectNumber">{{ option.projectName }}</option>
+    </select>
+  </div>
+    <div class="mt-4">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" id="proMat" href="#proMat"
+                    (click)="currentTab('proMat')">
+                    Project Materials</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " data-bs-toggle="tab" id="otherMat" href="#otherMat"
+                    (click)="currentTab('otherMat')" [class.active]="selectedTab === 'otherMat'">
+                    Other Materials</a>
+            </li>
+        </ul>
+    </div>
+    <div class="mt-4" *ngIf="proMat">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" id="inprogress" (click)="subTab('inprogress')" [class.active]="selectedSubTab === 'inprogress'">
+                    MIR - Inprogress</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" id="notStarted" (click)="subTab('notStarted')" [class.active]="selectedSubTab === 'notStarted'">
+                    MIR - Not Started</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" id="completed" (click)="subTab('completed')" [class.active]="selectedSubTab === 'completed'">
+                    MIR - Completed</a>
+            </li>
+        </ul>
+    </div>
+    <div class="table-responsive mt-3">
+        <div class="d-flex justify-content-between">
+            <h5>Count:{{count}}</h5>
+            <input type="text" class="form-control w-25 border-none" placeholder="Search ..." [(ngModel)]="searchQuery" (input)="globalSearch()">
+        </div>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-hover mt-2">
+                <thead class="table-dark">
+                    <tr>
+                        <th *ngFor="let header of matHeaders" class="text-left custom-header"(click)="sortData(header)"
+                        >
+                        {{ header }} <span *ngIf="sortColumn === header">  <i [ngClass]="{
+                          'bi bi-caret-up-fill': sortDirection === 'asc',
+                          'bi bi-caret-down-fill': sortDirection === 'desc'
+                        }"></i></span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container>
+                        <tr  *ngFor="let item of currentTableData">
+                            <td class="text-left">{{item.grnNo}}</td>
+                            <td class="text-left">{{item.supplier}}</td>
+
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+            <h6 *ngIf="currentTableData.length == 0" class="text-center">No data found</h6>
+        </div>
+{{selectedTab}}
+    </div>

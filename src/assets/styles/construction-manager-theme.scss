@@ -1,0 +1,400 @@
+@mixin constructionManagerTheme {
+  // Theme Colors
+  $primary-purple: #D8B9FF; // Lightened primary purple
+  $secondary-purple: #B08FF5; // Lighter secondary purple
+  $light-purple: #F0E1FF; // Light purple for backgrounds
+  $ultra-light-purple: #F8F1FF; // Very light purple for subtle effects
+  $dark-purple: #6A48A4; // Darker purple for contrast
+
+  // Form Sections
+  ::ng-deep button.fc-today-button.fc-button.fc-button-primary {
+    background-color: #6A48A4 !important;
+  }
+
+  button.fc-prev-button.fc-button.fc-button-primary {
+    background-color: #6A48A4 !important;
+  }
+
+  button.fc-next-button.fc-button.fc-button-primary {
+    background-color: #6A48A4 !important;
+  }
+
+  button.fc-today-button.fc-button.fc-button-primary {
+    background-color: #6A48A4 !important;
+  }
+
+  button.fc-dayGridMonth-button.fc-button.fc-button-primary.fc-button-active {
+    background-color: #6A48A4 !important;
+  }
+
+  button.fc-timeGridWeek-button.fc-button.fc-button-primary {
+    background-color: #6A48A4 !important;
+  }
+
+  button.fc-timeGridDay-button.fc-button.fc-button-primary {
+    background-color: #6A48A4 !important;
+  }
+
+  // Tables
+  table tr th {
+    background-color: $primary-purple;
+    color: $dark-purple;
+    animation: slideIn 0.6s ease-in-out;
+  }
+
+  .table-header th {
+    background-color: $primary-purple !important;
+    color: $dark-purple;
+    animation: slideIn 0.6s ease-in-out;
+  }
+
+  .table-dark {
+    background-color: $primary-purple !important;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .first-page .first-row td {
+    background-color: $light-purple !important;
+    animation: fadeInUp 0.6s ease-in-out;
+  }
+
+  .child-header {
+    text-align: left;
+    padding-right: 10px;
+    color: $dark-purple;
+    font-weight: 500;
+    background-color: $primary-purple;
+    animation: bounceInLeft 0.8s ease-in-out;
+  }
+
+  // Header & Footer
+  .header {
+    background-color: $primary-purple !important;
+    color: $dark-purple !important;
+    animation: fadeInDown 0.5s ease-in-out;
+  }
+
+  .footer {
+    background-color: $primary-purple !important;
+    height: auto;
+    padding: 0;
+    color: $dark-purple;
+    animation: fadeInUp 0.5s ease-in-out;
+  }
+
+  // Sidebar & Navigation
+  .sidebar {
+    background-color: $primary-purple !important;
+    animation: slideInLeft 0.7s ease-in-out;
+  }
+
+  .active-submenu {
+    background-color: $primary-purple !important;
+    color: $dark-purple !important;
+    // animation: pulse 1s infinite;
+  }
+
+  .nav-item {
+    .nav-link {
+      &.active {
+        background-color: $primary-purple !important;
+        color: $dark-purple !important;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      &:hover {
+        background-color: $light-purple;
+        color: $dark-purple;
+        cursor: pointer;
+        // animation: scaleUp 0.3s ease-in-out;
+      }
+    }
+  }
+
+  // Tabs
+  .nav-tabs {
+    .nav-link {
+      &.active {
+        font-weight: bold;
+        color: $dark-purple;
+        background-color: $primary-purple !important;
+        border-radius: 5px 5px 0 0;
+        border: 1px solid $primary-purple !important;
+        animation: bounceIn 0.6s ease-in-out;
+
+        &:hover {
+          color: $dark-purple;
+          background-color: $secondary-purple;
+        }
+      }
+
+      &:hover {
+        color: $dark-purple;
+        background-color: $ultra-light-purple;
+        border-color: $secondary-purple;
+        animation: scaleUp 0.3s ease-in-out;
+      }
+    }
+  }
+
+  // Buttons
+  .btn {
+    line-height: 1;
+    background-color: $primary-purple;
+    color: $dark-purple;
+    border-color: $primary-purple;
+    transition: transform 0.2s ease-in-out;
+
+    &:active {
+      background-color: $secondary-purple;
+      animation: scaleDown 0.2s ease-in-out;
+    }
+
+    &:hover {
+      background-color: $light-purple;
+      color: $dark-purple;
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+  }
+
+  .btn-link {
+    background-color: transparent !important;
+    color: $secondary-purple !important;
+    border: none;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  // Modal
+  .modal-header {
+    background-color: $primary-purple !important;
+    color: $dark-purple;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  .modal-body,
+  .modal-footer {
+    background-color: $light-purple !important;
+    animation: fadeInUp 0.6s ease-in-out;
+  }
+
+  // Custom Elements
+  .custom-header {
+    background-color: $primary-purple !important;
+    color: $dark-purple;
+    cursor: pointer;
+    animation: fadeInLeft 0.6s ease-in-out;
+  }
+
+  .filterIcon:hover {
+    background-color: $light-purple;
+    color: $dark-purple;
+    animation: rotate 0.4s ease-in-out;
+  }
+
+  // Pagination
+  .page-item.active .page-link,
+  ngb-pagination .page-item.active .page-link {
+    z-index: 3;
+    background-color: $primary-purple !important;
+    border-color: $primary-purple !important;
+    color: $dark-purple !important;
+    animation: bounceIn 0.6s ease-in-out;
+  }
+
+  // Hover Effects
+  td:hover {
+    color: $dark-purple !important;
+    // background-color: $ultra-light-purple;
+    animation: wobble 0.8s ease-in-out;
+  }
+
+  // Animations
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInLeft {
+    0% {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fadeInRight {
+    0% {
+      opacity: 0;
+      transform: translateX(50px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInDown {
+    0% {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideIn {
+    0% {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    0% {
+      opacity: 0;
+      transform: translateX(-100px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes bounceIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+
+    60% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes bounceInLeft {
+    0% {
+      opacity: 0;
+      transform: translateX(-100px);
+    }
+
+    60% {
+      opacity: 1;
+      transform: translateX(20px);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleUp {
+    0% {
+      transform: scale(1);
+    }
+
+    100% {
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes scaleDown {
+    0% {
+      transform: scale(1.1);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pulse {
+    0% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes rotate {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes wobble {
+    0% {
+      transform: translateX(0);
+    }
+
+    15% {
+      transform: translateX(-5px);
+    }
+
+    30% {
+      transform: translateX(5px);
+    }
+
+    45% {
+      transform: translateX(-5px);
+    }
+
+    60% {
+      transform: translateX(5px);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  // .custom-progress-chart {
+  //   background: conic-gradient($primary-purple 0% calc(var(--percent) * 1%), $ultra-light-purple calc(var(--percent) * 1%) 100%);
+  // }
+}

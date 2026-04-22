@@ -1,0 +1,60 @@
+<div class="container mt-5">
+    <div>
+        <h5>Assets Management</h5>
+    </div>
+    <div class="table-responsive mt-3">
+        <table class="table table-hover mt-2">
+            <thead class="table-dark">
+                <tr>
+                    <th *ngFor="let header of assetHeaders; let i = index" class="text-center custom-header">
+                        <span style="cursor: pointer;">
+                            {{ header }}
+                        </span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let asset of assetDetails; let i = index">
+                    <!-- Parent Row -->
+                    <tr class="text-center justify-content-center">
+                        <td>{{ asset.assetNo }}</td>
+                        <td>{{ asset.description }}</td>
+                        <td class="truncate-cell">{{ asset.modelNo}}
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+        <h6 *ngIf="assetDetails.length == 1">No data found</h6>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="d-flex justify-content-end gap-3 mt-2" *ngIf="assetDetails.length > 1">
+        <div class="form-group d-flex align-items-center">
+            <label for="entriesPerPage" class="me-2">Show</label>
+            <select id="entriesPerPage" class="form-select entrySelect d-inline" [(ngModel)]="pageSize"
+                (change)="updatePageSize()">
+                <option *ngFor="let size of pageSizes" [value]="size" [selected]="size === pageSize">
+                    {{ size }}
+                </option>
+            </select>
+        </div>
+
+        <!-- Pagination Controls -->
+        <ul class="pagination mb-0">
+            <li class="page-item" [class.disabled]="currentPage === 1">
+                <button class="page-link" (click)="prevPage()">Previous</button>
+            </li>
+
+            <!-- Loop through pages and highlight the active page -->
+            <li class="page-item" *ngFor="let page of [].constructor(totalPages()); let i = index"
+                [class.active]="currentPage === (i + 1)">
+                <button class="page-link" (click)="setPage(i + 1)">{{ i + 1 }}</button>
+            </li>
+
+            <li class="page-item" [class.disabled]="currentPage === totalPages()">
+                <button class="page-link" (click)="nextPage()">Next</button>
+            </li>
+        </ul>
+    </div>
+</div>

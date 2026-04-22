@@ -1,0 +1,55 @@
+/* Chart Section */
+.charts-container {
+  margin-top: 16px;
+}
+
+.charts-container h5 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 14px;
+}
+
+/* Chart Grid Wrapper */
+.dash-chart-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+
+@media (max-width: 992px) {
+
+  .dash-chart-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Chart Container */
+.chart-container {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  padding: 18px 20px;
+  min-height: 350px;
+}
+
+/* Chart Title */
+.chart-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e6ebf2;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Chart Region */
+.chart-region {
+  flex: 1;
+}

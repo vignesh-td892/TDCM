@@ -1,0 +1,132 @@
+.class {
+  height: auto;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.btn.pull-right {
+  float: right;
+  display: flex;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+.no-print {
+  gap: 2px !important;
+}
+
+.wrap-text {
+  white-space: normal;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.read-toggle {
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+// @media print {
+//   body {
+//     color: black !important;
+//   }
+
+//   #pdfContent,
+//   #pdfContent * {
+//     color: black !important;
+//     background-color: white !important;
+//     -webkit-print-color-adjust: exact;
+//     /* For Chrome */
+//     print-color-adjust: exact;
+//     /* For Firefox */
+//   }
+
+//   #pdfContent table,
+//   #pdfContent th,
+//   #pdfContent td {
+//     color: black !important;
+//     border-color: black !important;
+//   }
+
+//   #pdfContent .no-print {
+//     display: none !important;
+//   }
+
+//   #pdfContent a {
+//     color: black !important;
+//     text-decoration: underline;
+//   }
+
+//   #pdfContent h5,
+//   #pdfContent strong,
+//   #pdfContent p {
+//     color: black !important;
+//   }
+
+//   /* Optional: enforce font */
+//   #pdfContent {
+//     font-family: Arial, sans-serif !important;
+//   }
+// }
+
+.opacity-1 {
+  opacity: 1 !important;
+}
+
+// #pdfContent * {
+//   color: #000 !important;
+//   background: transparent !important;
+// }
+
+// #pdfContent th {
+//   background: #ccc !important;   /* Light gray */
+//   color: #000 !important;        /* Black text */
+// }
+
+// #pdfContent img {
+//   filter: grayscale(100%) contrast(100%);
+// }
+
+
+
+
+
+/* Don't remove it will print for dpr report  */
+
+/* Print Styling */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+
+  .dpr-report-container th {
+    background: #eaeaea !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .dpr-report-container tbody tr:nth-child(even) {
+    background: #f9f9f9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Page break after each table section */
+  .table-container {
+    page-break-inside: avoid;
+    margin-bottom: 25px;
+  }
+}
+
+/* Don't remove it will print for dpr report  */

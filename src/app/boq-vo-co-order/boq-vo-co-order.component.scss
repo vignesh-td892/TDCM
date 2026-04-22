@@ -1,0 +1,64 @@
+/* Two-column layout for forms */
+.custom-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 16px;
+  row-gap: 12px;
+}
+
+.custom-form-row>div {
+  flex: 1 1 45%;
+  min-width: 260px;
+}
+
+/* Compact form styling */
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.form-control,
+.form-select {
+  font-size: 0.85rem;
+  // padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  transition: 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.15);
+  outline: none;
+}
+
+/* Accordion header */
+.accordion-button {
+  background-color: #f7f9fc;
+  color: #333;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.accordion-item {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.accordion-body {
+  padding: 1rem 1.25rem;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.1);
+}
+
+
+@media (max-width : 900px){
+  .custom-form-row{
+    grid-template-columns: repeat(1, 1fr) !important;
+  }
+}

@@ -1,0 +1,188 @@
+@mixin qsManagerTheme{
+
+$primary-teal: #007A74;        // Main strong teal
+$secondary-teal: #009E95;      // Secondary teal shade
+$hover-teal: #00B8AA;          // Hover-friendly lighter teal
+$light-teal: #D9F4F2;          // Very light teal background
+$border-teal: #4CC4BA;         // Soft teal for borders & highlights
+$white: #ffffff;
+
+
+.form-sections-container{
+    border: 1px #007A74 solid;
+  }
+  ::ng-deep button.fc-today-button.fc-button.fc-button-primary {
+    background-color: #007A74 !important ;
+  }
+  table tr th{
+    background-color: #007A74;
+    color: white;
+  }
+
+
+  // Header and Footer
+  .header {
+    background-color: $primary-teal !important;
+    color: $white !important;
+  }
+
+  .footer {
+    background-color: $primary-teal !important;
+    height: auto;
+    color: $white;
+  }
+
+  // Navigation
+  .sidebar {
+    background-color: $secondary-teal !important;
+  }
+
+  .active-submenu {
+    background-color: $secondary-teal !important;
+    color: $white !important;
+  }
+
+  .nav-item {
+    .nav-link {
+      &.active {
+        background-color: $secondary-teal;
+        color: $white;
+      }
+      &:hover {
+        background-color: $hover-teal;
+        color: $white;
+        cursor: pointer;
+      }
+    }
+  }
+
+  // Buttons
+  .btn {
+    line-height: 1;
+    background-color: $secondary-teal;
+    color: $white;
+    border-color: $secondary-teal;
+    background-color:#007A74 ;
+    border-color: #007A74;
+
+    &:active {
+      background-color: $secondary-teal;
+    }
+
+    &:hover {
+      background-color: $hover-teal !important;
+    }
+  }
+
+  .btn-link {
+    background-color: transparent !important;
+    color: $hover-teal !important;
+    border: none;
+  }
+
+  // Tabs
+  .nav-tabs {
+    .nav-link {
+      &.active {
+        font-weight: bold;
+        color: $white;
+        background-color: $hover-teal;
+        border-radius: 5px 5px 0 0;
+        border: 1px solid $hover-teal;
+
+        &:hover {
+          color: $white;
+          background-color: $hover-teal;
+        }
+      }
+
+      &:hover {
+        color: $hover-teal;
+        background-color: $border-teal;
+        border-color: $hover-teal;
+      }
+    }
+  }
+
+  // Modal
+  .modal-header {
+    background-color: $secondary-teal !important;
+    color: $white;
+  }
+
+  .modal-body {
+    background-color: $hover-teal !important;
+  }
+
+  .modal-footer {
+    background-color: $hover-teal !important;
+  }
+
+  // Tables
+  .table-dark {
+    background-color: $secondary-teal !important;
+  }
+
+  .first-page .first-row td {
+    background-color: $light-teal !important;
+  }
+
+  // Pagination
+  .page-item.active .page-link {
+    z-index: 3;
+    background-color: $secondary-teal !important;
+    border-color: $secondary-teal !important;
+    color: $white !important;
+  }
+
+  ngb-pagination .page-item.active .page-link {
+    background-color: $secondary-teal !important;
+    border-color: $secondary-teal !important;
+    color: $white !important;
+  }
+
+  // Custom elements
+  .custom-header {
+    background-color: $secondary-teal;
+    color: $white;
+    cursor: pointer;
+  }
+
+  .filterIcon:hover {
+    background-color: $hover-teal;
+  }
+
+  td:hover {
+    color: $primary-teal !important;
+    animation: wobble 0.8s ease-in-out;
+  }
+
+  @keyframes wobble {
+    0% {
+      transform: translateX(0);
+    }
+
+    15% {
+      transform: translateX(-5px);
+    }
+
+    30% {
+      transform: translateX(5px);
+    }
+
+    45% {
+      transform: translateX(-5px);
+    }
+
+    60% {
+      transform: translateX(5px);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+
+
+}

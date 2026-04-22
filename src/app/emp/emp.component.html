@@ -1,0 +1,174 @@
+<div class="container mt-4">
+
+  <!-- 🔷 Header Bar -->
+  <div class="project-header-bar"
+       *ngIf="roleName === 'Super Admin' || roleName == 'Project Director' || roleName == 'Operational Director'">
+
+    <div class="title">
+      Employee Details
+    </div>
+
+    <div class="right-section">
+
+      <!-- Project Select -->
+      <div class="project-select">
+        <select class="form-select"
+                [(ngModel)]="selectedProject"
+                (change)="onProjectChange(selectedProject)">
+
+          <option [ngValue]="null" disabled>
+            Select Project
+          </option>
+
+          <option *ngFor="let option of projects"
+                  [ngValue]="option.projectNumber">
+            {{ option.projectName }}
+          </option>
+
+        </select>
+      </div>
+
+      <!-- <button class="app-btn secondary" (click)="location.back()">
+        Back
+      </button> -->
+
+    </div>
+  </div>
+
+  <!-- 🔷 MAIN CARD -->
+  <div class="global-card mt-3">
+
+    <!-- 🔷 Card Header Actions -->
+    <div class="card-header-actions">
+
+      <h6 class="mb-0">
+        Count : {{ assetDetails?.length || 0 }}
+      </h6>
+
+      <div class="action-buttons">
+
+        <!-- Category -->
+        <select class="form-select"
+                [(ngModel)]="Category"
+                (change)="selectCategory(Category)">
+
+          <option [ngValue]="null" disabled>
+            Select Category
+          </option>
+
+          <option *ngFor="let emp of filteredCategory"
+                  [ngValue]="emp">
+            {{ emp | uppercase }}
+          </option>
+
+        </select>
+
+        <!-- Search -->
+        <input type="text"
+               class="form-control"
+               placeholder="Search ..."
+               [(ngModel)]="searchQuery"
+               (keyup)="filterActivities()">
+
+        <!-- Export -->
+        <button class="app-btn success"
+                (click)="exportToExcel()"
+                ngbTooltip="Export Data">
+          <i class="bi bi-download"></i>
+          Export
+        </button>
+
+        <i class="bi bi-funnel filter-header-icon"
+           (click)="toggleFilter()"></i>
+
+      </div>
+    </div>
+
+    <!-- 🔷 TABLE -->
+    <div class="table-responsive mt-3">
+      <table class="global-table">
+
+        <thead>
+          <tr>
+            <th>S.No</th>
+
+            <th *ngFor="let header of assetHeaders"
+                (click)="sortTable(header)">
+              {{ header }}
+
+              <span *ngIf="sortColumn === header">
+                <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortOrder === 'asc',
+                  'bi bi-caret-down-fill': sortOrder === 'desc'
+                }"></i>
+              </span>
+
+              <input *ngIf="displayFilter"
+                     type="text"
+                     class="form-control form-control-sm mt-1"
+                     [(ngModel)]="filters[header]"
+                     (input)="applyFilter()"
+                     placeholder="Filter">
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="displayedAssets.length === 0">
+            <td colspan="15" class="text-center">No Data Found</td>
+          </tr>
+
+          <tr *ngFor="let asset of displayedAssets; let i = index">
+            <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+            <td>{{ asset.personNumberTdc }}</td>
+            <td>{{ asset.name }}</td>
+            <td>{{ asset.projectNo }}</td>
+            <td>{{ asset.phoneNo }}</td>
+            <td>{{ asset.positionEmd }}</td>
+            <td>{{ asset.actualPosition }}</td>
+            <td>{{ asset.departmentManpower }}</td>
+            <td>{{ asset.job }}</td>
+            <td>{{ asset.category }}</td>
+            <td>{{ asset.type }}</td>
+            <td>{{ asset.reportingManager }}</td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+    <!-- 🔷 PAGINATION (Centered like other pages) -->
+    <div class="pagination-wrapper" *ngIf="displayedAssets.length > 0">
+
+      <div class="page-size">
+        <label>Show</label>
+        <select class="form-select"
+                [(ngModel)]="pageSize"
+                (change)="updatePageSize(pageSize)">
+          <option *ngFor="let size of pageSizes"
+                  [value]="size">{{ size }}</option>
+        </select>
+      </div>
+
+      <div class="paginator-center">
+        <button class="app-btn secondary"
+                (click)="prevPage()"
+                [disabled]="currentPage === 1">
+          Previous
+        </button>
+
+        <span class="page-info">
+          Page {{ currentPage }} of {{ totalPages() }}
+        </span>
+
+        <button class="app-btn secondary"
+                (click)="nextPage()"
+                [disabled]="currentPage === totalPages()">
+          Next
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

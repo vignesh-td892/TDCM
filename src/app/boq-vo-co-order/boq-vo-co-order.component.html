@@ -1,0 +1,430 @@
+<div class="mt-5">
+    <div class="d-flex justify-content-between" style="margin: 0 12px;">
+        <h5 class="fw-bold">Variation / Change order - BOQ </h5>
+        <button class="btn" (click)="updateBoqVariation()">Save</button>
+    </div>
+    <div class="expansion-panel-wrapper container py-3">
+        <div class="accordion" id="accordionPanelsStayOpenExample">
+            <!-- VO / CO Creator Details -->
+            <div class="accordion-item shadow-sm mb-3 rounded">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseCreator" aria-expanded="true">
+                        VO / CO Creator Details
+                    </button>
+                </h2>
+                <div id="collapseCreator" class="accordion-collapse collapse show">
+                    <div class="accordion-body">
+                        <form [formGroup]="creatorDetailsForm" class="custom-form-row">
+                            <div>
+                                <label class="form-label">Requestor Name</label>
+                                <input type="text" class="form-control" formControlName="requestorName">
+                            </div>
+                            <div>
+                                <label class="form-label">Record Creation Date</label>
+                                <input type="date" class="form-control" formControlName="recordCreateDate">
+                            </div>
+                            <div>
+                                <label class="form-label">Person ID</label>
+                                <input type="text" class="form-control" formControlName="personId">
+                            </div>
+                            <div>
+                                <label class="form-label">Department</label>
+                                <input type="text" class="form-control" formControlName="department">
+                            </div>
+                            <div>
+                                <label class="form-label">Mobile No</label>
+                                <input type="text" class="form-control" formControlName="mobileNo">
+                            </div>
+                            <div>
+                                <label class="form-label">Employee ID</label>
+                                <input type="text" class="form-control" formControlName="employeeId">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VO / CO Type -->
+            <div class="accordion-item shadow-sm mb-3 rounded">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseType">
+                        VO / CO Type
+                        <span style="margin-left: 6px;" *ngIf="isSubmitted">
+                            <i class="bi bi-exclamation-circle-fill text-danger" *ngIf="voCoTypeForm.invalid"
+                                style="font-size:1.1rem;" ngbTooltip="Approval Pending"></i>
+                            <i class="bi bi-check-circle-fill text-success" *ngIf="voCoTypeForm.valid"
+                                style="font-size: 1.1rem;" ngbTooltip="Approval Done"></i>
+                        </span>
+                    </button>
+                </h2>
+                <div id="collapseType" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <form [formGroup]="voCoTypeForm" class="custom-form-row">
+                            <div>
+                                <label class="form-label">BOQ Definition <span class="text-danger fs-6">*</span></label>
+                                <select class="form-select" formControlName="boqDefinition">
+                                    <option value="" disabled>Select</option>
+                                    <option [value]="option" *ngFor="let option of dropdownCollection?.boqDefinitions">
+                                        {{option}}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">Subcontracted Yes/No <span
+                                        class="text-danger fs-6">*</span></label>
+                                <select class="form-select" formControlName="isSubContract">
+                                    <option value="" disabled>Select</option>
+                                    <option [value]="option" *ngFor="let option of dropdownCollection?.subcontracted">
+                                        {{option}}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">VO / CO - Authorized by </label>
+                                <select class="form-select" formControlName="authorizedBy" (change)="onAuthorizedByChange($event)">
+                                    <option value="" disabled>Select</option>
+                                    <option [value]="option" *ngFor="let option of dropdownCollection?.voCoAuthorized">
+                                        {{option}}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">Details</label>
+                                <div class="radio-group d-flex gap-3 mt-1">
+                                    <div class="form-check">
+                                        <input class="form-check-input" formControlName="details" type="radio"
+                                            id="direct" value="TD / Sub Contract" readonly>
+                                        <label class="form-check-label form-label small" for="direct">TD / Sub
+                                            Contract</label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" formControlName="details" type="radio"
+                                            id="indirect" value="Client" readonly>
+                                        <label class="form-check-label form-label small" for="indirect">Client</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label">Employee Name</label>
+                                <input type="text" class="form-control" formControlName="employeeName">
+                            </div>
+                            <div>
+                                <label class="form-label">Employee ID</label>
+                                <input type="text" class="form-control" formControlName="employeeId">
+                            </div>
+                            <div>
+                                <label class="form-label">Actual Position</label>
+                                <input type="text" class="form-control" formControlName="actualPosition">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attachment Details -->
+            <div class="accordion-item shadow-sm mb-3 rounded">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseAttachment">
+                        Attachment Details
+                        <span style="margin-left: 6px;" *ngIf="isSubmitted">
+                            <i class="bi bi-exclamation-circle-fill text-danger" *ngIf="attachmentDetailsForm.invalid"
+                                style="font-size:1.1rem;" ngbTooltip="Approval Pending"></i>
+                            <i class="bi bi-check-circle-fill text-success" *ngIf="attachmentDetailsForm.valid"
+                                style="font-size: 1.1rem;" ngbTooltip="Approval Done"></i>
+                        </span>
+                    </button>
+                </h2>
+                <div id="collapseAttachment" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <form [formGroup]="attachmentDetailsForm" class="custom-form-row">
+                            <div>
+                                <label class="form-label">Attachment Added <span
+                                        class="text-danger fs-6">*</span></label>
+                                <div class="radio-group d-flex gap-3 mt-1">
+                                    <div class="form-check">
+                                        <input class="form-check-input" formControlName="attachmentAdded" type="radio"
+                                            id="yes" value="Yes">
+                                        <label class="form-check-label form-label small" for="yes">Yes</label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" formControlName="attachmentAdded" type="radio"
+                                            id="no" value="No">
+                                        <label class="form-check-label form-label small" for="no">No</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div></div>
+                            <div *ngFor="let field of attachmentFields" style="flex: 1 1 45%;">
+                                <label class="form-check-label" class="d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input form-label me-2"
+                                        [formControlName]="field.control">
+                                    {{ field.label }}
+                                </label>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VO / CO Details -->
+            <div class="accordion-item shadow-sm mb-3 rounded">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseDetails">
+                        VO / CO Details
+                        <span style="margin-left: 6px;" *ngIf="isSubmitted">
+                            <i class="bi bi-exclamation-circle-fill text-danger" *ngIf="voCoDetailsForm.invalid"
+                                style="font-size:1.1rem;" ngbTooltip="Approval Pending"></i>
+                            <i class="bi bi-check-circle-fill text-success" *ngIf="voCoDetailsForm.valid"
+                                style="font-size: 1.1rem;" ngbTooltip="Approval Done"></i>
+                        </span>
+                    </button>
+                </h2>
+                <div id="collapseDetails" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <form [formGroup]="voCoDetailsForm" class="custom-form-row">
+                            <div>
+                                <label class="form-check-label" class="d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input form-label me-2"
+                                        formControlName="newVariationOrder">
+                                    Variation Order - New
+                                </label>
+                            </div>
+                            <div>
+                                <label class="form-check-label" class="d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input form-label me-2"
+                                        formControlName="quantityAmendmentAddition">
+                                    Quantity Amendment - Addition
+                                </label>
+                            </div>
+                            <div>
+                                <label class="form-check-label" class="d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input form-label me-2"
+                                        formControlName="quantityAmendmentDescope">
+                                    Quantity Amendment - Descoped
+                                </label>
+                            </div>
+                            <div></div>
+                            <div>
+                                <label class="form-label">New BOQ Line Item <span
+                                        class="text-danger fs-6">*</span></label>
+                                <select class="form-select" formControlName="newBoqLineItem">
+                                    <option value="" disabled>Select</option>
+                                    <option [value]="option" *ngFor="let option of dropdownCollection?.newBOQLineitem">
+                                        {{option}}</option>
+                                </select>
+                            </div>
+                            <div></div>
+                            <div>
+                                <label class="form-label">BOQ(DP) <span class="text-danger fs-6">*</span></label>
+                                <input *ngIf="voCoDetailsForm.get('newBoqLineItem')?.value === 'Yes'; else boqDropdown"
+                                    type="text" class="form-control" formControlName="boqDP" />
+                                <ng-template #boqDropdown>
+                                    <select class="form-select" formControlName="boqDP"
+                                        (change)="onBoqDPChange($event)">
+                                        <option value="" disabled>Select</option>
+                                        <option [value]="option" *ngFor="let option of dropdownCollection?.boqNo">
+                                            {{option}}</option>
+                                    </select>
+                                </ng-template>
+                            </div>
+
+                            <div>
+                                <label class="form-label">MTO Reference Code <span
+                                        class="text-danger fs-6">*</span></label>
+                                <input type="text" class="form-control" formControlName="mtoReferenceCode">
+                            </div>
+                            <div>
+                                <label class="form-label">BOQ No. <span class="text-danger fs-6">*</span></label>
+                                <input type="text" class="form-control" formControlName="boqNo">
+                            </div>
+                            <div>
+                                <label class="form-label">Contract Qty.</label>
+                                <input type="number" class="form-control" formControlName="contractQty">
+                            </div>
+                            <div>
+                                <label class="form-label">Scope - English</label>
+                                <textarea class="form-control" rows="3" formControlName="englishScope"> </textarea>
+                            </div>
+                            <div>
+                                <label class="form-label">Description - English</label>
+                                <textarea class="form-control" rows="3"
+                                    formControlName="englishDescription"> </textarea>
+                            </div>
+                            <div>
+                                <label class="form-label">Unit - English</label>
+                                <input type="text" class="form-control" formControlName="englishUnit">
+                            </div>
+                            <div>
+                                <label class="form-label">Per Unit Price / After Discount <span
+                                        class="text-danger fs-6">*</span></label>
+                                <input type="number" class="form-control" formControlName="perUnitPrice">
+                            </div>
+                            <div>
+                                <label class="form-label">Scope - Arabic</label>
+                                <textarea class="form-control" rows="3" formControlName="arabicScope"> </textarea>
+                            </div>
+                            <div>
+                                <label class="form-label">Description - Arabic</label>
+                                <textarea class="form-control" rows="3" formControlName="arabicDescription"> </textarea>
+                            </div>
+                            <div>
+                                <label class="form-label">Unit - Arabic</label>
+                                <input type="text" class="form-control" formControlName="arabicUnit">
+                            </div>
+                            <div>
+                                <div>
+                                    <label class="form-label">Divisions</label>
+                                    <input type="text" class="form-control" formControlName="division">
+                                </div>
+                                <div class="mt-2">
+                                    <label class="form-label">System <span class="text-danger fs-6">*</span></label>
+                                    <input type="text" class="form-control" formControlName="system">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label">Sub Division</label>
+                                <input type="text" class="form-control" formControlName="subDivision">
+                            </div>
+                            <div>
+                                 <label class="form-label">SYSTEM </label>
+                                <select class="form-select" formControlName="SYSTEM">
+                                    <option value="" disabled>Select</option>
+                                    <option [value]="option" *ngFor="let option of dropdownCollection?.systems">
+                                        {{option}}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">Facility / Area / Building</label>
+                                <textarea class="form-control" rows="3"
+                                    formControlName="facilityAreaBuilding"> </textarea>
+                            </div>
+                            <div>
+                                <label class="form-label">Zone / Location</label>
+                                <textarea class="form-control" rows="3" formControlName="location"> </textarea>
+                            </div>
+                            <div>
+                                <label class="form-label">Building Name</label>
+                                <input type="text" class="form-control" formControlName="buildingName">
+                            </div>
+                            <div>
+                                <label class="form-label">BOQ Quantity</label>
+                                <input type="number" class="form-control" formControlName="boqQuantity">
+                            </div>
+                            <div>
+                                <label class="form-label">Total BOQ Cost</label>
+                                <input type="number" class="form-control" formControlName="totalBoqCost">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quantity Amendment Details -->
+            <div class="accordion-item shadow-sm mb-3 rounded">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseQuantity">
+                        Quantity Amendment Details (If Applicable)
+                        <span style="margin-left: 6px;" *ngIf="isSubmitted">
+                            <i class="bi bi-exclamation-circle-fill text-danger" *ngIf="quantityAmendmentForm.invalid"
+                                style="font-size:1.1rem;" ngbTooltip="Approval Pending"></i>
+                            <i class="bi bi-check-circle-fill text-success" *ngIf="quantityAmendmentForm.valid"
+                                style="font-size: 1.1rem;" ngbTooltip="Approval Done"></i>
+                        </span>
+                    </button>
+                </h2>
+                <div id="collapseQuantity" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <form [formGroup]="quantityAmendmentForm" class="custom-form-row">
+                            <div>
+                                <label class="form-label">Qty Variation</label>
+                                <div class="radio-group d-flex gap-3 mt-1">
+                                    <div class="form-check">
+                                        <input class="form-check-input" formControlName="qtyVariation" type="radio"
+                                            id="additional" value="Additional Qty">
+                                        <label class="form-check-label form-label small" for="additional">Additional
+                                            Qty</label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" formControlName="qtyVariation" type="radio"
+                                            id="descoped" value="Descoped Qty">
+                                        <label class="form-check-label form-label small" for="descoped">Descoped
+                                            Qty</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div></div>
+                            <div>
+                                <label class="form-label">Additional Qty <span class="text-danger fs-6">*</span></label>
+                                <input type="number" class="form-control" formControlName="aditionalQty">
+                            </div>
+                            <div>
+                                <label class="form-label">Descoped Qty</label>
+                                <input type="number" class="form-control" formControlName="descopeQty">
+                            </div>
+                            <div>
+                                <label class="form-label">BOQ Descoped Cost</label>
+                                <input type="number" class="form-control" formControlName="boqDescopeCost">
+                            </div>
+                            <div>
+                                <label class="form-label">BOQ Additional Cost</label>
+                                <input type="number" class="form-control" formControlName="boqAdditionalCost">
+                            </div>
+                            <div>
+                                <label class="form-label">Revised Total Qty</label>
+                                <input type="number" class="form-control" formControlName="revisedTotalQty">
+                            </div>
+                            <div>
+                                <label class="form-label">Revised BOQ Cost</label>
+                                <input type="number" class="form-control" formControlName="revisedBoqCost">
+                            </div>
+                            <div>
+                                <label class="form-label">Material Cost Currency</label>
+                                <input type="number" class="form-control" formControlName="materialCostCurrency">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- BOQ Change Order Details -->
+            <div class="accordion-item shadow-sm mb-3 rounded">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseBoqChange">
+                        BOQ Change Order Details
+                    </button>
+                </h2>
+                <div id="collapseBoqChange" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <form [formGroup]="BOQChangeOrderForm" class="custom-form-row">
+                            <div>
+                                <label class="form-label">BOQ Qty - Revision 01</label>
+                                <input type="number" class="form-control" formControlName="revision1">
+                            </div>
+                            <div>
+                                <label class="form-label">BOQ Qty - Revision 02</label>
+                                <input type="number" class="form-control" formControlName="revision2">
+                            </div>
+                            <div>
+                                <label class="form-label">BOQ Qty - Revision 03</label>
+                                <input type="number" class="form-control" formControlName="revision3">
+                            </div>
+                            <div>
+                                <label class="form-label">BOQ Qty - Revision 04</label>
+                                <input type="number" class="form-control" formControlName="revision4">
+                            </div>
+                            <div>
+                                <label class="form-label">BOQ Qty - Revision</label>
+                                <input type="number" class="form-control" formControlName="revision">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

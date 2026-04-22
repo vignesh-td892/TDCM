@@ -1,0 +1,583 @@
+@mixin superAdminTheme {
+  // Define color variables for better maintenance
+  $primary-light-green: #4CAF50;      // Primary light green for key elements
+  $secondary-light-green: #a5d6a7;    // Lighter green for secondary elements
+  $lightest-green: #c8e6c9;           // Very light green for backgrounds and subtle elements
+  $dark-light-green: darkgreen;         // Darker green for contrast
+
+  // Form Sections
+  .form-sections-container {
+    border: 1px solid $primary-light-green;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  ::ng-deep button.fc-today-button.fc-button.fc-button-primary {
+    background-color: #4CAF50 !important ;
+  }
+  button.fc-prev-button.fc-button.fc-button-primary {
+    background-color: #4CAF50 !important ;
+  }
+  button.fc-next-button.fc-button.fc-button-primary {
+    background-color: #4CAF50 !important ;
+  }
+  button.fc-today-button.fc-button.fc-button-primary {
+    background-color: #4CAF50 !important ;
+  }
+  button.fc-dayGridMonth-button.fc-button.fc-button-primary.fc-button-active {
+    background-color: #4CAF50 !important ;
+  }
+  button.fc-timeGridWeek-button.fc-button.fc-button-primary {
+    background-color: #4CAF50 !important ;
+  }
+  button.fc-timeGridDay-button.fc-button.fc-button-primary {
+    background-color: #4CAF50 !important ;
+  }
+  
+
+  // Tables
+  table tr th {
+    background-color: $primary-light-green;
+    color: $dark-light-green;
+    animation: slideIn 0.6s ease-in-out;
+  }
+
+  .table-header th {
+    background-color: $primary-light-green !important;
+    color: $dark-light-green;
+    animation: slideIn 0.6s ease-in-out;
+  }
+
+  .table-dark {
+    background-color: $primary-light-green !important;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .first-page .first-row td {
+    background-color: $lightest-green !important;
+    animation: fadeInUp 0.6s ease-in-out;
+  }
+
+  .child-header {
+    text-align: left;
+    padding-right: 10px;
+    color: $dark-light-green;
+    font-weight: 500;
+    background-color: $primary-light-green;
+    animation: bounceInLeft 0.8s ease-in-out;
+  }
+
+  // Header & Footer
+  .header {
+    background-color: $primary-light-green !important;
+    color: $dark-light-green !important;
+    animation: fadeInDown 0.5s ease-in-out;
+  }
+
+  .footer {
+    background-color: $primary-light-green !important;
+    height: auto;
+    padding: 0;
+    color: $dark-light-green;
+    animation: fadeInUp 0.5s ease-in-out;
+  }
+
+  // Sidebar & Navigation
+  .sidebar {
+    background-color: $primary-light-green !important;
+    animation: slideInLeft 0.7s ease-in-out;
+  }
+
+  .active-submenu {
+    background-color: $primary-light-green !important;
+    color: $dark-light-green !important;
+    // animation: pulse 1s infinite;
+  }
+
+  .nav-item {
+    .nav-link {
+      &.active {
+        background-color: $primary-light-green !important;
+        color: $dark-light-green !important;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      &:hover {
+        background-color: $secondary-light-green;
+        color: $dark-light-green;
+        cursor: pointer;
+        // animation: scaleUp 0.3s ease-in-out;
+      }
+    }
+  }
+
+  // Tabs
+  .nav-tabs {
+    .nav-link {
+      &.active {
+        font-weight: bold;
+        color: $dark-light-green;
+        background-color: $secondary-light-green !important;
+        border-radius: 5px 5px 0 0;
+        border: 1px solid $primary-light-green !important;
+        // animation: bounceIn 0.6s ease-in-out;
+
+        &:hover {
+          color: $dark-light-green;
+          background-color: $secondary-light-green;
+        }
+      }
+
+      &:hover {
+        color: $dark-light-green;
+        background-color: $lightest-green;
+        border-color: $secondary-light-green;
+        // animation: scaleUp 0.3s ease-in-out;
+      }
+    }
+  }
+
+  // Buttons
+  .btn {
+    line-height: 1;
+    background-color: $primary-light-green;
+    color: $dark-light-green;
+    border-color: $primary-light-green;
+    transition: transform 0.2s ease-in-out;
+
+    &:active {
+      background-color: $secondary-light-green;
+      color: $dark-light-green;
+      animation: scaleDown 0.2s ease-in-out;
+    }
+
+    &:hover {
+      background-color: $secondary-light-green;
+      color: $dark-light-green;
+      // transform: scale(1.05);
+      cursor: pointer;
+    }
+  }
+
+  .btn-link {
+    background-color: transparent !important;
+    color: $secondary-light-green !important;
+    border: none;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  // Modal
+  .modal-header {
+    background-color: $primary-light-green !important;
+    color: $dark-light-green;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  .modal-body,
+  .modal-footer {
+    background-color: $lightest-green !important;
+    animation: fadeInUp 0.6s ease-in-out;
+  }
+
+  // Custom Elements
+  .custom-header {
+    background-color: $primary-light-green !important;
+    color: $dark-light-green;
+    cursor: pointer;
+    animation: fadeInLeft 0.6s ease-in-out;
+  }
+
+  .filterIcon:hover {
+    background-color: $secondary-light-green;
+    color: $dark-light-green;
+    animation: rotate 0.4s ease-in-out;
+  }
+
+  // Pagination
+  .page-item.active .page-link,
+  ngb-pagination .page-item.active .page-link {
+    z-index: 3;
+    background-color: $primary-light-green !important;
+    border-color: $primary-light-green !important;
+    color: $dark-light-green !important;
+    animation: bounceIn 0.6s ease-in-out;
+  }
+
+  // Hover Effects
+  td:hover {
+    color: $dark-light-green !important;
+    // background-color: $lightest-green;
+    // animation: wobble 0.8s ease-in-out;
+  }
+
+  // Animations
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes fadeInLeft {
+    0% { opacity: 0; transform: translateX(-50px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInRight {
+    0% { opacity: 0; transform: translateX(50px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    0% { opacity: 0; transform: translateX(-20px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slideInLeft {
+    0% { opacity: 0; transform: translateX(-100px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    60% { opacity: 1; transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes bounceInLeft {
+    0% { opacity: 0; transform: translateX(-100px); }
+    60% { opacity: 1; transform: translateX(20px); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes scaleUp {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+  }
+
+  @keyframes scaleDown {
+    0% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes wobble {
+    0% { transform: translateX(0); }
+    15% { transform: translateX(-5px); }
+    30% { transform: translateX(5px); }
+    45% { transform: translateX(-5px); }
+    60% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+  }
+
+  //  .custom-progress-chart {
+  //   background: conic-gradient( $primary-light-green 0% calc(var(--percent) * 1%),  $lightest-green calc(var(--percent) * 1%) 100%);
+  // }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+// @mixin superAdminTheme {
+//   // Define color variables for better maintenance with new colors
+//   $primary: #8533FA;      // Primary color
+//   $secondary: #f290ff;    // Secondary color
+//   $tertiary: #6B3FA1;     // Tertiary color
+//   $lightest: #f2e6ff;     // Lighter background for subtle elements
+//   $dark: #4B2D87;         // Darker shade for contrast (similar to dark purple)
+
+//   // Gradient for background or button
+//   $primary-gradient: linear-gradient(to right, $primary, $secondary);
+//   $light-gradient: linear-gradient(to right, lighten($primary, 20%), lighten($secondary, 20%));
+//   $dark-gradient: linear-gradient(to right, darken($primary, 20%), darken($secondary, 20%));
+
+//   // Form Sections
+//   .form-sections-container {
+//     border: 1px solid $primary;
+//     background: $light-gradient;
+//     animation: fadeIn 0.5s ease-in-out;
+//   }
+
+//   // Tables
+//   table tr th {
+//     background-color: $primary;
+//     color: $dark;
+//     animation: slideIn 0.6s ease-in-out;
+//   }
+
+//   .table-header th {
+//     background-color: $primary !important;
+//     color: $dark;
+//     animation: slideIn 0.6s ease-in-out;
+//   }
+
+//   .table-dark {
+//     background-color: $primary-gradient !important;
+//     animation: fadeIn 0.5s ease-in-out;
+//   }
+
+//   .first-page .first-row td {
+//     background-color: $lightest !important;
+//     animation: fadeInUp 0.6s ease-in-out;
+//   }
+
+//   .child-header {
+//     text-align: left;
+//     padding-right: 10px;
+//     color: $dark;
+//     font-weight: 500;
+//     background-color: $primary;
+//     animation: bounceInLeft 0.8s ease-in-out;
+//   }
+
+//   // Header & Footer
+//   .header {
+//     background: $primary-gradient !important;
+//     color: $dark !important;
+//     animation: fadeInDown 0.5s ease-in-out;
+//   }
+
+//   .footer {
+//     background: $primary-gradient !important;
+//     height: auto;
+//     padding: 0;
+//     color: $dark;
+//     animation: fadeInUp 0.5s ease-in-out;
+//   }
+
+//   // Sidebar & Navigation
+//   .sidebar {
+//     background: $primary-gradient !important;
+//     animation: slideInLeft 0.7s ease-in-out;
+//   }
+
+//   .active-submenu {
+//     background: $primary-gradient !important;
+//     color: $dark !important;
+//   }
+
+//   .nav-item {
+//     .nav-link {
+//       &.active {
+//         background: $primary-gradient !important;
+//         color: $dark !important;
+//         animation: fadeIn 0.5s ease-in-out;
+//       }
+
+//       &:hover {
+//         background: $secondary;
+//         color: $dark;
+//         cursor: pointer;
+//       }
+//     }
+//   }
+
+//   // Tabs
+//   .nav-tabs {
+//     .nav-link {
+//       &.active {
+//         font-weight: bold;
+//         color: $dark;
+//         background: $light-gradient !important;
+//         border-radius: 5px 5px 0 0;
+//         border: 1px solid $primary !important;
+//         animation: bounceIn 0.6s ease-in-out;
+
+//         &:hover {
+//           color: $dark;
+//           background: $secondary;
+//         }
+//       }
+
+//       &:hover {
+//         color: $dark;
+//         background: $lightest;
+//         border-color: $secondary;
+//         animation: scaleUp 0.3s ease-in-out;
+//       }
+//     }
+//   }
+
+//   // Buttons
+//   .btn {
+//     line-height: 1;
+//     background: $primary-gradient;
+//     color: $dark;
+//     border-color: $primary;
+//     transition: transform 0.2s ease-in-out;
+
+//     &:active {
+//       background: $dark-gradient;
+//       color: $dark;
+//       animation: scaleDown 0.2s ease-in-out;
+//     }
+
+//     &:hover {
+//       background: $light-gradient;
+//       color: $dark;
+//       transform: scale(1.05);
+//       cursor: pointer;
+//     }
+//   }
+
+//   .btn-link {
+//     background-color: transparent !important;
+//     color: $secondary !important;
+//     border: none;
+//     animation: fadeIn 0.6s ease-in-out;
+//   }
+
+//   // Modal
+//   .modal-header {
+//     background: $primary-gradient !important;
+//     color: $dark;
+//     animation: fadeIn 0.6s ease-in-out;
+//   }
+
+//   .modal-body,
+//   .modal-footer {
+//     background-color: $lightest !important;
+//     animation: fadeInUp 0.6s ease-in-out;
+//   }
+
+//   // Custom Elements
+//   .custom-header {
+//     background: $primary-gradient !important;
+//     color: $dark;
+//     cursor: pointer;
+//     animation: fadeInLeft 0.6s ease-in-out;
+//   }
+//    // Custom Elements
+//    th {
+//     background: $primary-gradient !important;
+//     color: $dark;
+//     cursor: pointer;
+//     animation: fadeInLeft 0.6s ease-in-out;
+//   }
+
+//   .filterIcon:hover {
+//     background: $secondary;
+//     color: $dark;
+//     animation: rotate 0.4s ease-in-out;
+//   }
+
+//   // Pagination
+//   .page-item.active .page-link,
+//   ngb-pagination .page-item.active .page-link {
+//     z-index: 3;
+//     background: $primary-gradient !important;
+//     border-color: $primary-gradient !important;
+//     color: $dark !important;
+//     animation: bounceIn 0.6s ease-in-out;
+//   }
+
+//   // Hover Effects
+//   td:hover {
+//     color: $dark !important;
+//     animation: wobble 0.8s ease-in-out;
+//   }
+
+//   // Animations
+//   @keyframes fadeIn {
+//     0% { opacity: 0; }
+//     100% { opacity: 1; }
+//   }
+
+//   @keyframes fadeInLeft {
+//     0% { opacity: 0; transform: translateX(-50px); }
+//     100% { opacity: 1; transform: translateX(0); }
+//   }
+
+//   @keyframes fadeInRight {
+//     0% { opacity: 0; transform: translateX(50px); }
+//     100% { opacity: 1; transform: translateX(0); }
+//   }
+
+//   @keyframes fadeInUp {
+//     0% { opacity: 0; transform: translateY(30px); }
+//     100% { opacity: 1; transform: translateY(0); }
+//   }
+
+//   @keyframes fadeInDown {
+//     0% { opacity: 0; transform: translateY(-30px); }
+//     100% { opacity: 1; transform: translateY(0); }
+//   }
+
+//   @keyframes slideIn {
+//     0% { opacity: 0; transform: translateX(-20px); }
+//     100% { opacity: 1; transform: translateX(0); }
+//   }
+
+//   @keyframes slideInLeft {
+//     0% { opacity: 0; transform: translateX(-100px); }
+//     100% { opacity: 1; transform: translateX(0); }
+//   }
+
+//   @keyframes bounceIn {
+//     0% { opacity: 0; transform: scale(0.5); }
+//     60% { opacity: 1; transform: scale(1.1); }
+//     100% { transform: scale(1); }
+//   }
+
+//   @keyframes bounceInLeft {
+//     0% { opacity: 0; transform: translateX(-100px); }
+//     60% { opacity: 1; transform: translateX(20px); }
+//     100% { transform: translateX(0); }
+//   }
+
+//   @keyframes scaleUp {
+//     0% { transform: scale(1); }
+//     100% { transform: scale(1.1); }
+//   }
+
+//   @keyframes scaleDown {
+//     0% { transform: scale(1.1); }
+//     100% { transform: scale(1); }
+//   }
+
+//   @keyframes pulse {
+//     0% { opacity: 1; }
+//     50% { opacity: 0.7; }
+//     100% { opacity: 1; }
+//   }
+
+//   @keyframes rotate {
+//     0% { transform: rotate(0deg); }
+//     100% { transform: rotate(360deg); }
+//   }
+
+//   @keyframes wobble {
+//     0% { transform: translateX(0); }
+//     15% { transform: translateX(-5px); }
+//     30% { transform: translateX(5px); }
+//     45% { transform: translateX(-5px); }
+//     60% { transform: translateX(5px); }
+//     100% { transform: translateX(0); }
+//   }
+// }
+

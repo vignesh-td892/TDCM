@@ -1,0 +1,154 @@
+<div class="container mt-5 mb-4" id="dashboardPdf">
+    
+    <h5>Project Summary</h5>
+    <div class="overall-project-wrapper mt-3" [class.bg-gray]="projectOverview.length > 0">
+        <div class="project-card animate-card" *ngFor="let project of projectOverview; index as i">
+
+            <!-- Header -->
+            <div class="project-header">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="project-name" [ngbTooltip]="project.projectName" [title]=""
+                        (click)="viewProjectInfo(project.projectnumber)">{{project.projectName}}</div>
+                    <div class="project-id">#{{project.projectnumber}}</div>
+                </div>
+                <div class="project-meta">
+                    <div class="project-dates">
+                        <span>Start:</span> {{project.startDate ? (project.startDate | date : 'dd-MMM-y') : '-'}} &nbsp;
+                        | &nbsp;
+                        <span>End:</span> {{project.endDate ? (project.endDate | date : 'dd-MMM-y') : '-'}}
+                        | &nbsp;
+                        <span>Duration:</span> {{project.duration ? project.duration + ' Days' : '-'}}
+                        | &nbsp;
+                        <span>Lapsed Duration:</span> {{project.elapsedDays}} Days
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Total BOQ -->
+            <div class="total-boq" (click)="viewBoqInfo(project.projectnumber)">
+                <div class="label">Total BOQ</div>
+                <div class="value">{{project.totalBoq ? project.totalBoqs : 0}}</div>
+            </div>
+
+            <!-- Total BOQ -->
+            <div class="total-boq mt-2">
+                <div class="label">Project Value</div>
+                <div class="value">{{project.totalBoqContractAmount ? project.totalBoqContractAmount
+                    : '-'}}</div>
+            </div>
+
+            <!-- Body (BOQ + Progress) -->
+            <div class="project-body">
+                <!-- BOQ Status -->
+                <!-- <div class="boq-section">
+                    <div class="boq-item not-start">
+                        <div class="label">Not Started</div>
+                        <div class="value">{{project.yetToStartCount ? project.yetToStartCount : 0}}</div>
+                    </div>
+
+                    <div class="boq-item in-progress">
+                        <div class="label">In Progress</div>
+                        <div class="value">{{project.inProgressCount ? project.inProgressCount : 0}}</div>
+                    </div>
+
+                    <div class="boq-item completed">
+                        <div class="label">Completed</div>
+                        <div class="value">{{project.workCompletedCount ? project.workCompletedCount : 0}}</div>
+                    </div>
+                </div> -->
+
+                <div class="boq-section">
+                    <div class="mt-2">
+                        <div class="boq-item">
+                            <div class="label">BOQ Completed</div>
+                            <div class="value">{{ project.workCompletedCount || 0 }}</div>
+                        </div>
+                        <div class="progress" [ngbTooltip]="project.completedPercent + '%'">
+                            <div class="progress-bar bg-success" id="bar3" [style.width.%]="project.completedPercent">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <div class="boq-item">
+                            <div class="label">BOQ In Progress</div>
+                            <div class="value">{{ project.inProgressCount || 0 }}</div>
+                        </div>
+                        <div class="progress" [ngbTooltip]="project.inProgressPercent + '%'">
+                            <div class="progress-bar bg-warning" id="bar3" [style.width.%]="project.inProgressPercent">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <div class="boq-item">
+                            <div class="label">BOQ Not Started</div>
+                            <div class="value">{{ project.yetToStartCount || 0 }}</div>
+                        </div>
+                        <div class="progress" [ngbTooltip]="project.notStartedPercent + '%'">
+                            <div class="progress-bar bg-danger" id="bar3" [style.width.%]="project.notStartedPercent">
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <!-- Progress Section -->
+                <!-- <div class="progress-section animate-chart">
+                    <div class="progress-title">Overall Progress</div>
+                    <div class="progress-chart" (click)="viewBoqInfo(project.projectnumber)">
+                        <div class="custom-progress-chart"
+                            [style.--progress-color]="setBoqStatusColor(project.workDonePercent)"
+                            [ngStyle]="{'--percent': project.workDonePercent}"></div>
+                        <div class="custom-progress-chart-label">{{project.workDonePercent}}%</div>
+                    </div>
+                </div> -->
+            </div>
+
+
+
+            <div class="all-progress-container" id="progress">
+                <!-- Progress Section -->
+                <div class="animate-chart">
+                    <div class="progress-chart">
+                        <div class="custom-progress-chart" [style.--progress-color]="setBoqStatusColor('planned')"
+                            [ngStyle]="{'--percent': project.plannedProgressPercent}"></div>
+                        <div class="custom-progress-chart-label">{{project.plannedProgressPercent}}%</div>
+                    </div>
+                    <div class="progress-title">Planned Progress</div>
+                </div>
+                <div class="animate-chart">
+                    <div class="progress-chart">
+                        <div class="custom-progress-chart" [style.--progress-color]="setBoqStatusColor('actual')"
+                            [ngStyle]="{'--percent': project.actualProgressPercent}"></div>
+                        <div class="custom-progress-chart-label">{{project.actualProgressPercent}}%</div>
+                    </div>
+                    <div class="progress-title">Actual Progress</div>
+                </div>
+                <div class="animate-chart">
+                    <div class="progress-chart">
+                        <div class="custom-progress-chart" [style.--progress-color]="setBoqStatusColor('fir')"
+                            [ngStyle]="{'--percent': project.firProgressPercent}"></div>
+                        <div class="custom-progress-chart-label">{{project.firProgressPercent}}%</div>
+                    </div>
+                    <div class="progress-title">FIR Progress</div>
+                </div>
+                <div class="animate-chart">
+                    <div class="progress-chart">
+                        <div class="custom-progress-chart" [style.--progress-color]="setBoqStatusColor('ipc')"
+                            [ngStyle]="{'--percent': project.ipcProgressPercent}"></div>
+                        <div class="custom-progress-chart-label">{{project.ipcProgressPercent}}%</div>
+                    </div>
+                    <div class="progress-title">Billed Progress</div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="project-footer">
+                <button class="view-btn" (click)="viewProjectBoqInfo(project.projectnumber, project)">View
+                    Details</button>
+            </div>
+        </div>
+    </div>
+</div>

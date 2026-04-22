@@ -1,0 +1,565 @@
+// @import 'assets/styles/super-admin-theme';
+// @import 'assets/styles/qs-engineer-theme';
+// @import 'assets/styles/qaqc-engineer-theme';
+// @import 'assets/styles/construction-manager-theme';
+// @import 'assets/styles/project-manager-theme';
+// @import 'assets/styles/qaqc-manager-theme';
+// @import 'assets/styles/user-theme';
+// @import 'assets/styles/project-director-theme';
+// @import 'assets/styles/qs-manager-theme';
+// @import 'assets/styles/resource-planner-theme';
+
+// /* In your styles.css or styles.scss */
+// // @import "@fortawesome/fowntawesome-free/css/all.min.css";
+
+
+
+// body {
+//   font-family: Arial, sans-serif;
+//   background-color: #f4f4f4;
+//   transition: all 0.3s ease;
+//   // opacity:calc(0.5/)
+
+//   &.super-admin-theme {
+//     @include superAdminTheme;
+//   }
+
+//   &.qs-engineer-theme {
+//     @include qsEngineerTheme;
+//   }
+
+//   &.qaqc-engineer-theme {
+//     @include qaqcEngineerTheme;
+//   }
+
+//   &.construction-manager-theme {
+//     @include constructionManagerTheme;
+//   }
+
+//   &.project-manager-theme {
+//     @include projectManagerTheme;
+//   }
+
+//   &.qaqc-manager-theme {
+//     @include qaqcManagerTheme;
+//   }
+//   &.project-director-theme {
+//     @include projectDirectorTheme;
+//   }
+//   &.resource-planner-theme {
+//     @include resourcePlannerTheme;
+//   }
+//   &.qs-manager-theme{
+//     @include qsManagerTheme;
+//   }
+
+//   &.user-theme {
+//     @include userTheme;
+//   }
+// }
+// /* General Card Styles */
+// .card {
+//   border: 1px solid #ddd;
+//   transition: transform 0.3s ease;
+//   height: 100%;
+//   border-radius: 8px;
+//   perspective: 1000px;
+//   cursor: pointer;
+// }
+
+// /* Dashboard card hover effects */
+// .dashboard-card {
+//   position: relative;
+//   overflow: hidden; /* Ensure background effects don't overflow */
+//   transition: transform 0.3s ease, box-shadow 0.3s ease;
+// }
+
+// /* Subtle gradient overlay on hover */
+// .dashboard-card:hover::after {
+//   // opacity: 0.2;
+// }
+
+// /* Gradient overlay for the dashboard card */
+// .dashboard-card::after {
+//   content: '';
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   right: 0;
+//   bottom: 0;
+//   border-radius: 12px;
+//   background: linear-gradient(45deg, #ff9f00, #ff6a00, #ff2a68);
+//   z-index: -1;
+//   opacity: 0;
+//   transition: opacity 0.4s ease;
+// }
+
+// /* Pulse animation on hover */
+// @keyframes pulse {
+//   0% {
+//     transform: scale(1);
+//   }
+//   50% {
+//     transform: scale(1.05);
+//   }
+//   100% {
+//     transform: scale(1);
+//   }
+// }
+
+// .dashboard-card:hover {
+//   // animation: pulse 0.8s ease-in-out infinite;
+// }
+
+// .card-body {
+//   padding: 20px;
+// }
+
+// /* Card Header Layout */
+// .card-head {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+// }
+
+// /* Card Title Styling */
+// .card-title {
+//   font-size: 1.5rem;
+//   color: black;
+// }
+
+// /* Card Text Styling */
+// .card-text {
+//   font-size: 1.2rem;
+//   color: #666;
+// }
+
+// /* Icon Styling */
+// // .card i {
+// //   color: #ffffff;
+// // }
+
+// .card .fa-2x {
+//   margin-right: 15px;
+// }
+
+// /* Requestor Card Styles */
+// .card-head .ms-auto {
+//   text-align: right;
+// }
+
+// /* Card Body Flex Layout */
+// .card-body.d-flex {
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: space-between;
+// }
+
+// .card-body .d-flex {
+//   display: flex;
+//   justify-content: space-between;
+// }
+
+// /* Divider Styling */
+// .card-body .vr {
+//   border-left: 3px solid black;
+// }
+
+// /* Hover Effects: Scale the card */
+// .card:hover {
+//   // transform: scale(1.05);
+// }
+// table tr:hover {
+//   // background-color: gray; /* Light gray background on hover */
+//   cursor: pointer;
+// }
+// .fc .fc-col-header-cell-cushion {
+//   display: inline-block;
+//   padding: 2px 4px;
+//   color: white !important;
+// }
+// // .btn-link{
+// //   color: black !important;
+// // }
+// .btn-close{
+//   color: white !important;
+// }
+// .fw-bold{
+//   font-weight: 200 !important;
+// }
+// .table tbody tr:hover {
+//   background-color: #f1f1f1 !important; /* Light gray background on hover */
+//   cursor: pointer;
+// }
+// .table-responsive{
+//   position: relative;
+//   height: 59vh;
+//   // scrollbar-width: none;
+// }
+
+// th {
+//   position: sticky;
+//   top: 0;
+//   background-color: #ffffff;
+//   // z-index: 2;
+//   border-bottom: 2px solid #dee2e6;
+// }
+//   .th{
+//   position: sticky;
+//   top: 0;
+//   background-color: #ffffff;
+//   // z-index: 2;
+//   border-bottom: 2px solid #dee2e6;
+// }
+
+// .table-scroll {
+//   max-height: 400px;
+//   overflow-y: auto;
+// }
+
+// .table-scroll table {
+//   margin: 0;
+// }
+// .border-none:focus{
+//   border-color: none !important;
+//   box-shadow: none !important;
+// }
+// .pull-right{
+//   margin-left: auto !important;
+// }
+
+// .table-container {
+//   overflow-x: auto;
+//   width: 100%;
+// }
+
+// table {
+//   width: max-content; /* Allows table to be wider than container */
+//   border-collapse: collapse;
+// }
+
+// th {
+//   white-space: nowrap; /* Prevents text wrapping */
+//   padding: 10px;
+//   text-align: left;
+//   // background-color: #b71c1c; /* Adjust color as needed */
+//   // color: white;
+// }
+// thead {
+//   position: sticky;
+//   top: 0; /* Stick to the top of the container */
+//   background-color: white; /* Background color to avoid transparency */
+//   // z-index: 2; /* Ensure the header is on top of the table rows */
+// }
+// .form-select:focus {
+//   border-color: #86b7fe;
+//    box-shadow: none !important;
+// }
+
+// .gTILine.gTIr, .gTILine.gTIc, .gTILine.gTIc, .gTILine.gTIn {
+//     display: none !important;
+// }
+/* ===== CMS MASTER LAYOUT (ADD AT TOP) ===== */
+
+/* ===== CMS MASTER LAYOUT ===== */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  color: #1976d2;
+  /* Blue font */
+
+}
+
+/* ===== CMS LAYOUT ===== */
+.cms-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+// app-sidenav {
+//   width: 250px;
+//   height: 100vh;
+//   position: fixed;
+//   left: 0;
+//   top: 0;
+//   background: #c3d9ed;
+//   box-shadow: 2px 0 0 #c3d9ed; /* blue line shadow */
+//   overflow: hidden;
+//   z-index: 1000;
+// }
+
+/* ===== RIGHT SIDE ===== */
+.cms-right {
+  // margin-left: 250px;
+  width: calc(100% - 250px);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+// app-header {
+//   height: 60px;
+//   flex-shrink: 0;
+//   background: #ffffff;
+//   border-bottom: 3px solid #1976d2;
+//   z-index: 999;
+// }
+
+/* ===== CONTENT SCROLL ONLY HERE ===== */
+.cms-content {
+  flex: 1;
+  overflow-y: auto;
+  // padding: 20px;
+  background: #f8fafc;
+}
+
+:root {
+  --primary-color: #1976d2;
+  --primary-light: #e8f2fc;
+  --header-bg: #0b5fad;
+  --table-border: #d9e6f2;
+  --card-bg: #ffffff;
+  --text-dark: #1b2b3a;
+}
+
+.top-filter-bar {
+  background: var(--primary-light);
+  padding: 14px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--table-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.top-filter-bar label {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.top-filter-bar .form-select {
+  min-width: 240px;
+  border: 1px solid var(--table-border);
+}
+
+.global-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  border: 1px solid var(--table-border);
+  border: 2px solid #cce6fe;
+  padding: 18px;
+}
+
+
+// global table
+.global-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.global-table thead {
+  background: var(--header-bg);
+  color: #fff;
+}
+
+.global-table thead th {
+  padding: 10px;
+  font-weight: 600;
+  border: 1px solid var(--header-bg);
+}
+
+.global-table tbody td {
+  padding: 12px;
+  border: 1px solid var(--table-border);
+  color: var(--text-dark);
+}
+
+.global-table tbody tr:nth-child(even) {
+  background: #f7fbff;
+}
+
+.global-table tbody tr:hover {
+  background: var(--primary-light);
+}
+
+// title
+.section-title {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+// Botton
+.btn-primary-custom {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+}
+
+.btn-primary-custom:hover {
+  opacity: 0.9;
+}
+
+/* 🔷 Top bar layout */
+.project-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f3f8fd;
+  padding: 8px 18px;
+  font-family: "Poppins";
+  border-radius: 4px;
+  border: 2px solid #cce6fe;
+}
+
+/* Title */
+.project-header-bar .title {
+  font-size: 18px;
+  font-weight: 600;
+  color: black;
+}
+
+/* Dropdown section */
+.project-select {
+  display: flex;
+  align-items: center;
+  min-width: 240px;
+  /* instead of fixed width */
+  gap: 10px;
+}
+
+.project-select label {
+  font-weight: 600;
+  color: #333;
+}
+
+/* 🔷 Common card style */
+.global-card {
+  background: #F2F7FB;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 🔷 Common table style (future la ella table kum use aagum) */
+.global-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.global-table th {
+  background: #0562B8;
+  color: #fff;
+  padding: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.global-table td {
+  padding: 10px;
+  border: 1px solid #e0e0e0;
+  font-size: 13px;
+}
+
+/* Card header actions (buttons right side) */
+.card-header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* ===== Common Button Style ===== */
+.app-btn {
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+  min-width: 110px;
+}
+
+/* Success (Green) */
+.app-btn.success {
+  background: #0562B8;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.app-btn.success:hover {
+  background: #0562B8;
+}
+
+/* Secondary (Grey) */
+.app-btn.secondary {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.app-btn.secondary:hover {
+  background-color: #5a6268;
+}
+
+/* Button group spacing */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.app-btn i {
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+.project-select .form-select {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Dropdown options */
+.project-select .form-select option {
+  font-family: 'Poppins', sans-serif;
+}
+
+.pagination-wrapper {
+  position: relative;
+  margin-top: 20px;
+  min-height: 60px;
+}
+
+.page-size {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.paginator-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.page-info {
+  font-weight: 600;
+}

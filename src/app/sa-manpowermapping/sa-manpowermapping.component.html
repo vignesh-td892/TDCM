@@ -1,0 +1,242 @@
+<div class="container mt-5">
+  <div>
+    <h5 class="fw-bold">Manpower Details</h5>
+  </div>
+
+  <!-- Dropdowns for Project and Assignment Type -->
+  <div class="row justify-content-start">
+    <!-- Project Dropdown -->
+    <div class="col-md-4 mb-3">
+      <div class="d-flex ">
+        <label for="projectSelect" class="mt-2">Project :</label>
+        <select id="projectSelect" class="form-select ms-3 w-75" [(ngModel)]="selectedProjectId"
+          (change)="onProjectChange(selectedProjectId)">
+          <option value="undefined" selected>Select Project</option>
+          <option *ngFor="let project of projects" [value]="project.projectNumber">{{ project.projectName }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Assignment Type Dropdown -->
+    <div class="col-md-4 mb-3">
+      <div class="d-flex align-items-center">
+        <label for="assignmentType" class="mr-2">Assignment Type</label>
+        <select id="assignmentType" class="form-select w-50 ms-4" [(ngModel)]="assignmentType"
+          (change)="onRoleChange(assignmentType)">
+          <option value="undefined" selected>Select Type</option>
+          <!-- <option value="">All</option> -->
+          <option value="role">Role</option>
+          <option value="workforce">Workforce</option>
+        </select>
+      </div>
+    </div>
+     <div class="col-md-4 d-flex pos-abs">
+            <!-- <label for="siteEngineerId" class="form-label fw-bold">Site Engineer:</label> -->
+            <label for="siteEngineerId" class=" txt w-50">Construction Manager:</label>
+            <div class="input-group">
+                <input type="hidden" [(ngModel)]="employeeId" />
+           
+                <select class="form-select ms-1 form-wd" [(ngModel)]="employeeName" (change)="selectEmp(employeeName)">
+                    <option value="undefined" selected>Select</option>
+
+                    <!-- <option value="">All</optione> -->
+                    <option *ngFor="let emp of filteredEmpList" [ngValue]="emp.constructionID">
+                        {{ emp.constructionManagerName }}
+                    </option>
+                </select>
+            </div>
+        </div>
+
+    <!-- Search Input -->
+    <div class="col-md-4 mb-2 pull-right search-div">
+      <!-- <div class="d-flex align-items-center">
+        <input type="text" class="form-control w-75 search" placeholder="Search ..." [(ngModel)]="searchQuery"
+          (keyup)="filterActivities()">
+      </div> -->
+    </div>
+  </div>
+
+  <ul class="nav nav-tabs" style="border-bottom:unset">
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'unassign'" (click)="switchTab('unassign')">Unassigned ( {{ unassignedCount }} )</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'assign'" (click)="switchTab('assign')">Assigned ( {{ assignedCount }} )</a>
+    </li>
+
+  </ul>
+
+
+
+
+  <!-- Tabs for Assign and Unassign -->
+  <div class="mt-3">
+
+
+    <!-- Table for the selected Tab (Assign/Unassign) -->
+    <div *ngIf="activeTab === 'assign'">
+      <div class="d-flex justify-content-between">
+      <!-- <h6><strong>Assigned Employees:</strong> {{ assignedCount }}</h6> -->
+      <button class="btn btn-primary mar-lft mb-2" (click)="unassignEmployees()">Unassign</button>
+      <div class="d-flex align-items-center">
+         <div class="input-group me-2">
+              <!-- Select dropdown using form-select class -->
+              <select class="form-select mt-3" class="form-select" [(ngModel)]="Category" (change)="selectCategory()">
+                <option value="undefined" disabled selected >Select Category</option>
+  
+  
+                <!-- Dynamically generated employee options -->
+                <option *ngFor="let emp of filteredCategory" [ngValue]="emp">
+                  {{ emp | uppercase }}
+                </option>
+              </select>
+  
+            </div>
+        <input type="text" class="form-control  search" placeholder="Search ..." [(ngModel)]="searchQuery"
+          (keyup)="filterActivities()">
+      </div>
+    </div>
+      <div class="table-responsive" style="max-height: 300px !important;overflow-y: auto;">
+        <table class="table table-hover mt-2">
+          <thead class="table-dark">
+            <tr>
+              <th *ngIf="showCheckbox"><input type="checkbox" [(ngModel)]="selectAllAssigned"  (change)="toggleSelectAll('assign')"></th>
+              <th *ngFor="let header of assignHeader" class="text-left custom-header" (click)="sortTable(header)">
+                {{ header }}
+                <span *ngIf="sortColumn === header">
+                  <i [ngClass]="{
+                    'bi bi-caret-up-fill': sortOrder === 'asc',
+                    'bi bi-caret-down-fill': sortOrder === 'desc'
+                  }"></i>
+                </span>
+                <input
+                type="text"
+                class="form-control form-control-sm mt-1"
+                [(ngModel)]="filters[header]"
+                (input)="applyFilter()"
+                (focus)="isFiltering = true"
+                (blur)="isFiltering = false"
+                placeholder="Filter">
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let asset of displayedAssets" class="text-left">
+              <td *ngIf="showCheckbox"><input type="checkbox" [(ngModel)]="asset.selected" (change)="checkSelection('assign')"></td>
+              <td>{{ asset.empid }}</td>
+              <td>{{ asset.employeeName }}</td>
+              <td>{{ asset.contractPosition }}</td>
+              <td>{{ asset.position }}</td>
+              <td>{{ asset.department }}</td>
+              <td>{{asset.job}}</td>
+              <td>{{asset.category}}</td>
+              <td>{{asset.type}}</td>
+              <td>{{ asset.reportingManager }}</td>
+            </tr>
+            <tr *ngIf="displayedAssets.length === 0">
+              <td class="text-center" colspan="10">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div *ngIf="activeTab === 'unassign'">
+      <div class="d-flex justify-content-between">
+      <!-- <h6><strong>Unassigned Employees:</strong> {{ unassignedCount }}</h6> -->
+      <button 
+  class="btn btn-danger mar-lft mb-2" 
+  (click)="assignEmployees()" 
+  [disabled]="!isAnyEmployeeSelected || (assignmentType === 'workforce' && (!employeeName || employeeName === 'undefined'))">
+  Assign
+</button>
+
+
+
+
+      <div class="d-flex align-items-center">
+        <div class="input-group me-2">
+              <!-- Select dropdown using form-select class -->
+              <select class="form-select mt-3 me" class="form-select" [(ngModel)]="Category" (change)="selectCategory()">
+                <option value="undefined" disabled selected >Select Category</option>
+  
+                <option [ngValue]="''">All</option>
+                <!-- Dynamically generated employee options -->
+                <option *ngFor="let emp of filteredCategory" [ngValue]="emp">
+                  {{ emp | uppercase }}
+                </option>
+              </select>
+  
+            </div>
+        <input type="text" class="form-control search" placeholder="Search ..." [(ngModel)]="searchQuery"
+          (keyup)="filterActivities()">
+      </div>
+    </div>
+      <div class="table-responsive" style="max-height: 300px !important;overflow-y: auto;">
+        <table class="table table-hover mt-2">
+          <thead class="table-dark">
+            <tr>
+              <th *ngIf="showCheckbox"><input type="checkbox" [(ngModel)]="selectAllUnassigned" (change)="toggleSelectAll('unassign')"></th>
+              <th *ngFor="let header of unassignHeader" class="text-left custom-header" (click)="sortTable(header)">
+                {{ header }}
+                <span *ngIf="sortColumn === header">
+                  <i [ngClass]="{
+                    'bi bi-caret-up-fill': sortOrder === 'asc',
+                    'bi bi-caret-down-fill': sortOrder === 'desc'
+                  }"></i>
+                </span>
+                <input
+                type="text"
+                class="form-control mt-1"
+                [(ngModel)]="filters[header]"
+                (input)="applyFilter()"
+                (focus)="isFiltering = true"
+                (blur)="isFiltering = false"
+                placeholder="Filter">
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let asset of displayedAssets" class="text-left">
+              <td *ngIf="showCheckbox"><input type="checkbox" [(ngModel)]="asset.selected" (change)="checkSelection('unassign')"></td>
+              <td>{{ asset.empid }}</td>
+              <td>{{ asset.employeeName }}</td>
+              <td>{{ asset.position }}</td>
+              <td>{{ asset.position }}</td>
+              <td>{{ asset.department }}</td>
+              <td>{{asset.job}}</td>
+              <td>{{asset.category}}</td>
+              <td>{{asset.type}}</td>
+              <!-- <td>{{ asset.reportingManager }}</td> -->
+            </tr>
+            <tr *ngIf="displayedAssets.length === 0">
+              <td class="text-center" colspan="10">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div class="d-flex justify-content-start align-items-center" *ngIf="displayedAssets.length > 0">
+    <div class="d-flex align-items-center">
+      <label for="pageSize" class="mt-2 mb-0">Show</label>
+      <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize" (change)="updatePageSize(pageSize)">
+        <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+      </select>
+    </div>
+
+    <div class="ms-2 d-flex align-items-center">
+      <button class="btn btn-outline-secondary" (click)="prevPage()"
+        [disabled]="(activeTab === 'assign' ? currentPageAssigned : currentPageUnassigned) === 1">Previous</button>
+      <span class="mx-2">Page {{ activeTab === 'assign' ? currentPageAssigned : currentPageUnassigned }} of {{ activeTab
+        === 'assign' ? totalPagesAssigned() : totalPagesUnassigned() }}</span>
+      <button class="btn btn-outline-secondary" (click)="nextPage()"
+        [disabled]="(activeTab === 'assign' ? currentPageAssigned : currentPageUnassigned) === (activeTab === 'assign' ? totalPagesAssigned() : totalPagesUnassigned())">Next</button>
+    </div>
+  </div>
+
+
+</div>
+

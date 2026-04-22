@@ -1,0 +1,93 @@
+<!-- <div class="d-flex justify-content-start align-items-center mb-3 mt-5 gap-3">
+  <h5>Billing Period:</h5>
+  <input type="text" class="form-control w-auto" [(ngModel)]="billingPeriod" placeholder="Enter Billing Period" />
+</div> -->
+
+<div class="mt-5">
+  <div class="d-flex justify-content-between">
+    <h5 class="fw-bold mb-0">WCC Invoice</h5>
+    <button class="btn btn-success" [disabled]="!(ipaInvoiceInfo.clientName && ipaInvoiceInfo.billingPeriod && ipaInvoiceInfo.bpaNoData)" (click)="generateInvoice()">Generate Invoice</button>
+  </div>
+  <!-- IPA Info Section -->
+  <div class="info-table mt-3">
+    <table class="table table-bordered align-middle text-center">
+      <tbody>
+        <tr>
+          <td class="label-cell">Name of the Vendor</td>
+          <td><input type="text" [(ngModel)]="ipaInvoiceInfo.clientName" class="form-control input-box" /></td>
+          <td class="label-cell">WCC NO</td>
+          <td><input type="text" [(ngModel)]="ipaToWcc" class="form-control input-box" /></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Name of the Project</td>
+          <td><input type="text" [(ngModel)]="ipaInvoiceInfo.projectName" class="form-control input-box" /></td>
+          <td class="label-cell">WCC Date</td>
+          <td><input type="date" [(ngModel)]="ipaInvoiceInfo.ipaDate" class="form-control input-box" /></td>
+        </tr>
+        <tr>
+          <td class="label-cell">Billing Period:</td>
+          <td><input type="text" [(ngModel)]="ipaInvoiceInfo.billingPeriod" class="form-control input-box" /></td>
+           <td class="label-cell">BPA No & Date:</td>
+          <td><input type="text" [(ngModel)]="ipaInvoiceInfo.bpaNoData" class="form-control input-box" /></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- {{ipaInvoiceInfo | json}} -->
+  <!-- Main Table -->
+  <div class="table-responsive mt-3">
+    <table class="table table-bordered text-center align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>S.No</th>
+          <th>Description</th>
+          <th>Contract Value</th>
+          <th>Cumulative</th>
+          <th>Previous</th>
+          <th>Current</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Work Items -->
+        <tr *ngFor="let row of tableData">
+          <td>{{ row.sNo }}</td>
+          <td>{{ row.description }}</td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.contractValue" class="form-control text-end input-box" />
+          </td>
+          <td class="text-end">{{ row.previous + row.current }}</td>
+          <td><input  type="number" [min]="0" [(ngModel)]="row.previous" class="form-control text-end input-box" /></td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.current" class="form-control text-end input-box" /></td>
+        </tr>
+
+        <!-- Subtotal -->
+        <tr class="fw-bold">
+          <td colspan="2">Sub Total</td>
+          <td class="text-end">{{ subTotalAmount | number: '1.2-2' }}</td>
+          <td class="text-end">{{ subTotalPrevious + subTotalCurrent | number: '1.2-2' }}</td>
+          <td class="text-end">{{ subTotalPrevious | number: '1.2-2' }}</td>
+          <td class="text-end">{{ subTotalCurrent | number: '1.2-2' }}</td>
+        </tr>
+
+        <!-- Deductions -->
+        <tr *ngFor="let row of deductions">
+          <td>{{ row.sNo }}</td>
+          <td>{{ row.description }}</td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.contractValue" class="form-control text-end input-box" />
+          </td>
+          <td class="text-end">{{ row.previous + row.current }}</td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.previous" class="form-control text-end input-box" /></td>
+          <td><input type="number" [min]="0" [(ngModel)]="row.current" class="form-control text-end input-box" /></td>
+        </tr>
+
+        <!-- Net Payable -->
+        <tr class="fw-bold table-success">
+          <td colspan="2">Net Payable</td>
+          <td class="text-end">{{ netTotalPayable | number: '1.2-2' }}</td>
+          <td class="text-end">{{ netPayableCummulative | number: '1.2-2' }}</td>
+          <td class="text-end">{{ netPayablePrevious | number: '1.2-2' }}</td>
+          <td class="text-end">{{ netPayableCurrent | number: '1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

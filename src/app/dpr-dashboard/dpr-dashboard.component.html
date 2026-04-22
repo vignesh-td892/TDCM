@@ -1,0 +1,62 @@
+
+  <div class="" id="chart">
+    <div class="card  p-3 ">
+      <div class="row align-items-center">
+        <!-- Left: DPR title -->
+        <div class="col-md-6">
+          <h6 class="">Assigned Activity Status</h6>
+        </div>
+
+        <!-- Right: Dropdown aligned to the far right -->
+        <!-- <div class="col-md-6 text-end">
+          <div class="form-group mb-0">
+            <label for="siteEngineer" class="d-none">Select Site Engineer</label>
+            <select id="siteEngineer" class="form-select" [(ngModel)]="selectedEngineerId" (change)="onEngineerChange()">
+              <option value="0">All Engineers</option>
+              <option *ngFor="let engineer of siteEngineers" [value]="engineer.id">
+                {{ engineer.name }}
+              </option>
+            </select>
+          </div>
+        </div> -->
+
+
+        <div class="col-md-6 text-end">
+          <div class="form-group mb-0">
+            <label for="siteEngineer" class="d-none">Select Site Engineer</label>
+            <select id="siteEngineer" class="form-select" [(ngModel)]="selectedEngineerId" (change)="onEngineerChange(selectedEngineerId)">
+              <option value="{{personNumberTdc}}">All Engineers</option>
+              <option *ngFor="let engineer of this.empList" [value]="engineer.siteengineerID">
+                {{ engineer.siteEngineerName }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- Center: Chart -->
+      <div class="row mt-4">
+        <div class="col-md-12 d-flex justify-content-center">
+          <apx-chart
+            class="chart-container"
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [title]="chartOptions.title"
+            [labels]="chartLabels"
+            [dataLabels]="chartOptions.dataLabels"
+            [plotOptions]="chartOptions.plotOptions"
+            [fill]="chartOptions.fill"
+            [legend]="legend"
+            [labels]="chartOptions.labels"
+            >
+          </apx-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+

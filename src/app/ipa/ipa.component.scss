@@ -1,0 +1,32 @@
+.table-responsive {
+    height: 75vh !important;
+}
+
+.table-responsive table {
+    font-size: 12px;
+}
+
+.table-bordered {
+    max-height: 50vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.thead-fixed th,
+.tfoot-fixed td {
+    position: sticky;
+    z-index: 2;
+}
+
+.thead-fixed th {
+    top: 0;
+}
+
+
+.tfoot-fixed td {
+    border-top: 2px solid #dee2e6 !important;
+    bottom: 0;
+    z-index: 1;
+}
+
+

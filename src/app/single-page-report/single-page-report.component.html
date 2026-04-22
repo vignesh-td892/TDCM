@@ -1,0 +1,1085 @@
+<div class="container mt-5">
+  <div class="report-wrapper">
+
+    <!-- DOWNLOAD BUTTON -->
+    <button class="download-btn mb-3" (click)="exportToPDF()">
+      Download PDF
+    </button>
+
+    <!-- REPORT CONTENT -->
+    <div #reportContent class="report-container position-relative">
+<div id="headerSection">
+      <div class="watermark">
+        <img src="assets/images/TDC%20logo.png" alt="Watermark Logo">
+      </div>
+
+      <!-- HEADER -->
+      <div class="report-header d-flex justify-content-between align-items-center mb-4">
+        <div class="logo-section">
+          <img src="assets/images/TDC%20logo.png" alt="Company Logo">
+        </div>
+
+        <div class="title-section text-center">
+          <h1>PROJECT SUMMARY REPORT</h1>
+          <p>
+            <strong>TD-Construction Management</strong><br>
+            <!-- {{ projectDetails.projectName }} -->
+          </p>
+        </div>
+      </div>
+
+      <!-- PROJECT DETAILS -->
+      <!-- <div class="project-info mb-4 row g-2">
+        <div class="col-md-3"><strong>Project Name:</strong> {{ projectDetails.projectName }}</div>
+        <div class="col-md-3"><strong>Project ID:</strong> {{ projectDetails.projectNumber }}</div>
+        <div class="col-md-3"><strong>Client:</strong> {{ proj.clientName }}</div>
+        <div class="col-md-3"><strong>Start Date:</strong> {{ projectDetails.startDate }}</div>
+        <div class="col-md-3"><strong>End Date:</strong> {{ projectDetails.endDate }}</div>
+        <div class="col-md-3"><strong>Contract Value:</strong> {{ projectDetails.projectValue }}</div>
+        <div class="col-md-3"><strong>Revised Contract Value:</strong> {{ projectDetails.ContractValue }}</div>
+        <div class="col-md-3"><strong>Claimed Value:</strong> {{ projectDetails.claimedValue }}</div>
+      </div> -->
+      <!-- Top Normal Info -->
+      <div class="top-info">
+        <div><strong>Project Name:</strong> <strong style="color: #1f3c88;"> {{ projectDetails.projectName }}</strong></div>
+        <div><strong>Project ID:</strong><strong style="color: #1f3c88;"> {{ projectDetails.projectNumber }}</strong></div>
+        <div><strong>Client:</strong> <strong style="color: #1f3c88;"> {{ proj.clientName }}</strong></div>
+                <div><strong>Report Date:</strong> <strong style="color: #1f3c88;"> {{reportDate }}</strong></div>
+      </div>
+
+      <!-- Card Section -->
+      <div class="card-section">
+
+        <div class="info-card split-card">
+          <div class="top-half">
+            <div class="card-title">Start Date</div>
+          </div>
+          <div class="bottom-half">
+            <div class="card-value">{{ projectDetails.startDate }}</div>
+          </div>
+        </div>
+
+        <div class="info-card split-card">
+          <div class="top-half">
+            <div class="card-title">End Date</div>
+          </div>
+          <div class="bottom-half">
+            <div class="card-value">{{ projectDetails.endDate }}</div>
+          </div>
+        </div>
+
+        <div class="info-card split-card">
+          <div class="top-half">
+            <div class="card-title">Contract Value</div>
+          </div>
+          <div class="bottom-half">
+            <div class="card-value">{{ projectDetails.projectValue }}</div>
+          </div>
+        </div>
+
+        <div class="info-card split-card">
+          <div class="top-half">
+            <div class="card-title">Revised Contract</div>
+          </div>
+          <div class="bottom-half">
+            <div class="card-value">{{ projectDetails.ContractValue }}</div>
+          </div>
+        </div>
+
+        <div class="info-card split-card">
+          <div class="top-half">
+            <div class="card-title">Claimed Value</div>
+          </div>
+          <div class="bottom-half">
+            <div class="card-value">{{ projectDetails.claimedValue }}</div>
+          </div>
+        </div>
+
+       <div class="info-card split-card">
+  <div class="top-half">
+    <div class="card-title">Delay / Ahead</div>
+  </div>
+
+  <div class="bottom-half">
+   <!-- <div class="card-value"
+   [ngStyle]="{
+    'color': (delaydetails ?? 0) > 0 ? 'red' : 'green',
+    'font-weight': 'bold',
+    'font-size': '12px'
+  }">
+  {{delaydetails}}
+</div> -->
+<div class="card-value"
+  *ngIf="delaydetails !== null && delaydetails !== undefined"
+  [ngStyle]="{
+    'color': delaydetails > 0 ? 'red' : 'green',
+    'font-weight': 'bold',
+    'font-size': '12px'
+  }">
+  {{ delaydetails }}
+</div>
+  </div>
+</div>
+        <div class="info-card split-card">
+          <div class="top-half">
+            <div class="card-title">Variance %</div>
+          </div>
+          <div class="bottom-half">
+            <div class="card-value" [ngClass]="{
+           'text-negative': count?.variancePercent < 0,
+           'text-positive': count?.variancePercent >= 0
+         }">
+              {{ count?.variancePercent | number:'1.0-2' }}%
+            </div>
+          </div>
+        </div>
+
+
+        <div class="info-card split-card">
+          <div class="top-half">
+            <div class="card-title">SPI Cost</div>
+          </div>
+          <div class="bottom-half">
+            <div class="card-value" [ngClass]="{
+           'text-negative': count?.spi < 1,
+           'text-positive': count?.spi >= 1
+         }">
+              {{ count?.spi | number:'1.2-3' }}
+            </div>
+          </div>
+
+        </div>
+        <div class="info-card split-card">
+          <div class="top-half">
+            <div class="card-title">SPI Quantity</div>
+          </div>
+          <div class="bottom-half">
+            <div class="card-value" [ngClass]="{
+           'text-negative': count?.spI_Qty < 1,
+           'text-positive': count?.spI_Qty >= 1
+         }">
+              {{ count?.spI_Qty | number:'1.2-3' }}
+            </div>
+          </div>
+        </div>
+           <!-- <div class="info-card split-card">
+          <div class="top-half">
+            <div class="card-title">Outstanding</div>
+          </div>
+          <div class="bottom-half">
+            <div class="card-value">
+              {{ count?.balanceAmountIpc | number:'1.2-3' }}
+            </div>
+          </div>
+        </div> -->
+        
+        <!-- <br> -->
+        <!-- Variance -->
+        <!-- <div class="info-card"
+     [ngClass]="{
+       'negative-card': count?.variancePercent < 0,
+       'positive-card': count?.variancePercent >= 0
+     }">
+
+  <div class="card-title">Variance %</div>
+  <div class="card-value">
+    {{ count?.variancePercent | number:'1.0-2' }}%
+  </div>
+</div> -->
+
+
+        <!-- SPI -->
+        <!-- <div class="info-card"
+     [ngClass]="{
+       'negative-card': count?.spi < 0,
+       'positive-card': count?.spi >= 0
+     }">
+
+  <div class="card-title">SPI</div>
+  <div class="card-value">
+    {{ count?.spi | number:'1.2-3' }}
+  </div>
+</div> -->
+
+
+        <!-- CPI -->
+        <!-- <div class="info-card"
+     [ngClass]="{
+       'negative-card': count?.cpi < 0,
+       'positive-card': count?.cpi >= 0
+     }">
+
+  <div class="card-title">CPI</div>
+  <div class="card-value">
+    {{ count?.cpi | number:'1.2-3' }}
+  </div>
+</div> -->
+      </div>
+      <br>
+      <!-- CHART GRID -->
+      <!-- <div class="charts-grid row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4" id="dashboardSection">
+
+     
+        <div class="col chart-box" *ngFor="let chart of [
+            { title:'Overall Progress', data:progressChart },
+            { title:'Activity Overview', data:activityChart },
+            { title:'MIR Summary', data:mirChart },
+            { title:'FIR Summary', data:firChart },
+            { title:'IPC Summary', data:ipcChart },
+            { title:'NCR Summary', data:ncrChart },
+            { title:'Project Employees', data:manpowerChart },
+{title:'Payment And Outstanding', data:GetClientAmountReceived},
+            
+            { title:'Planed & Earned Quantity', data:planEarnChart },
+            { title:'Delay Quantity', data:delayQuantity },
+{title:'SPI Quantity', data:spiQuantity },
+{title:'Earn Value And SV Quantity', data:earnvalueandsvnqty},
+{title:'BOQ Schedule', data:boqChart }]">
+
+          <h3>{{ chart.title }}</h3>
+
+        
+          <div *ngIf="chart.data?.series?.length; else noChartData">
+
+          
+            <div [ngClass]="chart.title === 'BOQ Schedule' ? 'boq-scroll' : ''">
+
+            
+              <apx-chart
+  [series]="chart.data.series"
+  [chart]="chart.data.chart"
+  [xaxis]="chart.data.xaxis"
+  [labels]="chart.data.labels"
+  [legend]="chart.data.legend"
+  [plotOptions]="chart.data.plotOptions"
+  [dataLabels]="chart.data.dataLabels"
+  [stroke]="chart.data.stroke"
+  [markers]="chart.data.markers"
+  [colors]="chart.data.colors"
+  [grid]="chart.data.grid"
+  [noData]="chart.data.noData">
+</apx-chart>
+
+            </div>
+
+          </div>
+
+          <ng-template #noChartData>
+            <div class="no-data-msg">No Data Available</div>
+          </ng-template>
+        </div>
+
+      
+      </div> -->
+
+<!-- CHART GRID -->
+
+<!-- <div id="dashboardSection">
+
+
+<h5 class="section-title">Project Insides</h5>
+
+<div class="charts-grid row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+<div class="col chart-box"
+*ngFor="let chart of [
+{ title:'Overall Progress', data:progressChart },
+{ title:'Activity Overview', data:activityChart },
+{ title:'MIR Summary', data:mirChart },
+{ title:'FIR Summary', data:firChart },
+{ title:'IPC Summary', data:ipcChart },
+{ title:'NCR Summary', data:ncrChart },
+{ title:'Project Employees', data:manpowerChart },
+{ title:'Payment And Outstanding', data:GetClientAmountReceived }
+]">
+
+<h3>{{ chart.title }}</h3>
+
+<div *ngIf="chart.data?.series?.length">
+
+<apx-chart
+[series]="chart.data.series"
+[chart]="chart.data.chart"
+[xaxis]="chart.data.xaxis"
+[labels]="chart.data.labels"
+[legend]="chart.data.legend"
+[plotOptions]="chart.data.plotOptions"
+[dataLabels]="chart.data.dataLabels"
+[stroke]="chart.data.stroke"
+[markers]="chart.data.markers"
+[colors]="chart.data.colors"
+[grid]="chart.data.grid"
+[noData]="chart.data.noData">
+</apx-chart>
+
+</div>
+
+</div>
+
+</div>
+
+ <br><br><br>
+
+
+<h5 class="section-title">Performance Analysis </h5>
+
+<div class="charts-grid row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+<div class="col chart-box"
+*ngFor="let chart of [
+{ title:'Planed & Earned Quantity', data:planEarnChart },
+{ title:'Delay Quantity', data:delayQuantity },
+{ title:'SPI Quantity', data:spiQuantity },
+{ title:'Earn Value And SV Quantity', data:earnvalueandsvnqty },
+{ title:'BOQ Schedule', data:boqChart }
+]">
+
+<h3>{{ chart.title }}</h3>
+
+<div *ngIf="chart.data?.series?.length">
+
+<apx-chart
+[series]="chart.data.series"
+[chart]="chart.data.chart"
+[xaxis]="chart.data.xaxis"
+[labels]="chart.data.labels"
+[legend]="chart.data.legend"
+[plotOptions]="chart.data.plotOptions"
+[dataLabels]="chart.data.dataLabels"
+[stroke]="chart.data.stroke"
+[markers]="chart.data.markers"
+[colors]="chart.data.colors"
+[grid]="chart.data.grid"
+[noData]="chart.data.noData">
+</apx-chart>
+
+</div>
+
+</div>
+
+</div>
+
+</div> -->
+
+
+
+<!-- ================= DASHBOARD SECTION ================= -->
+<div id="dashboardSection">
+
+  <!-- ================= PROJECT INSIGHTS ================= -->
+  <h5 class="section-title">Project Insights</h5>
+
+  <div class="charts-grid">
+
+    <!-- Chart 1 -->
+    <div class="chart-box">
+      <h3>Progress Curve - Cost</h3>
+      <div *ngIf="progressChart?.series?.length; else noData1">
+        <apx-chart
+          [series]="progressChart.series"
+          [chart]="progressChart.chart"
+          [xaxis]="progressChart.xaxis"
+          [yaxis]="progressChart.yaxis"
+          [labels]="progressChart.labels"
+          [legend]="progressChart.legend"
+          [plotOptions]="progressChart.plotOptions"
+          [dataLabels]="progressChart.dataLabels"
+          [stroke]="progressChart.stroke"
+          [markers]="progressChart.markers"
+          [colors]="progressChart.colors"
+          [grid]="progressChart.grid">
+        </apx-chart>
+      </div>
+      <ng-template #noData1>
+        <div class="no-data-msg">No Data Available</div>
+      </ng-template>
+    </div>
+
+    <!-- Chart 2 -->
+    <div class="chart-box">
+      <h3>Activity Overview</h3>
+      <div *ngIf="activityChart?.series?.length; else noData2">
+        <apx-chart
+          [series]="activityChart.series"
+          [chart]="activityChart.chart"
+          [xaxis]="activityChart.xaxis"
+          [labels]="activityChart.labels"
+          [legend]="activityChart.legend"
+          [plotOptions]="activityChart.plotOptions"
+          [dataLabels]="activityChart.dataLabels"
+          [colors]="activityChart.colors">
+        </apx-chart>
+      </div>
+      <ng-template #noData2>
+        <div class="no-data-msg">No Data Available</div>
+      </ng-template>
+    </div>
+
+    <!-- Chart 3 -->
+    <div class="chart-box">
+      <h3>MIR Summary</h3>
+      <div *ngIf="mirChart?.series?.length; else noData3">
+        <apx-chart
+          [series]="mirChart.series"
+          [chart]="mirChart.chart"
+          [labels]="mirChart.labels"
+          [legend]="mirChart.legend"
+          [colors]="mirChart.colors">
+        </apx-chart>
+      </div>
+      <ng-template #noData3>
+        <div class="no-data-msg">No Data Available</div>
+      </ng-template>
+    </div>
+
+    <!-- Chart 4 -->
+    <div class="chart-box">
+      <h3>FIR Summary</h3>
+      <div *ngIf="firChart?.series?.length; else noData4">
+        <apx-chart
+          [series]="firChart.series"
+          [chart]="firChart.chart"
+          [labels]="firChart.labels"
+          [legend]="firChart.legend"
+          [colors]="firChart.colors">
+        </apx-chart>
+      </div>
+      <ng-template #noData4>
+        <div class="no-data-msg">No Data Available</div>
+      </ng-template>
+    </div>
+
+    <!-- Chart 5 -->
+    <div class="chart-box">
+      <h3>IPC Summary</h3>
+      <div *ngIf="ipcChart?.series?.length; else noData5">
+        <apx-chart
+          [series]="ipcChart.series"
+          [chart]="ipcChart.chart"
+          [labels]="ipcChart.labels"
+          [legend]="ipcChart.legend"
+          [colors]="ipcChart.colors">
+        </apx-chart>
+      </div>
+      <ng-template #noData5>
+        <div class="no-data-msg">No Data Available</div>
+      </ng-template>
+    </div>
+
+    <!-- Chart 6 -->
+    <div class="chart-box">
+      <h3>NCR Summary</h3>
+      <div *ngIf="ncrChart?.series?.length; else noData6">
+        <apx-chart
+          [series]="ncrChart.series"
+          [chart]="ncrChart.chart"
+          [labels]="ncrChart.labels"
+          [legend]="ncrChart.legend"
+          [colors]="ncrChart.colors">
+        </apx-chart>
+      </div>
+      <ng-template #noData6>
+        <div class="no-data-msg">No Data Available</div>
+      </ng-template>
+    </div>
+
+    <!-- Chart 7 -->
+    <div class="chart-box">
+      <h3>Project Employees</h3>
+      <div *ngIf="manpowerChart?.series?.length; else noData7">
+        <apx-chart
+          [series]="manpowerChart.series"
+          [chart]="manpowerChart.chart"
+          [labels]="manpowerChart.labels"
+          [legend]="manpowerChart.legend"
+          [colors]="manpowerChart.colors">
+        </apx-chart>
+      </div>
+      <ng-template #noData7>
+        <div class="no-data-msg">No Data Available</div>
+      </ng-template>
+    </div>
+
+    <!-- Chart 8 -->
+    <div class="chart-box">
+      <h3>Payment And Outstanding</h3>
+      <div *ngIf="GetClientAmountReceived?.series?.length; else noData8">
+        <apx-chart
+          [series]="GetClientAmountReceived.series"
+          [chart]="GetClientAmountReceived.chart"
+          [xaxis]="GetClientAmountReceived.xaxis"
+          [yaxis]="GetClientAmountReceived.yaxis"
+          [legend]="GetClientAmountReceived.legend"
+          [colors]="GetClientAmountReceived.colors">
+        </apx-chart>
+      </div>
+      <ng-template #noData8>
+        <div class="no-data-msg">No Data Available</div>
+      </ng-template>
+    </div>
+
+  </div>
+
+  <br><br>
+
+  <!-- ================= PERFORMANCE ANALYSIS ================= -->
+  <h5 class="section-title">Performance Analysis</h5>
+
+  <div class="charts-grid">
+
+    <div class="chart-box">
+      <h3>S curve (PV & EV)</h3>
+      <div *ngIf="planEarnChart?.series?.length">
+        <apx-chart
+          [series]="planEarnChart.series"
+          [chart]="planEarnChart.chart"
+          [xaxis]="planEarnChart.xaxis"
+          [yaxis]="planEarnChart.yaxis"
+          [legend]="planEarnChart.legend">
+        </apx-chart>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <h3>Delay / Recovery Trend</h3>
+      <div *ngIf="delayQuantity?.series?.length">
+        <apx-chart
+          [series]="delayQuantity.series"
+          [chart]="delayQuantity.chart"
+          [xaxis]="delayQuantity.xaxis"
+          [yaxis]="delayQuantity.yaxis">
+        </apx-chart>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <h3>SPI Trend</h3>
+      <div *ngIf="spiQuantity?.series?.length">
+        <apx-chart
+          [series]="spiQuantity.series"
+          [chart]="spiQuantity.chart"
+          [xaxis]="spiQuantity.xaxis"
+          [yaxis]="spiQuantity.yaxis">
+        </apx-chart>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <h3>Earn Value And Planned Quantity</h3>
+      <div *ngIf="earnvalueandsvnqty?.series?.length">
+        <apx-chart
+          [series]="earnvalueandsvnqty.series"
+          [chart]="earnvalueandsvnqty.chart"
+          [xaxis]="earnvalueandsvnqty.xaxis"
+          [yaxis]="earnvalueandsvnqty.yaxis">
+        </apx-chart>
+      </div>
+    </div>
+
+    <div class="boq-chart-box">
+      <h3>Monthly PV vs EV</h3>
+      <div *ngIf="boqChart?.series?.length">
+        <apx-chart
+          [series]="boqChart.series"
+          [chart]="boqChart.chart"
+          [xaxis]="boqChart.xaxis"
+          [yaxis]="boqChart.yaxis">
+        </apx-chart>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+    </div>
+
+      <!-- <div class="chart-box mt-4">
+          <h3>DPR Summary</h3>
+
+       
+
+          <table class="table table-bordered table-striped table-sm text-center mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>S.No</th>
+                  <th>Engineer Name</th>
+                  <th>Total</th>
+                  <th>On Time</th>
+                  <th>Delayed</th>
+                  <th>Pending</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let row of dprTableData; let i = index">
+              <td>{{ i + 1 }}</td>
+                  <td>{{ row.engineerName }}</td>
+                  <td>{{ row.engineerTotalPosted }}</td>
+                  <td class="text-success fw-bold">{{ row.onTimePostedDPR }}</td>
+                  <td class="text-warning fw-bold">{{ row.delayedPostedDPR }}</td>
+                  <td class="text-danger fw-bold">{{ row.pendingDPR }}</td>
+              </tr>
+            </tbody>
+          </table>
+        
+
+        <ng-template #noEngineerData>
+          <div class="no-data-msg">No Site Engineer Performance Data Available</div>
+        </ng-template>
+      </div> -->
+
+
+
+      <div class="chart-box1 mt-4">
+        <div class="boq-card" >
+          <!-- <div class="boq-header"> -->
+            <h5>DPR Summary</h5>
+          <!-- </div> -->
+
+          <div class="boq-table-container ">
+            <table id="dprSummaryTable" class="boq-table table table-bordered table-striped table-sm text-center mb-0">
+              <thead class="table-dark">
+                <tr>
+                  <th>S.No</th>
+                  <th>Engineer Name</th>
+                  <th>Total</th>
+                  <th>On Time</th>
+                  <th>Delayed</th>
+                  <th>Pending</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of dprTableData; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ row.engineerName }}</td>
+                  <td>{{ row.engineerTotalPosted }}</td>
+                  <td class="text-success fw-bold">{{ row.onTimePostedDPR }}</td>
+                  <!-- <td class="text-warning fw-bold">{{ row.delayedPostedDPR }}</td> -->
+                   <td 
+  class="fw-bold"
+  [ngClass]="row.delayedPostedDPR > 0 ? 'text-danger' : 'text-success'">
+  {{ row.delayedPostedDPR }}
+</td>
+                  <td class="text-danger fw-bold">{{ row.pendingDPR }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+      <div class="chart-box1 mt-4">
+        <div class="boq-card">
+          <div class="boq-header">
+            <h5>BOQ Delay Analysis</h5>
+          </div>
+
+          <div class="boq-table-container ">
+            <table class="boq-table table table-bordered table-striped table-sm text-center mb-0" id="boqTable">
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>BOQ ID</th>
+                  <!-- <th>Boq Name</th> -->
+                  <th>Boq Start Date</th>
+                  <th>Boq End Date</th>
+                  <th>Planned Duration</th>
+                  <th>Total Qty</th>
+                  <th>Executed Qty</th>
+                  <th>Planned PerDay</th>
+                  <th>Planned TillDate</th>
+                  <th>Schedule %</th>
+                  <th>Performance %</th>
+                  <th>Remaining Qty</th>
+                  <th>Remaining Days</th>
+                  <th>Actual Duration</th>
+                  <th>Projected Finish</th>
+                  <!-- <th>Float</th>
+                  <th>Actual Delay</th> -->
+                  <th>Delay Days</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr *ngFor="let row of delaytabledate; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ row.boqId }}</td>
+                  <!-- <td>{{ row.boqName }}</td> -->
+                  <td>{{ row.boqStartDate|date:'dd-MM-yyyy' }}</td>
+                  <td>{{ row.boqEndDate |date:'dd-MM-yyyy' }}</td>
+                  <td>{{ row.plannedDuration }}</td>
+                  <td>{{ row.totalQty | number:'1.2-2'}}</td>
+                  <td>{{ row.executedQty | number:'1.2-2'}}</td>
+                  <td>{{ row.plannedPerDay | number:'1.2-2' }}</td>
+                  <td>{{ row.plannedTillDate | number:'1.2-2' }}</td>
+                  <td>{{ row.schedulePercent | number:'1.2-2'}}</td>
+                  <td>{{ row.performancePercent | number:'1.2-2'}}</td>
+                  <td>{{ row.remainingQty | number:'1.2-2'}}</td>
+                  <td>{{ row.remainingDaysRequired | number:'1.2-2' }}</td>
+                  <td>{{ row.actualEstimatedDuration | number:'1.2-2'}}</td>
+                  <td>{{ row.projectedFinishDate|date:'dd-MM-yyyy' }}</td>
+              <!-- <td [ngClass]="{
+  'float-positive':row.floatDays > 0,
+  'float-negative': row.floatDays < 0
+}">
+  {{ row.floatDays }}
+</td>
+                  <td>{{row.actualEstimatedDuration| number:'1.2-2'}}</td> -->
+                  <td>{{ row.delayDays }}</td>
+
+                  <td>
+                    <span [ngClass]="{
+                'status-on': row.status === 'On Track',
+                'status-complete': row.status === 'Completed',
+                'status-delay': row.status === 'Delayed',
+
+              }">
+                      {{ row.status }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box1 mt-4">
+        <div class="boq-card">
+          <div class="boq-header">
+            <h5>Site Engineer Performance</h5>
+
+          </div>
+          <div class="boq-table-container ">
+            <table id="siteEngineerTable"
+              class="boq-table table table-bordered table-striped table-sm text-center mb-0">
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <!-- <th>Engineer ID</th> -->
+                  <th>Engineer Name</th>
+                  <th>Position</th>
+                  <th>Location</th>
+                  <th>DPR Posted</th>
+                  <th>Activities Assigned</th>
+                  <th>Completed</th>
+                  <th>In Progress</th>
+                  <th>Pending</th>
+                  <th>Overdue</th>
+                  <th>Workforce Assigned</th>
+                  <th>Last DPR Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of dprsiteEngineerData; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <!-- <td>{{ row.siteEngineerID }}</td> -->
+                  <td>{{ row.siteEngineerName }}</td>
+                  <td>{{ row.position }}</td>
+                  <td>{{ row.location || 'N/A' }}</td>
+                  <td class="fw-bold">{{ row.numberDPRPosted }}</td>
+                  <td>{{ row.numberActivityAssigned }}</td>
+                  <td class="text-success fw-bold">{{ row.numberOfActivityCompleted }}</td>
+                  <td class="text-primary fw-bold">{{ row.activityInProgress }}</td>
+                  <td class="text-warning fw-bold">{{ row.activityPending }}</td>
+                  <td class="text-danger fw-bold">{{ row.activityOverdue }}</td>
+                  <td>{{ row.employeesAssigned }}</td>
+                  <!-- <td>{{ row.lastDPRPostedDate |date:'dd-MM-yyyy' }}</td> -->
+                   <td 
+  [ngClass]="getDprDateClass(row.lastDPRPostedDate)"
+  class="fw-bold"
+>
+  {{ row.lastDPRPostedDate ? (row.lastDPRPostedDate | date:'dd-MM-yyyy') : 'No DPR Posted' }}
+</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="chart-box1 mt-4" style="    width: stretch;">
+        <div class="boq-card" style="    width: stretch;">
+          <div class="boq-header">
+            <h5>PERFORMANCE SCORECARD</h5>
+          </div>
+          <div class="boq-table-container " >
+            <table id="performanceTable" class="table table-bordered table-sm text-center align-middle mb-0">
+              <thead>
+                <tr>
+                  <th rowspan="2">S.No</th>
+                  <!-- <th rowspan="2">BOQ No</th> -->
+                  <!-- <th rowspan="2">Activity ID</th> -->
+                  <th rowspan="2">EMP Name </th>
+                  <!-- <th colspan="2">Planned</th> -->
+                  <th rowspan="2">Weightage</th>
+                  <th rowspan="2">Weightage %</th>
+                  <th rowspan="2">Executed %</th>
+                  <th rowspan="2">Remaining</th>
+                  <!-- <th rowspan="2">Chart</th> -->
+                  <th rowspan="2">Schedule %</th>
+                  <th rowspan="2">Performance %</th>
+                  <th rowspan="2">Variance</th>
+                </tr>
+                <!-- <tr>
+                  <th>Start</th>
+                  <th>Finish</th>
+                </tr> -->
+              </thead>
+
+              <tbody style="font-size: 12px;">
+
+                <!-- ACTIVITY + COMPONENT ROWS -->
+                <ng-container *ngFor="let act of performanceData; let aIndex = index">
+
+                  <tr *ngFor="let comp of act.components; let cIndex = index">
+                    <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+                      {{ aIndex + 1 }}
+                    </td>
+
+                    <!-- <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+                      {{ act.boqNo }}
+                    </td> -->
+
+                    <!-- <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+                      {{ act.activityId }}
+                    </td> -->
+
+                    <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+                      {{ act.siteEngineerName}}
+                    </td>
+
+                    <!-- <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+                      {{ act.plannedStart | date:'dd-MMM-yy' }}
+                    </td>
+
+                    <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+                      {{ act.plannedFinish | date:'dd-MMM-yy' }}
+                    </td> -->
+
+                    <td>{{ comp.name }}</td>
+                    <td>{{ comp.weightage }}%</td>
+                    <td class="text-success fw-bold">{{ comp.executedWeightage }}%</td>
+                    <td class="text-danger fw-bold">{{ comp.remainingWeightage }}%</td>
+
+                    <!-- BAR -->
+                    <!-- <td>
+              <div style="background:#e9ecef; height:6px; width:100%;">
+                <div
+                  [style.width.%]="comp.executedWeightage"
+                  style="background:#0d6efd; height:6px;">
+                </div>
+              </div>
+            </td> -->
+
+                    <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+                      {{ act.schedulePercent }}%
+                    </td>
+
+                    <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+                      {{ act.performancePercent }}%
+                    </td>
+
+                    <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length" class="text-danger fw-bold">
+                      {{ act.variance }}%
+                    </td>
+                  </tr>
+
+                </ng-container>
+
+                <!-- GRAND TOTAL ROW (ONLY ONCE, AT END) -->
+                <tr class="table-info fw-bold">
+                  <td colspan="6">TOTAL</td>
+                  <td>{{ totalweightage.totalWeightage }}%</td>
+                  <td>{{ totalweightage.totalExecutedWeightage }}%</td>
+                  <td>{{ totalweightage.totalRemainingWeightage }}%</td>
+                  <!-- <td colspan="4"></td> -->
+                </tr>
+
+              </tbody>
+            </table>
+          <!-- </div> -->
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+      <!-- NEW SITE ENGINEER PERFORMANCE TABLE (APPENDED, NO GRID) -->
+      <!-- <div class="chart-box mt-4">
+        <h3>Site Engineer Performance</h3>
+
+        <div
+          *ngIf="dprsiteEngineerData?.length; else noEngineerData" class="se-table"
+          style="">
+
+          <table class="table table-bordered table-striped table-sm text-center mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th>S.No</th>
+                <th>Engineer ID</th>
+                <th>Engineer Name</th>
+                <th>Position</th>
+                <th>Location</th>
+                <th>DPR Posted</th>
+                <th>Activities Assigned</th>
+                <th>Completed</th>
+                <th>In Progress</th>
+                <th>Pending</th>
+                <th>Overdue</th>
+                <th>Workforce Assigned</th>
+                <th>Last DPR Date</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let row of dprsiteEngineerData; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ row.siteEngineerID }}</td>
+                <td>{{ row.siteEngineerName }}</td>
+                <td>{{ row.position }}</td>
+                <td>{{ row.location || 'N/A' }}</td>
+                <td class="fw-bold">{{ row.numberDPRPosted }}</td>
+                <td>{{ row.numberActivityAssigned }}</td>
+                <td class="text-success fw-bold">{{ row.numberOfActivityCompleted }}</td>
+                <td class="text-primary fw-bold">{{ row.activityInProgress }}</td>
+                <td class="text-warning fw-bold">{{ row.activityPending }}</td>
+                <td class="text-danger fw-bold">{{ row.activityOverdue }}</td>
+                <td>{{ row.employeesAssigned }}</td>
+                <td>{{ row.lastDPRPostedDate | date:'yyyy-MM-dd' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ng-template #noEngineerData>
+          <div class="no-data-msg">No Site Engineer Performance Data Available</div>
+        </ng-template>
+      </div> -->
+
+      <!-- PERFORMANCE SCORECARD (FINAL TABLE) -->
+      <!-- PERFORMANCE SCORECARD -->
+      <!-- <div class="chart-box mt-4">
+  <h3 class="text-center">PERFORMANCE SCORECARD</h3>
+
+  <div
+    *ngIf="performanceData?.length; else noScorecard"
+    class="se-table">
+
+    <table class="table table-bordered table-sm text-center align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th rowspan="2">S.No</th>
+          <th rowspan="2">BOQ No</th>
+          <th rowspan="2">Activity ID</th>
+          <th rowspan="2">EMP ID </th>
+          <th colspan="2">Planned</th>
+          <th rowspan="2">Weightage</th>
+          <th rowspan="2">Weightage %</th>
+          <th rowspan="2">Executed %</th>
+          <th rowspan="2">Remaining</th>
+          
+          <th rowspan="2">Schedule %</th>
+          <th rowspan="2">Performance %</th>
+          <th rowspan="2">Variance</th>
+        </tr>
+        <tr>
+          <th>Start</th>
+          <th>Finish</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+     
+        <ng-container *ngFor="let act of performanceData; let aIndex = index">
+
+          <tr *ngFor="let comp of act.components; let cIndex = index">
+            <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+              {{ aIndex + 1 }}
+            </td>
+
+            <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+              {{ act.boqNo }}
+            </td>
+
+            <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+              {{ act.activityId }}
+            </td>
+
+            <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+              {{ act.siteEngineerID }}
+            </td>
+
+            <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+              {{ act.plannedStart | date:'dd-MMM-yy' }}
+            </td>
+
+            <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+              {{ act.plannedFinish | date:'dd-MMM-yy' }}
+            </td>
+
+            <td>{{ comp.name }}</td>
+            <td>{{ comp.weightage }}%</td>
+            <td class="text-success fw-bold">{{ comp.executedWeightage }}%</td>
+            <td class="text-danger fw-bold">{{ comp.remainingWeightage }}%</td>
+
+       
+            <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+              {{ act.schedulePercent }}%
+            </td>
+
+            <td *ngIf="cIndex === 0" [attr.rowspan]="act.components.length">
+              {{ act.performancePercent }}%
+            </td>
+
+            <td
+              *ngIf="cIndex === 0"
+              [attr.rowspan]="act.components.length"
+              class="text-danger fw-bold">
+              {{ act.variance }}%
+            </td>
+          </tr>
+
+        </ng-container>
+
+      
+        <tr class="table-info fw-bold">
+          <td colspan="7">TOTAL</td>
+          <td>{{ totalweightage.totalWeightage }}%</td>
+          <td>{{ totalweightage.totalExecutedWeightage }}%</td>
+          <td>{{ totalweightage.totalRemainingWeightage }}%</td>
+          <td colspan="4"></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noScorecard>
+    <div class="no-data-msg">No Performance Scorecard Data Available</div>
+  </ng-template>
+</div> -->
+
+
+
+
+    </div>
+    </div>
+  </div>
+</div>

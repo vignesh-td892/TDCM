@@ -1,0 +1,203 @@
+<div class="container mt-4">
+
+  <!-- 🔷 Header -->
+  <div class="project-header-bar"
+       *ngIf="roleName === 'Super Admin' || roleName === 'Project Director' || roleName == 'Operational Director'">
+
+    <div class="title">List Of Activity</div>
+
+    <div class="right-section">
+
+      <div class="project-select">
+        <label class="me-2 fw-bold">Project:</label>
+
+<select class="form-select"
+        [(ngModel)]="selectedProject"
+        (change)="onProjectChange(selectedProject)">
+
+  <!-- Placeholder -->
+  <option value="" disabled hidden>
+    Select Project Name
+  </option>
+
+  <!-- Projects -->
+  <option *ngFor="let option of projects"
+          [value]="option.projectNumber">
+    {{ option.projectName }}
+  </option>
+
+</select>
+      </div>
+
+      <!-- <button class="app-btn secondary ms-2" (click)="goBack()">
+        <i class="bi bi-arrow-left"></i> Back
+      </button> -->
+
+    </div>
+  </div>
+
+
+  <!-- 🔷 Card -->
+  <div class="global-card mt-3">
+
+    <!-- 🔷 Top Actions -->
+    <div class="card-header-actions">
+
+      <h6 class="mb-0">
+        Activity Count: {{ filteredActivities.length }}
+      </h6>
+
+      <div class="action-buttons">
+
+        <!-- Status -->
+    <select class="form-select"
+        [(ngModel)]="selectedStatus"
+        (change)="onActivity()">
+
+  <!-- Placeholder -->
+  <option value="" disabled hidden>
+    Select Status
+  </option>
+
+  <!-- Status list -->
+  <option *ngFor="let option of status"
+          [value]="option">
+    {{ option | uppercase }}
+  </option>
+
+</select>
+
+        <!-- Search -->
+        <input type="text"
+               class="form-control"
+               placeholder="Search ..."
+               [(ngModel)]="searchQuery"
+               (keyup)="filterActivities()">
+
+        <!-- Export -->
+        <button class="app-btn success"
+                (click)="getActivityDataForXL()">
+          <i class="bi bi-download"></i> Export
+        </button>
+
+        <i class="bi bi-funnel filter-header-icon"
+           (click)="toggleFilter()"></i>
+
+      </div>
+    </div>
+
+
+    <!-- 🔷 Table -->
+    <div class="table-responsive mt-3">
+      <table class="global-table">
+
+        <thead>
+          <tr>
+            <th>S.No</th>
+
+            <th *ngFor="let header of activityHeaders"
+                (click)="sortData(header)">
+
+              {{ header }}
+
+              <span *ngIf="sortColumn === header">
+                <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection === 'asc',
+                  'bi bi-caret-down-fill': sortDirection === 'desc'
+                }"></i>
+              </span>
+
+              <input *ngIf="displayFilter"
+                     type="text"
+                     class="form-control form-control-sm mt-1"
+                     [(ngModel)]="filters[header]"
+                     (input)="applyFilter()"
+                     placeholder="Filter">
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngIf="filteredActivities.length === 0">
+            <td colspan="15" class="text-center">No Data Found</td>
+          </tr>
+
+          <tr *ngFor="let activity of paginatedActivities; let i = index">
+
+            <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+            <td>{{ activity.boqNo }}</td>
+            <td>{{ activity.activityId }}</td>
+
+            <!-- Read more logic unchanged -->
+            <td>
+              <ng-container *ngIf="expandedRows[i]; else truncated">
+                {{ activity.activityName }}
+              </ng-container>
+
+              <ng-template #truncated>
+                {{ activity.activityName | slice:0:50 }}...
+              </ng-template>
+
+              <span *ngIf="activity.activityName?.length > 50"
+                    class="text-primary"
+                    style="cursor:pointer"
+                    (click)="toggleExpand(i, $event)">
+                {{ expandedRows[i] ? ' Show Less' : ' Read More' }}
+              </span>
+            </td>
+
+            <td>{{ activity.division }}</td>
+            <td>{{ activity.materialAvailable ? 'Y' : 'N' }}</td>
+            <td>{{ activity.materialAvailableCount }}</td>
+            <td>{{ activity.planedDuration || '' }}</td>
+            <td>{{ activity.actualPlanStartOriginal | date:'d MMM y' }}</td>
+            <td>{{ activity.actualPlanFinishOriginal | date:'d MMM y' }}</td>
+            <td>{{ activity.wbsName || '' }}</td>
+            <td>{{ activity.isAssigned ? 'Y' : 'N' }}</td>
+            <td>{{ activity.assignedTo || '' }}</td>
+            <td>{{ activity.status }}</td>
+
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+
+    <!-- 🔷 Center Pagination -->
+    <div class="pagination-wrapper" *ngIf="filteredActivities.length > 0">
+
+      <div class="page-size">
+        <label>Show</label>
+        <select class="form-select"
+                [(ngModel)]="pageSize"
+                (change)="updatePageSize(pageSize)">
+          <option *ngFor="let size of pageSizes"
+                  [value]="size">{{ size }}</option>
+        </select>
+      </div>
+
+      <div class="paginator-center">
+        <button class="app-btn secondary"
+                (click)="prevPage()"
+                [disabled]="currentPage === 1">
+          Previous
+        </button>
+
+        <span class="page-info">
+          Page {{ currentPage }} of {{ totalPages() }}
+        </span>
+
+        <button class="app-btn secondary"
+                (click)="nextPage()"
+                [disabled]="currentPage === totalPages()">
+          Next
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

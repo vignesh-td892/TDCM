@@ -1,0 +1,49 @@
+.template {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #f9f9f9;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  table, th, td {
+    border: 1px solid #ddd;
+  }
+
+  th, td {
+    padding: 8px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f2f2f2;
+  }
+
+  .pull-right{
+    margin-left: auto !important;
+    float: right !important;
+    // background-color: #381F59 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .btn-close:focus{
+   border: none !important;
+   box-shadow: none !important;
+  }
+  ::ng-deep.modal-dialog.modal-dialog-centered {
+    margin-right: auto !important;
+}
+.btn-dark{
+  float: inline-end !important;
+}
+.btn-dark{
+  // background-color: #381F59 !important;
+}
+.pull-right{
+  margin-left: auto !important;
+}

@@ -1,0 +1,36 @@
+<div class="mt-5">
+    <h5 class="fw-bold page-title">Add Documents</h5>
+    <div class="add-documents-container">
+        <!-- Upload Section -->
+        <div class="file-upload-wrapper">
+            <div class="upload-card" (drop)="onFileDrop($event)" (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)" [class.drag-over]="isDragOver">
+                <p class="title">Drag & Drop Files Here</p>
+                <p class="subtitle">or click to browse</p>
+                <input type="file" multiple (change)="onFileSelect($event)" />
+            </div>
+        </div>
+
+        <!-- File Preview Below Upload Box -->
+        <div *ngIf="uploadedFiles.length > 0" class="file-preview">
+            <div class="preview-header">
+                <h6>📁 Uploaded Files ({{ uploadedFiles.length }})</h6>
+            </div>
+
+            <div class="file-list">
+                <div *ngFor="let file of uploadedFiles; let i = index" class="file-row">
+                    <div class="file-icon">📄</div>
+                    <div class="file-name">{{ file.name }}</div>
+                    <div class="file-actions">
+                        <button class="btn-remove" (click)="removeFile(i)">✖</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="upload-actions">
+                <button class="btn" (click)="uploadFiles()">Upload <span *ngIf="uploadedFiles.length > 1">All</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

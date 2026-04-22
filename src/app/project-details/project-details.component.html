@@ -1,0 +1,100 @@
+<div class="container mt-4">
+
+  <!-- 🔷 Header Bar -->
+  <div class="project-header-bar"
+       *ngIf="roleName === 'Super Admin' || roleName == 'QAQC Admin' || 
+              roleName == 'Project Director' || roleName == 'Operational Director'">
+
+    <div class="title">
+      Project Details
+    </div>
+
+    <div class="right-section">
+
+ <div class="project-select">
+  <select class="form-select"
+          [(ngModel)]="selectedProject"
+          (change)="onProjectChange(selectedProject)">
+
+    <!-- Placeholder -->
+    <option [ngValue]="null" disabled>
+      Select Project Name
+    </option>
+
+    <!-- Projects -->
+    <option *ngFor="let option of projects"
+            [ngValue]="option.projectNumber">
+      {{ option.projectName }}
+    </option>
+
+  </select>
+</div>
+
+      <!-- <div class="action-buttons" *ngIf="projectDataForGrid.length">
+        <button class="btn btn-success" (click)="downloadPDF()">Export PDF</button>
+        <button class="btn btn-success" (click)="downloadExcel()">Export Excel</button>
+        <button class="btn btn-secondary" *ngIf="isShowBtn" (click)="location.back()">Back</button>
+      </div> -->
+
+    </div>
+  </div>
+
+
+  <!-- 🔷 PROJECT TABLE -->
+ <div *ngIf="selectedProject && projectDataForGrid.length" class="mt-3">
+
+  <div class="global-card">
+
+    <!-- 🔷 Card Header with Buttons -->
+    <div class="card-header-actions">
+      <div></div>
+
+    <div class="action-buttons">
+  <button class="app-btn success" (click)="downloadPDF()">
+    <i class="bi bi-file-earmark-pdf"></i>
+    Export PDF
+  </button>
+
+  <button class="app-btn success" (click)="downloadExcel()">
+    <i class="bi bi-file-earmark-excel"></i>
+    Export Excel
+  </button>
+
+  <button class="app-btn secondary" *ngIf="isShowBtn" (click)="location.back()">
+    <i class="bi bi-arrow-left"></i>
+    Back
+  </button>
+</div>
+    </div>
+
+    <!-- 🔷 Table -->
+    <table class="global-table mt-3">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Field</th>
+          <th>Project Information</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let header of tableHeaders; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td class="fw-bold">{{ header }}</td>
+          <td>
+            <ng-container *ngIf="header === 'Start Date' || header === 'End Date' || header === 'NTP Reference Date'">
+              {{ projectDataForGrid[0][headerToKeyMap[header]]
+                ? (projectDataForGrid[0][headerToKeyMap[header]] | date: 'd MMM y')
+                : '-' }}
+            </ng-container>
+
+            <ng-container *ngIf="header !== 'Start Date' && header !== 'End Date' && header !== 'NTP Reference Date'">
+              {{ projectDataForGrid[0][headerToKeyMap[header]] || '-' }}
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+</div>

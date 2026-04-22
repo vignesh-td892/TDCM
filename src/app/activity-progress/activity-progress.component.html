@@ -1,0 +1,161 @@
+<div class="container mt-5">
+
+  <div  *ngIf="showOverviewTable">
+      <h5 class="fw-bold">DPR Posted</h5>
+
+  <div class="d-flex justify-content-between">
+    <p><strong>Count: </strong>{{ displayedAssets.length }}</p>
+
+    <div class="d-flex">
+      <button class="btn pull-right" (click)="goBack()">Back</button>
+       <input type="text" class="form-control w-100" placeholder="Search ..." [(ngModel)]="searchQuery" (input)="filterActivities()">
+     <i class="bi bi-funnel filter-div pull-right"  (click)="toggleFilter()"></i>
+    </div>
+  </div>
+  <div class="card shadow-lg p-3 mt-2">
+    <div class="table-responsive">
+      <table class="table table-bordered text-center">
+        <thead>
+          <tr>
+            <th *ngFor="let header of tableHeaders" (click)="sortData(header)">
+              {{ header }}
+              <span *ngIf="sortColumn === header">  <i [ngClass]="{
+                'bi bi-caret-up-fill': sortDirection === 'asc',
+                'bi bi-caret-down-fill': sortDirection === 'desc'
+              }"></i></span>
+              <input *ngIf="displayFilter"
+              type="text"
+              class="form-control form-control-sm mt-1"
+              [(ngModel)]="filters[header]"
+              (input)="applyFilter()"
+              (focus)="isFiltering = true"
+              (blur)="isFiltering = false"
+              placeholder="Filter">
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of displayedAssets;let i=index" >
+            <!-- <td>{{ i+1}}</td> -->
+            <td>{{ row.personNumberTdc }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.postion }}</td>
+            <td>{{ row.location }}</td>
+            <td>{{ row.reportingManager }}</td>
+            <td>{{ row.lastDPRPostedDate | date : 'd MMM y' }}</td>
+            <td>{{ row.assignedCount }}</td>
+            <td [routerLink]="['/progress/posted']" [queryParams]="{ id: row.personNumberTdc }" [state]="{projectId : projectNumber}"><a >{{ row.activityProgressPosted }}</a></td>
+            <td  (click)="onEmployeeClick(row)"><a>{{ row.dprPosted }}</a></td>
+            <td>{{ row.completedCount }}</td>
+            <td>{{ row.inProgressCount }}</td>
+            <td>{{ row.pendingCount }}</td>
+            <td>{{ row.foreCastCount }}</td>
+            <td>{{ row.employeeCount }}</td>
+
+          </tr>
+          <tr *ngIf="displayedAssets.length === 0">
+            <td colspan="10">No Data Found</td>
+          </tr >
+          <tr *ngIf="displayedAssets.length > 0" class="table-secondary fw-bold">
+            <td colspan="6">Total</td>
+            <td>{{ getTotal('assignedCount') }}</td>
+            <td>{{ getTotal('activityProgressPosted') }}</td>
+            <td>{{ getTotal('dprPosted') }}</td>
+            <td>{{ getTotal('completedCount') }}</td>
+            <td>{{ getTotal('inProgressCount')  }}</td>
+            <td>{{ getTotal('pendingCount') }}</td>
+            <td>{{ getTotal('foreCastCount') }}</td>
+            <td>{{ getTotal('employeeCount') }}</td>
+
+            <!-- <td>XXX</td> -->
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-start align-items-center " *ngIf="displayedAssets.length > 0">
+      <div class="d-flex align-items-center">
+        <label for="pageSize" class="mt-2 mb-0">Show</label>
+        <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize" (change)="updatePageSize(pageSize)">
+          <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+
+      <div class="ms-2 d-flex align-items-center">
+        <button class="btn btn-outline-secondary" (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+        <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+        <button class="btn btn-outline-secondary" (click)="nextPage()"
+          [disabled]="currentPage === totalPages()">Next</button>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+
+
+
+<div *ngIf="showStatusTable">
+
+  <div class="d-flex justify-content-between">
+    <p><strong>Count : </strong>{{this.drillCount}}</p>
+    <button class="btn btn-primary mb-3" (click)="goBackToOverview()">Back</button>
+  </div>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th *ngFor="let header of statusHeaders" (click)="sortStatusData(header)">
+                {{ header }}
+                <span *ngIf="sortStatusColumn === header">
+                  <i [ngClass]="{
+                    'bi bi-caret-up-fill': sortStatusDirection === 'asc',
+                    'bi bi-caret-down-fill': sortStatusDirection === 'desc'
+                  }"></i>
+                </span>
+                <input
+                  type="text"
+                  class="form-control form-control-sm mt-1"
+                  [(ngModel)]="statusFilters[header]"
+                  (input)="applyStatusFilter()"
+                  (focus)="isFiltering = true"
+                  (blur)="isFiltering = false"
+                  placeholder="Filter">
+              </th>
+
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of statusDisplayedData">
+              <!-- <td>{{ row.id }}</td> -->
+              <td><a (click)="navigate(row.id,row.activityID)">{{row.activityID}}</a></td>
+              <td>{{ row.createdAt | date : 'd MMM y'}}</td>
+              <td>{{ row.createdBy }}</td>
+              <td>{{ row.updateAt | date : 'd MMM y'}}</td>
+              <td>{{ row.updatedBy }}</td>
+            </tr>
+            <tr *ngIf="statusDisplayedData.length === 0">
+              <td colspan="10" class="text-center">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="d-flex justify-content-start align-items-center mt-3" *ngIf="statusDisplayedData.length > 0">
+        <div class="d-flex align-items-center">
+          <label for="statusPageSize" class="mt-2 mb-0">Show</label>
+          <select id="statusPageSize" class="form-select ms-2 mt-2" [(ngModel)]="statusPageSize" (change)="updateStatusPageSize(statusPageSize)">
+            <option *ngFor="let size of statusPageSizes" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+          <button class="btn btn-outline-secondary" (click)="prevStatusPage()" [disabled]="statusCurrentPage === 1">Previous</button>
+          <span class="mx-2">Page {{ statusCurrentPage }} of {{ totalStatusPages() }}</span>
+          <button class="btn btn-outline-secondary" (click)="nextStatusPage()" [disabled]="statusCurrentPage === totalStatusPages()">Next</button>
+        </div>
+      </div>
+
+    </div>
+
+</div>

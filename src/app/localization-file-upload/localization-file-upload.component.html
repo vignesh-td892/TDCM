@@ -1,0 +1,22 @@
+<div class="file-upload-wrapper">
+    <!-- Upload Card -->
+    <div class="upload-card" (drop)="onFileDrop($event)" (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)" [class.drag-over]="isDragOver">
+        <p class="title">Drag & Drop Excel File Here</p>
+        <p class="subtitle">or click to browse</p>
+        <input type="file" accept=".xlsx,.xls" (change)="onFileSelect($event)" />
+    </div>
+
+    <!-- File Preview -->
+    <div *ngIf="uploadedFile" class="file-preview">
+        <div class="file-row">
+            <div class="file-icon">📄</div>
+            <div class="file-name">{{ uploadedFile.name }}</div>
+            <div class="file-actions">
+                <button class="btn" (click)="uploadFile()">Upload</button>
+                <button class="btn" (click)="removeFile()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+</div>

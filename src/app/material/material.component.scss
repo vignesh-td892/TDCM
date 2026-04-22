@@ -1,0 +1,41 @@
+.pull-right {
+    margin-left: auto;
+}
+
+.pull-left {
+    width: -webkit-fill-available;
+}
+
+.scroll {
+    overflow-y: scroll;
+    height: 310px;
+}
+
+.border-none {
+    border-style: ridge !important;
+}
+
+
+.filter-header-icon {
+    font-size: 25px;
+    // margin-left: 8px;
+    cursor: pointer;
+}
+
+
+.createBtn {
+    margin-right: 8px !important;
+    display: flex;
+    align-items: center;
+    border-bottom: none;
+}
+
+.bi-download {
+    margin-right: 4px !important;
+}
+
+.scroll{
+    height: auto !important;
+    max-height: 310px !important;
+    overflow-y: auto !important;
+}

@@ -1,0 +1,513 @@
+<div class="container mt-5">
+    <!-- <h2>Task Assignment</h2> -->
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs" id="taskTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link active"
+          id="assigned-tab"
+          data-bs-toggle="tab"
+          data-bs-target="#assigned"
+          type="button"
+          role="tab"
+          aria-controls="assigned"
+          aria-selected="true"
+          (click)="onTabChange('assigned')"
+        >
+          Assigned
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link"
+          id="completed-tab"
+          data-bs-toggle="tab"
+          data-bs-target="#completed"
+          type="button"
+          role="tab"
+          aria-controls="completed"
+          aria-selected="false"
+          (click)="onTabChange('completed')"
+        >
+          Completed
+        </button>
+      </li>
+      <button class="btn btn-primary createBtn pull-right pull-right"  style="line-height: 0.5px;"
+          (click)="exportSelectedData()" ngbTooltip="Export Data" [disabled]="selectedRows.length === 0">
+          <i class="bi bi-download"></i> Export
+      </button>
+    </ul>
+
+
+    <!-- Tab Content -->
+    <div class="tab-content mt-3">
+      <!-- Assigned Tab -->
+      <div
+        class="tab-pane fade show active"
+        id="assigned"
+        role="tabpanel"
+        aria-labelledby="assigned-tab"
+      >
+      <div class="container mt-4">
+
+        <!-- Parent Table -->
+        <table class="table table-bordered table-header">
+          <thead class="table-header">
+            <tr>
+              <th class="custom-header"></th>
+
+            <th class="custom-header">
+              <input type="checkbox"
+              [checked]="selectAllChecked"
+              (change)="selectAll($event)">
+          </th>
+              <th class="custom-header">ID</th>
+              <th class="custom-header">Boq No</th>
+              <th class="custom-header">Description</th>
+              <th class="custom-header">Division</th>
+              <th class="custom-header">Created Date</th>
+              <th class="custom-header">Action</th>
+            </tr>
+          </thead>
+          <tbody *ngFor="let parent of getPaginatedData(); let i = index">
+            <tr >
+              <td  (click)="toggleChildRows(i)"
+              [attr.aria-expanded]=" expandedIndex === i "
+                >
+
+                  <i
+                    class="fa"
+                    [ngClass]="{
+                      'bi bi-caret-down-fill': expandedIndex === i,
+                      'bi bi-caret-right-fill': expandedIndex !== i
+                    }"
+                  ></i>
+
+              </td>
+              <td>
+                <input type="checkbox"
+                [checked]="isRowSelected(parent)"
+                (change)="onRowSelect(parent, $event)">
+            </td>
+              <td>{{ parent.id }}</td>
+              <td>{{ parent.boqNo }}</td>
+              <td>{{ parent.shortDescription }}</td>
+              <td>{{ parent.divisions }}</td>
+              <td>{{ parent.createdDate | date: 'dd MMM yyyy' }}</td>
+              <td>
+                <!-- <button class="btn btn-primary btn-sm">Edit</button> -->
+                <button class="btn btn-dark" (click)="openViewModal(parent)">View</button>
+              </td>
+            </tr>
+
+            <!-- Child Rows -->
+            <tr
+              *ngIf="expandedIndex === i"
+              [attr.data-parent-index]="i"
+              class="bg-light"
+            >
+              <td colspan="7">
+                <table class="table table-sm table-bordered">
+                  <thead class="thead-light">
+                    <tr>
+                      <th class="custom-header">Boq No</th>
+                      <th class="custom-header">Activity ID</th>
+                      <th class="custom-header">Item Code</th>
+                      <th class="custom-header">Item Description</th>
+                      <th class="custom-header">Approved Qty</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let child of parent.fiR_Line">
+                      <td>{{ parent.boqNo }}</td>
+                      <td>{{ child.mirNo }}</td>
+                      <td>{{ child.itemCode }}</td>
+                      <td>{{ child.itemDescription || 'N/A' }}</td>
+                      <td>{{ child.approvedQty }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+            <tr
+              *ngIf="expandedIndex === i"
+              [attr.data-parent-index]="i"
+              class="bg-light"
+            >
+              <td colspan="7">
+                <table class="table table-sm table-bordered">
+                  <thead class="thead-light">
+                    <tr>
+                      <th class="custom-header">Boq No</th>
+                      <th class="custom-header">FIR ID</th>
+                      <th class="custom-header">FileName</th>
+                      <th class="custom-header">File Location</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let child of parent.firAttachmentUpload">
+                      <td>{{ parent.boqNo }}</td>
+                      <td>{{ child.firId }}</td>
+                      <td>{{ child.fileName }}</td>
+                      <td>{{ child.fileLocation}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+            <tr
+              *ngIf="expandedIndex === i"
+              [attr.data-parent-index]="i"
+              class="bg-light"
+            >
+              <td colspan="7">
+                <table class="table table-sm table-bordered">
+                  <thead class="thead-light">
+                    <tr>
+                      <th class="custom-header">Boq No</th>
+                      <th class="custom-header">FIR ID</th>
+                      <th class="custom-header">File Type</th>
+                      <th class="custom-header">File Type Name</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let child of parent.firDrawingUpload">
+                      <td>{{ parent.boqNo }}</td>
+                      <td>{{ child.firId }}</td>
+                      <td>{{ child.attachmentTypeId }}</td>
+                      <td>{{ child.attachmentTypeName}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <h6 *ngIf="getPaginatedData().length === 0" class="text-center mt-3">No data found</h6>
+      </div>
+
+      </div>
+
+      <!-- Completed Tab -->
+        <div
+          class="tab-pane fade"
+          id="completed"
+          role="tabpanel"
+          aria-labelledby="completed-tab"
+        >
+        <div>
+          <label>
+            <input
+              type="radio"
+              [value]="'a'"
+              [(ngModel)]="statusA"
+              (change)="onStatusChange('a')"
+            />
+            A
+          </label>&nbsp;
+          <label>
+            <input
+              type="radio"
+              [value]="'b'"
+              [(ngModel)]="statusB"
+              (change)="onStatusChange('b')"
+            />
+            B
+          </label>&nbsp;
+          <label>
+            <input
+              type="radio"
+              [value]="'c'"
+              [(ngModel)]="statusC"
+              (change)="onStatusChange('c')"
+            />
+            C
+          </label>&nbsp;
+          <label>
+            <input
+              type="radio"
+              [value]="'d'"
+              [(ngModel)]="statusD"
+              (change)="onStatusChange('d')"
+            />
+            D
+          </label>
+        </div>
+        <table class="table table-bordered table-header">
+          <thead class="thead-dark table-header">
+            <tr>
+              <th class="custom-header"></th>
+              <th class="custom-header">
+                <input type="checkbox"
+                [checked]="selectAllChecked"
+                (change)="selectAll($event)">
+            </th>
+              <th class="custom-header">Department</th>
+              <th class="custom-header">Boq No</th>
+              <th class="custom-header">Description</th>
+              <th class="custom-header">Division</th>
+              <th class="custom-header">Created Date</th>
+              <th class="custom-header">Action</th>
+            </tr>
+          </thead>
+          <tbody *ngFor="let parent of getPaginatedData(); let i = index">
+            <tr (click)="toggleChildRows(i)"
+            [attr.aria-expanded]=" expandedIndex === i " >
+              <td>
+
+                  <i
+                    class="fa"
+                    [ngClass]="{
+                      'bi bi-caret-down-fill': expandedIndex === i,
+                      'bi bi-caret-right-fill': expandedIndex !== i
+                    }"
+                  ></i>
+
+              </td>
+              <td>
+                <input type="checkbox"
+                [checked]="isRowSelected(parent)"
+                (change)="onRowSelect(parent, $event)">
+            </td>
+              <td>{{ parent.createdBy }}</td>
+              <td>{{ parent.boqNo }}</td>
+              <td>{{ parent.shortDescription }}</td>
+              <td>{{ parent.divisions }}</td>
+              <td>{{ parent.createdDate | date: 'dd MMM yyyy' }}</td>
+              <td>
+                <!-- <button class="btn btn-primary btn-sm">Edit</button> -->
+                <button class="btn btn-dark" (click)="openViewModal(parent)">View</button>
+              </td>
+            </tr>
+
+            <!-- Child Rows -->
+            <tr
+              *ngIf="expandedIndex === i"
+              [attr.data-parent-index]="i"
+              class="bg-light"
+            >
+              <td colspan="7">
+                <table class="table table-sm table-bordered">
+                  <thead class="thead-light">
+                    <tr>
+                      <th class="custom-header">Boq No</th>
+                      <th class="custom-header">Activity ID</th>
+                      <th class="custom-header">Item Code</th>
+                      <th class="custom-header">Item Description</th>
+                      <th class="custom-header">Approved Qty</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let child of parent.fiR_Line">
+                      <td>{{ parent.boqNo }}</td>
+                      <td>{{ child.mirNo }}</td>
+                      <td>{{ child.itemCode }}</td>
+                      <td>{{ child.itemDescription || 'N/A' }}</td>
+                      <td>{{ child.approvedQty }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+            <tr
+              *ngIf="expandedIndex === i"
+              [attr.data-parent-index]="i"
+              class="bg-light"
+            >
+              <td colspan="7">
+                <table class="table table-sm table-bordered">
+                  <thead class="thead-light">
+                    <tr>
+                      <th class="custom-header">Boq No</th>
+                      <th class="custom-header">FIR ID</th>
+                      <th class="custom-header">FileName</th>
+                      <th class="custom-header">File Location</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let child of parent.firAttachmentUpload">
+                      <td>{{ parent.boqNo }}</td>
+                      <td>{{ child.firId }}</td>
+                      <td>{{ child.fileName }}</td>
+                      <td>{{ child.fileLocation}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+            <tr
+              *ngIf="expandedIndex === i"
+              [attr.data-parent-index]="i"
+              class="bg-light"
+            >
+              <td colspan="7">
+                <table class="table table-sm table-bordered">
+                  <thead class="thead-light">
+                    <tr>
+                      <th class="custom-header">Boq No</th>
+                      <th class="custom-header">FIR ID</th>
+                      <th class="custom-header">File Type</th>
+                      <th class="custom-header">File Type Name</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let child of parent.firDrawingUpload">
+                      <td>{{ parent.boqNo }}</td>
+                      <td>{{ child.firId }}</td>
+                      <td>{{ child.attachmentTypeId }}</td>
+                      <td>{{ child.attachmentTypeName}}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h6 *ngIf="completedTasks.length === 0" class="text-center mt-3">No data found</h6>
+        </div>
+      </div>
+
+    <div class="d-flex justify-content-start gap-3 mt-2" *ngIf="getPaginatedData().length > 0">
+      <div class="form-group d-flex align-items-center">
+        <label for="entriesPerPage" class="me-2">Show</label>
+        <select id="entriesPerPage" class="form-select d-inline w-auto" [(ngModel)]="itemsPerPage" (change)="updatePageSize()">
+          <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+        </select>
+      </div>
+
+      <ul class="pagination mb-0">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button class="page-link" (click)="prevPage()">Previous</button>
+        </li>
+        <li class="page-item" *ngFor="let page of [].constructor(totalPages()); let i = index" [class.active]="currentPage === (i + 1)">
+          <button class="page-link" (click)="setPage(i + 1)">{{ i + 1 }}</button>
+        </li>
+        <li class="page-item" [class.disabled]="currentPage === totalPages()">
+          <button class="page-link" (click)="nextPage()">Next</button>
+        </li>
+      </ul>
+    </div>
+
+    </div>
+    <div *ngIf="isModalOpen" class="modal-overlay" (click)="closeModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <h4>Details for BOQ No: {{ selectedFIR.boqNo}}</h4>
+          <button class="btn" (click)="closeModal()">X</button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="modal-body">
+          <form>
+            <div class="row">
+            <div class="form-group col-md-5">
+              <label>Boq No:</label>
+              <input [(ngModel)]="selectedFIR.boqNo" name="boqNo" class="form-control" disabled />
+            </div>
+            <div class="form-group col-md-5">
+              <label>Description:</label>
+              <textarea [(ngModel)]="selectedFIR.shortDescription" name="description" class="form-control" disabled></textarea>
+            </div>
+            <div class="form-group col-md-5">
+              <label>Division:</label>
+              <input [(ngModel)]="selectedFIR.divisions" name="division" class="form-control" disabled />
+            </div>
+          </div>
+            <div class="form-group">
+              <label>Created By:</label>
+              <input [(ngModel)]="selectedFIR.createdBy" name="createdBy" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+              <label>Created Date:</label>
+              <input [(ngModel)]="selectedFIR.createdDate" name="createdDate" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+              <label>Approved Quantity:</label>
+              <input [(ngModel)]="approvedQty" name="approvedQty" class="form-control" />
+            </div>
+
+            <h5>FIR Line Details:</h5>
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th class="custom-header">Activity ID</th>
+                  <th class="custom-header">Item Code</th>
+                  <th class="custom-header">Item Description</th>
+                  <th class="custom-header">Approved Qty</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let child of selectedFIR.fiR_Line">
+                  <td>{{ child.mirNo }}</td>
+                  <td>{{ child.itemCode }}</td>
+                  <td>{{ child.itemDescription || 'N/A' }}</td>
+                  <td>{{ child.approvedQty }}</td>
+                </tr>
+
+                <!-- Attachments Table -->
+                <tr>
+                  <td colspan="7">
+                    <table class="table table-sm table-bordered">
+                      <thead class="thead-light">
+                        <tr>
+                          <th class="custom-header">Boq No</th>
+                          <th class="custom-header">FIR ID</th>
+                          <th class="custom-header">File Type</th>
+                          <th class="custom-header">File Type Name</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let child of selectedFIR.firAttachmentUpload">
+                          <td>{{ child.boqNo }}</td>
+                          <td>{{ child.firId }}</td>
+                          <td>{{ child.attachmentTypeId }}</td>
+                          <td>{{ child.attachmentTypeName }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Drawing Attachments Table -->
+                <tr>
+                  <td colspan="7">
+                    <table class="table table-sm table-bordered">
+                      <thead class="thead-light">
+                        <tr>
+                          <th class="custom-header">Boq No</th>
+                          <th class="custom-header">FIR ID</th>
+                          <th class="custom-header">File Type</th>
+                          <th class="custom-header">File Type Name</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let child of selectedFIR.firDrawingUpload">
+                          <td>{{ child.boqNo }}</td>
+                          <td>{{ child.firId }}</td>
+                          <td>{{ child.attachmentTypeId }}</td>
+                          <td>{{ child.attachmentTypeName }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </form>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer ">
+          <div class="">
+          <button class="btn btn-success" (click)="updateFirApprovalQty()">Update</button>
+          <button class="btn btn-danger" (click)="closeModal()">Close</button>
+        </div>
+          <div class="ms-3">
+            <span style="height: 10px;"> </span>
+          </div>
+        </div>
+      </div>
+    </div>

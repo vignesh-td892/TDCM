@@ -1,0 +1,382 @@
+<div class="container mt-5">
+  <ng-container *ngIf="isPDLogin && showFirstTable">
+    <div class="row">
+      <div class="col-12">
+        <h5 class="fw-bold">DPR Status</h5>
+      </div>
+      <div class="w-100 d-flex justify-content-between flex-column  mt-3">
+        <div class="col-md-4 d-flex align-items-center">
+          <label for="project" class=" me-2 font-weight-bold fw-bold">Project:</label>
+          <select class="form-select" [(ngModel)]="selectedPjtId" id="project" (change)="switchPjt()">
+            <option value="undefined" selected>Select Project</option>
+            <option *ngFor="let option of projectList" [value]="option.projectNumber">{{ option.projectName }}</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn" (click)="location.back()" *ngIf="isShowBtn">BACK</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="projectNumber">
+    <div *ngIf="showFirstTable" [ngClass]="isPDLogin ? 'mt-3' : 'mt-0'">
+      <h5 class="fw-bold" *ngIf="!isPDLogin">DPR Status</h5>
+      <div class="p-3">
+        <div class="row">
+          <div class="col-md-6 card">
+            <h6>Schedule Completion</h6>
+            <apx-chart [series]="scheduleCompletionChart.series" [chart]="scheduleCompletionChart.chart"
+              [plotOptions]="scheduleCompletionChart.plotOptions" [labels]="scheduleCompletionChart.labels"
+              [fill]="scheduleCompletionChart.fill">
+            </apx-chart>
+          </div>
+          <div class="col-md-6 card">
+            <h6>Actual Completion</h6>
+            <apx-chart [series]="actualCompletionChart.series" [chart]="actualCompletionChart.chart"
+              [plotOptions]="actualCompletionChart.plotOptions" [labels]="actualCompletionChart.labels"
+              [fill]="actualCompletionChart.fill">
+            </apx-chart>
+          </div>
+        </div>
+
+        <div class="row mt-2">
+          <div class="col-md-6 card">
+            <h6>Activity</h6>
+            <apx-chart class="chart-container d-flex align-items-end justify-content-center"
+              [series]="dprActivityChart.series" [chart]="dprActivityChart.chart" [labels]="dprActivityChart.labels"
+              [dataLabels]="dprActivityChart.dataLabels" [plotOptions]="dprActivityChart.plotOptions"
+              [fill]="dprActivityChart.fill" [legend]="dprActivityChart.legend">
+            </apx-chart>
+          </div>
+          <div class="col-md-6 card">
+            <div class="chart-container">
+              <app-dpr-dashboard [pjtNo]="projectNumber"></app-dpr-dashboard>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-6 card">
+            <h6>Manpower Details</h6>
+            <!-- <apx-chart  class="chart-container d-flex align-items-center justify-content-center" [series]="donutChartOptions.series" [chart]="donutChartOptions.chart"
+            [labels]="donutChartOptions.labels" [legend]="donutChartOptions.legend"></apx-chart> -->
+            <apx-chart class="chart-container d-flex align-items-center justify-content-center"
+              [series]="donutChartOptions.series" [chart]="donutChartOptions.chart" [labels]="donutChartOptions.labels"
+              [legend]="donutChartOptions.legend" [xaxis]="donutChartOptions.xaxis" [yaxis]="donutChartOptions.yaxis"
+              [plotOptions]="donutChartOptions.plotOptions" [stroke]="donutChartOptions.stroke"
+              [fill]="donutChartOptions.fill" [title]="donutChartOptions.title">
+            </apx-chart>
+
+          </div>
+          <div class="col-md-6 card ch-div">
+            <h6>Site Engineer Wise Assigned Manpower Details</h6>
+            <div class="ml-56" style="display: flex; justify-content: center; align-items: center;">
+              <!-- <apx-chart style="width: 27vw;" [series]="donutsiteengineertOptions.series"
+              [chart]="donutsiteengineertOptions.chart"
+              [labels]="donutsiteengineertOptions.labels" [legend]="donutsiteengineertOptions.legend"
+              [dataLabels]="donutsiteengineertOptions.dataLabels"
+            [plotOptions]="donutsiteengineertOptions.plotOptions"  ></apx-chart> -->
+              <apx-chart style="width: 26vw;" [series]="donutsiteengineertOptions.series"
+                [chart]="donutsiteengineertOptions.chart" [labels]="donutsiteengineertOptions.labels"
+                [legend]="donutsiteengineertOptions.legend" [dataLabels]="donutsiteengineertOptions.dataLabels"
+                [plotOptions]="donutsiteengineertOptions.plotOptions" [xaxis]="donutsiteengineertOptions.xaxis"
+                [yaxis]="donutsiteengineertOptions.yaxis" [fill]="donutsiteengineertOptions.fill"
+                [title]="donutsiteengineertOptions.title">
+              </apx-chart>
+
+
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-6 card">
+            <h6>Avg.Monthly Man count - Distribution</h6>
+            <div class="ml-56">
+              <apx-chart [series]="barChartOptions.series" [chart]="barChartOptions.chart"
+                [xaxis]="barChartOptions.xaxis"></apx-chart>
+            </div>
+          </div>
+          <!-- <div class="col-md-6 card">
+          <h6> SE DPR Posted Details</h6>
+          <div class="table-responsive custom-table">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Site Engineer Name </th>
+                  <th>Last DPR posted date</th>
+                  <th>Color Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of tableData">
+                  <td>{{ row.name }}</td>
+                  <td>{{ row.lastDPRPostedDate | date: 'd MMM y' }}</td>
+                  <td [ngClass]="isBeforeYesterday(row.lastDPRPostedDate) ? 'bg-danger' : 'bg-success'">
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div> -->
+        </div>
+
+      </div>
+      <h5 class="fw-bold">DPR Status</h5>
+      <div class="d-flex justify-content-between align-items-center">
+        <p><strong>Count : </strong>{{ filteredStatusData.length }}</p>
+        <div class="d-flex justify-content-start">
+          <input type="text" class=" form-control w-100 h-100 " placeholder="Search ..." [(ngModel)]="searchQuery"
+            (keyup)="filterActivities()">
+          <i class="bi bi-funnel ms-2  iconfilter " (click)="toggleFilter()"></i>
+        </div>
+      </div>
+      <!-- <div class="table-responsive mt-2">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <td>S.No</td>
+              <th *ngFor="let header of dprHeaders" (click)="sortData(header)">
+                {{header}}
+                <span *ngIf="sortColumn === header">
+                  <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection === 'asc',
+                  'bi bi-caret-down-fill': sortDirection === 'desc'
+                }"></i>
+                </span>
+                <input *ngIf="displayFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters[header]" (keyup)="applyFilter()" (keydown)="applyFilter()"
+                  (focus)="isFiltering = true" (blur)="isFiltering = false" placeholder="Filter">
+              </th>
+            </tr>
+
+          </thead>
+          <tbody>
+            <tr style="cursor: pointer;" *ngFor="let data of paginatedData;let i=index;"
+              (click)="onRowClick(data.activityId)">
+           
+                    <td>{{ i + 1 }}</td>
+              <td><span class="hyper-link">{{ data.activityId }}</span></td>
+       
+              <td>
+                <div>
+                  <ng-container *ngIf="expandedRows[i]; else truncated">
+                    {{ data.activityDescription }}
+                  </ng-container>
+                  <ng-template #truncated>
+                    {{ data.activityDescription | slice:0:50 }}<span
+                      *ngIf="data?.activityDescription.length > 50">...</span>
+                  </ng-template>
+
+                  <span *ngIf="data?.activityDescription.length > 50" class="text-primary" style="cursor: pointer;"
+                    (click)="toggleExpand(i, $event)">
+                    {{ expandedRows[i] ? ' Show Less' : ' Read More' }}
+                  </span>
+                </div>
+              </td>
+              <td>{{ data.plannedStart | date : 'd MMM y'}}</td>
+              <td>{{ data.plannedFinish | date : 'd MMM y'}}</td>
+              <td>{{ data.actualStart | date : 'd MMM y'}}</td>
+              <td>{{ data.actualFinish | date : 'd MMM y'}}</td>
+              <td>{{ data.plannedDuration }}</td>
+              <td>{{ data.actualDuration }}</td>
+              <td>{{ data.delayStart }}</td>
+              <td>{{ data.remainingDuration }}</td>
+              <td>{{ data.activityStatus }}</td>
+            </tr>
+            <tr *ngIf="paginatedData.length === 0">
+              <td class="text-center" colspan="10">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div> -->
+      <div class="table-responsive mt-2">
+  <table class="table table-bordered text-center align-middle">
+    <thead class="table-success">
+      <tr>
+        <!-- FIXED: changed td → th -->
+        <th style="width: 60px;">S.No</th>
+
+        <th *ngFor="let header of dprHeaders" (click)="sortData(header)">
+          {{header}}
+          <span *ngIf="sortColumn === header">
+            <i [ngClass]="{
+              'bi bi-caret-up-fill': sortDirection === 'asc',
+              'bi bi-caret-down-fill': sortDirection === 'desc'
+            }"></i>
+          </span>
+
+          <input *ngIf="displayFilter"
+            type="text"
+            class="form-control form-control-sm mt-1"
+            [(ngModel)]="filters[header]"
+            (keyup)="applyFilter()"
+            placeholder="Filter">
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let data of paginatedData; let i = index"
+          style="cursor: pointer;"
+          (click)="onRowClick(data.activityId)">
+
+        <!-- Serial Number -->
+        <td class="fw-bold text-center">
+          {{ i + 1 }}
+        </td>
+
+        <td>
+          <span class="hyper-link">{{ data.activityId }}</span>
+        </td>
+
+        <td>
+          <div>
+            <ng-container *ngIf="expandedRows[i]; else truncated">
+              {{ data.activityDescription }}
+            </ng-container>
+
+            <ng-template #truncated>
+              {{ data.activityDescription | slice:0:50 }}
+              <span *ngIf="data?.activityDescription.length > 50">...</span>
+            </ng-template>
+
+            <span *ngIf="data?.activityDescription.length > 50"
+                  class="text-primary"
+                  style="cursor: pointer;"
+                  (click)="toggleExpand(i, $event)">
+              {{ expandedRows[i] ? ' Show Less' : ' Read More' }}
+            </span>
+          </div>
+        </td>
+
+        <td>{{ data.plannedStart | date:'d MMM y' }}</td>
+        <td>{{ data.plannedFinish | date:'d MMM y' }}</td>
+        <td>{{ data.actualStart | date:'d MMM y' }}</td>
+        <td>{{ data.actualFinish | date:'d MMM y' }}</td>
+        <td>{{ data.plannedDuration }}</td>
+        <td>{{ data.actualDuration }}</td>
+        <td>{{ data.delayStart }}</td>
+        <td>{{ data.remainingDuration }}</td>
+        <td>{{ data.activityStatus }}</td>
+      </tr>
+
+      <tr *ngIf="paginatedData.length === 0">
+        <td colspan="12" class="text-center">No Data Found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+      <div class="d-flex justify-content-start align-items-center mt-2" *ngIf="filteredStatusData.length > 0">
+        <div class="d-flex align-items-center">
+          <label for="pageSize" class="mt-2 mb-0">Show</label>
+          <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+            (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+          <button class="btn btn-outline-secondary" (click)="prevPage()"
+            [disabled]="currentPage === 1">Previous</button>
+          <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+          <button class="btn btn-outline-secondary" (click)="nextPage()"
+            [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!showFirstTable">
+      <h5 class="fw-bold">DPR Status Details</h5>
+
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <p class="mb-0">
+            <strong>Count : </strong>{{ filteredStatusData1.length }}
+          </p>
+          <p class="mb-0">
+            <strong>Cumulative Schedule % Complete : </strong>{{ scheduleCumulative }}
+          </p>
+          <p class="mb-0">
+            <strong>Cumulative Performance % Complete : </strong>{{ dprCumulative }}
+          </p>
+
+        </div>
+        <button class="btn btn-primary  pull-right " (click)="goBack()">Back</button>
+        <div><i class="bi bi-funnel filter-div2 pull-right ms-2 iconfilter" (click)="toggleFilter()"></i></div>
+      </div>
+
+      <div class="table-responsive mt-3">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th *ngFor="let header of dprDetailsHeaders" (click)="sortData2(header)">{{header}}
+                <span *ngIf="sortColumn2 === header">
+                  <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection2 === 'asc',
+                  'bi bi-caret-down-fill': sortDirection2 === 'desc'
+                }"></i>
+                </span>
+                <input *ngIf="displayDetailFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filtersStatus[header]" (keyup)="applyDetailsFilter()" (keydown)="applyDetailsFilter()"
+                  (focus)="isFiltering = true" (blur)="isFiltering = false" placeholder="Filter">
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of paginatedData1">
+              <td>{{item.dpR_ID}}</td>
+              <td>{{item.activityId}}</td>
+              <td>{{item.boqNo}}</td>
+              <td>{{ item.date | date: 'd MMM y' }}</td>
+              <td>{{ item.totalQTY }}</td>
+              <td>{{ item.onDatePlannedQTY }}</td>
+              <td>{{ item.onDateActualAchievedQTY }}</td>
+              <td>{{ item.scheduleComplete }}</td>
+              <td>{{ item.performanceComplete }}</td>
+              <td>{{ item.manHours }}</td>
+
+              <td>
+                <ng-container *ngIf="item.material?.length; else noMaterial">
+                  <span *ngFor="let mat of item.material; let last = last">
+                    {{ mat }}<span *ngIf="!last">, </span>
+                  </span>
+                </ng-container>
+                <ng-template #noMaterial>—</ng-template>
+              </td>
+
+              <td>
+                <ng-container *ngIf="item.equipment?.length; else noEquip">
+                  <span *ngFor="let eq of item.equipment; let last = last">
+                    {{ eq }}<span *ngIf="!last">, </span>
+                  </span>
+                </ng-container>
+                <ng-template #noEquip>—</ng-template>
+              </td>
+            </tr>
+
+            <tr *ngIf="paginatedData1.length === 0">
+              <td class="text-center" colspan="10">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-start align-items-center mt-2" *ngIf="filteredStatusData1.length > 0">
+        <div class="d-flex align-items-center">
+          <label for="pageSize" class="mt-2 mb-0">Show</label>
+          <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+            (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+          <button class="btn btn-outline-secondary" (click)="prevPage()"
+            [disabled]="currentPage === 1">Previous</button>
+          <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+          <button class="btn btn-outline-secondary" (click)="nextPage()"
+            [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,624 @@
+<div [ngSwitch]="boqPageType">
+  <div *ngSwitchCase="'Boq'">
+    <div class="container mt-5">
+      <!-- <div class="d-flex">
+        <h5 class="fw-bold">BOQ Details</h5>
+      </div>
+      <div class="col-md-4 d-flex align-items-center mt-3"
+        *ngIf="roleName === 'Super Admin' || roleName == 'QAQC Admin' || roleName == 'Project Director' || roleName == 'Operational Director'">
+        <label for="department" class=" me-2 font-weight-bold fw-bold">Project:</label>
+        <select class="form-select" [(ngModel)]="selectedProject" (ngModelChange)="onProjectChange(selectedProject)">
+          <option value="undefined" disabled selected>Select Project</option>
+          <option *ngFor="let option of projects" [value]="option.projectNumber">{{ option.projectName }}</option>
+        </select>
+      </div> -->
+      
+      
+      
+      <div class="project-header-bar"
+     *ngIf="roleName === 'Super Admin' || roleName == 'QAQC Admin' || 
+            roleName == 'Project Director' || roleName == 'Operational Director'">
+
+  <!-- LEFT : Title -->
+  <div class="title">
+    BOQ Details
+  </div>
+
+  <!-- RIGHT : Dropdown -->
+  <div class="right-section">
+
+    <div class="project-select">
+      <select class="form-select"
+              [(ngModel)]="selectedProject"
+              (ngModelChange)="onProjectChange(selectedProject)">
+
+        <option [ngValue]="null" disabled>
+          Select Project Name
+        </option>
+
+        <option *ngFor="let option of projects"
+                [ngValue]="option.projectNumber">
+          {{ option.projectName }}
+        </option>
+
+      </select>
+    </div>
+
+  </div>
+</div>
+
+
+
+      <div class="row mt-3" *ngIf="allowBoqDrill">
+        <div class="col-lg-6 col-md-6 col-12">
+          <div class="card p-3 h-100">
+            <h6>Cummulative BOQ Progress</h6>
+            <div class="d-flex justify-content-center w-100">
+              <div class="radial-chart animate-fill" [style.--percent]="cummulativeBoq">
+                <div class="radial-inner">
+                  <span id="progressValue">{{cummulativeBoq}}%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="col-lg-6 col-md-6 col-12">
+          <div class="card p-3 h-100">
+            <h6 class="mb-3">BOQ Status</h6>
+            <!-- Yet to Start -->
+            <div class="status-item mb-4">
+              <div class="title">
+                <div><span class="text-danger"></span> Yet to Start</div>
+                <span>{{boqCounts.notStart.count}} ({{boqCounts.notStart.percentage}}%)</span>
+              </div>
+              <div class="progress mt-1">
+                <div class="progress-bar bg-danger" id="bar3" [style.width.%]="boqCounts.notStart.percentage"></div>
+              </div>
+            </div>
+
+            <!-- In Progress -->
+            <div class="status-item mb-4">
+              <div class="title">
+                <div><span class="text-warning"></span> In Progress</div>
+                <span>{{boqCounts.inprogress.count}} ({{boqCounts.inprogress.percentage}}%)</span>
+              </div>
+              <div class="progress mt-1">
+                <div class="progress-bar bg-warning" id="bar2" [style.width.%]="boqCounts.inprogress.percentage"></div>
+              </div>
+            </div>
+
+            <!-- Completed -->
+            <div class="status-item mb-3">
+              <div class="title">
+                <div><span class="text-success"></span> Completed</div>
+                <span>{{boqCounts.completed.count}} ({{boqCounts.completed.percentage}}%)</span>
+              </div>
+              <div class="progress mt-1">
+                <div class="progress-bar bg-success" id="bar1" [style.width.%]="boqCounts.completed.percentage"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="mb-0"> {{boqTitle}} BOQ Count : {{filteredBoqData.length}}</h6>
+          </div>
+          <div class="d-flex">
+            <select class="form-select " [(ngModel)]="boqType" (change)="swtichBoqStatus()">
+              <option value="" disabled selected>Select Status</option>
+              <option *ngFor="let option of boqStatusList" [value]="option.statusCode">{{ option.statusName | uppercase
+                }}
+              </option>
+            </select>
+            <input type="text" class="form-control border-none" placeholder="Search ..." [(ngModel)]="searchValue1"
+              (keyup)="globalSearch()">
+            <button class="btn btn-primary createBtn " style="line-height: 0.5px !important"
+              (click)="exportProjectsData()" ngbTooltip="Export Data">
+              <i class="bi bi-file-earmark-arrow-up"></i> Export
+            </button>
+            <i class="bi bi-funnel filter-header-icon" (click)="toggleFilter()"></i>
+          </div>
+        </div>
+        <div class="boq-indication-wrapper mt-3">
+          <h4 class="boq-indication-title">BOQ Workdone Indication</h4>
+
+          <div class="color-indicator-container">
+            <div class="d-flex">
+              <div class="zero box-content"></div>
+              <div class="color-Name">0%</div>
+            </div>
+            <div class="d-flex">
+              <div class="low box-content"></div>
+              <div class="color-Name">1–25%</div>
+            </div>
+            <div class="d-flex">
+              <div class="middle box-content"></div>
+              <div class="color-Name">26–50%</div>
+            </div>
+            <div class="d-flex">
+              <div class="above box-content"></div>
+              <div class="color-Name">51–90%</div>
+            </div>
+            <div class="d-flex">
+              <div class="done box-content"></div>
+              <div class="color-Name">91–100%</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="table-responsive mt-3">
+
+
+          <!-- <table class="table table-hover mt-2">
+            <thead class="table-dark" style="z-index: 1 !important;">
+              <tr>
+                <th *ngFor="let header of boqHeaders" class="text-left custom-header" (click)="sortData(header)">
+                  {{ header }}
+                  <span *ngIf="sortColumn === header"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span>
+                  <input *ngIf="displayFilter" type="text" class="form-control form-control-sm mt-1"
+                    [(ngModel)]="filters[header]" (input)="applyFilter()" (focus)="isFiltering = true"
+                    (blur)="isFiltering = false" placeholder="Filter">
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr (click)="getActivityByBoq(boq.boqNo)" *ngFor="let boq of paginatedBoqData; let i = index;"
+                class="text-center justify-content-center">
+                <td class="me-auto">
+                  <div class="position-relative ">
+                    <div class="custom-progress-chart" id="donut2"
+                      [style.--progress-color]="setBoqStatusColor(boq.workDonePercent)"
+                      [ngStyle]="{'--percent': boq.workDonePercent}"></div>
+                    <span class="custom-progress-chart-label" id="donut-label"> {{ boq.workDonePercent }}%</span>
+                  </div>
+                </td>
+                <td class="text-left">{{ boq.boqNo}}</td>
+                <td>
+                  <div>
+                    <ng-container *ngIf="expandedRows[i]; else truncated">
+                      {{ boq.description }}
+                    </ng-container>
+                    <ng-template #truncated>
+                      {{ boq.description | slice:0:50 }}<span *ngIf="boq.description?.length > 60">...</span>
+                    </ng-template>
+
+                    <span *ngIf="boq.description?.length > 50" class="text-primary" style="cursor: pointer;"
+                      (click)="toggleExpand(i, $event)">
+                      {{ expandedRows[i] ? ' Show Less' : ' Read More' }}
+                    </span>
+                  </div>
+                </td>
+                <td class="text-left">{{boq.boQ_QTY}}</td>
+                <td class="text-left">{{boq.workDone}}</td>
+                <td class="tect-left">{{boq.unit}}</td>
+                <td class="text-left">{{boq.system}}</td>
+                <td class="text-left">{{boq.discipline}}</td>
+                <td class="text-left">{{boq.revisedQty}}</td>
+                <td class="text-left">{{boq.workCompleted == 'Completed' ? 'Y' : 'N'}}</td>
+                <td class="text-left">{{boq.inProgress == 'In Progress'? 'Y' : 'N'}}</td>
+                <td class="text-left">{{boq.yetToStart == 'Yet to Start' ? 'Y' : 'N'}}</td>
+                <td class="text-left">{{boq.type}}</td>
+
+              </tr>
+              <tr *ngIf="paginatedBoqData.length === 0">
+                <td colspan="13" class="text-center">No data found</td>
+              </tr>
+            </tbody>
+          </table> -->
+        
+        <div class="table-responsive mt-3">
+
+  <table class="table table-hover mt-2">
+    <thead class="table-dark" style="z-index: 1 !important;">
+      <tr>
+
+        <!-- ✅ S.No Column -->
+        <th class="text-left custom-header">S.No</th>
+
+        <th *ngFor="let header of boqHeaders"
+            class="text-left custom-header"
+            (click)="sortData(header)">
+          
+          {{ header }}
+
+          <span *ngIf="sortColumn === header">
+            <i [ngClass]="{
+              'bi bi-caret-up-fill': sortDirection === 'asc',
+              'bi bi-caret-down-fill': sortDirection === 'desc'
+            }"></i>
+          </span>
+
+          <input *ngIf="displayFilter"
+                 type="text"
+                 class="form-control form-control-sm mt-1"
+                 [(ngModel)]="filters[header]"
+                 (input)="applyFilter()"
+                 (focus)="isFiltering = true"
+                 (blur)="isFiltering = false"
+                 placeholder="Filter">
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr (click)="getActivityByBoq(boq.boqNo)"
+          *ngFor="let boq of paginatedBoqData; let i = index;"
+          class="text-center justify-content-center">
+
+        <!-- ✅ S.No Value (Pagination Safe) -->
+        <td>
+          {{ (currentPage - 1) * pageSize + i + 1 }}
+        </td>
+
+        <!-- Progress -->
+        <td class="me-auto">
+          <div class="position-relative">
+            <div class="custom-progress-chart"
+                 id="donut2"
+                 [style.--progress-color]="setBoqStatusColor(boq.workDonePercent)"
+                 [ngStyle]="{'--percent': boq.workDonePercent}">
+            </div>
+
+            <span class="custom-progress-chart-label" id="donut-label">
+              {{ boq.workDonePercent }}%
+            </span>
+          </div>
+        </td>
+
+        <td class="text-left">{{ boq.boqNo }}</td>
+
+        <td>
+          <div>
+            <ng-container *ngIf="expandedRows[i]; else truncated">
+              {{ boq.description }}
+            </ng-container>
+
+            <ng-template #truncated>
+              {{ boq.description | slice:0:50 }}
+              <span *ngIf="boq.description?.length > 60">...</span>
+            </ng-template>
+
+            <span *ngIf="boq.description?.length > 50"
+                  class="text-primary"
+                  style="cursor: pointer;"
+                  (click)="toggleExpand(i, $event)">
+              {{ expandedRows[i] ? ' Show Less' : ' Read More' }}
+            </span>
+          </div>
+        </td>
+
+        <td class="text-left">{{ boq.boQ_QTY }}</td>
+        <td class="text-left">{{ boq.workDone }}</td>
+        <td class="tect-left">{{ boq.unit }}</td>
+        <td class="text-left">{{ boq.system }}</td>
+        <td class="text-left">{{ boq.discipline }}</td>
+        <td class="text-left">{{ boq.revisedQty }}</td>
+
+        <td class="text-left">
+          {{ boq.workCompleted == 'Completed' ? 'Y' : 'N' }}
+        </td>
+
+        <td class="text-left">
+          {{ boq.inProgress == 'In Progress' ? 'Y' : 'N' }}
+        </td>
+
+        <td class="text-left">
+          {{ boq.yetToStart == 'Yet to Start' ? 'Y' : 'N' }}
+        </td>
+
+        <td class="text-left">{{ boq.type }}</td>
+
+      </tr>
+
+      <!-- No Data -->
+      <tr *ngIf="paginatedBoqData.length === 0">
+        <td colspan="14" class="text-center">No data found</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+</div>
+        </div>
+        <div class="d-flex justify-content-between mb-3" *ngIf="paginatedBoqData.length > 0">
+          <div class="d-flex align-items-center">
+            <input type="checkbox" [(ngModel)]="showPagination" (change)="switchPagination($event)" id="pagination"
+              class="large-checkbox btn">
+            <label for="pagination" class="mr-3">Show Pagination</label>
+          </div>
+
+          <div class="d-flex justify-content-start align-items-center mb-3 " *ngIf="showPagination">
+            <div class="d-flex align-items-center">
+              <label for="pageSize" class="mt-2 mb-0">Show</label>
+              <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+                (change)="updatePageSize(pageSize)">
+                <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+              </select>
+            </div>
+
+            <div class="ms-2 d-flex align-items-center">
+              <button class="btn btn-outline-secondary" (click)="prevPage()"
+                [disabled]="currentPage === 1">Previous</button>
+              <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+              <button class="btn btn-outline-secondary" (click)="nextPage()"
+                [disabled]="currentPage === totalPages()">Next</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div *ngSwitchCase="'Activity'">
+    <div class="container mt-5">
+      <div class="d-flex">
+        <h5 class="fw-bold">Activity Details</h5>
+      </div>
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="mb-0">Activity Count : {{filteredActData.length}}</h6>
+        </div>
+        <div class="d-flex">
+          <input type="text" class="form-control border-none" placeholder="Search ..." [(ngModel)]="searchValue2"
+            (keyup)="globalSearch()">
+          <button class="btn" style="margin-left: 12px;" (click)="navigationBack('Boq')">Back</button>
+        </div>
+      </div>
+      <div class="table-responsive mt-3">
+        <table class="table table-hover mt-2">
+          <thead class="table-dark" style="z-index: 1 !important;">
+            <tr>
+              <th *ngFor="let header of activityHeaders" class="text-left custom-header" (click)="sortData(header)">
+                {{ header }}
+                <span *ngIf="sortColumn === header"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let activity of paginatedActData; let i = index;" class="text-center justify-content-center"
+              (click)="getAllActSubmission(activity.uuuP6ActivityId)">
+              <td class="me-auto">
+                <div class="position-relative ">
+                  <div class="custom-progress-chart" id="donut2"
+                    [style.--progress-color]="setBoqStatusColor(activity.schedulePercentage)"
+                    [ngStyle]="{'--percent': activity.schedulePercentage}"></div>
+                  <span class="custom-progress-chart-label" id="donut-label"> {{ activity.schedulePercentage.toFixed(1)
+                    }}%</span>
+                </div>
+              </td>
+              <td>{{selectedBoqNo}}</td>
+              <td>{{activity.uuuP6ActivityId}}</td>
+              <td>
+                {{ activity.uuuP6ActivityName
+                ? (activity.uuuP6ActivityName | slice:0:(truncatedRow[i] ? activity?.uuuP6ActivityName.length :
+                truncateLimit))
+                : 'N/A' }}
+                <span
+                  *ngIf="!truncatedRow[i] && activity.uuuP6ActivityName && activity?.uuuP6ActivityName.length > truncateLimit">...</span>
+                <span *ngIf="activity?.uuuP6ActivityName && activity?.uuuP6ActivityName.length > truncateLimit"
+                  style="cursor: pointer" class="text-primary" (click)="truncatedRow[i] = !truncatedRow[i];">
+                  {{ truncatedRow[i] ? 'Show Less' : 'Read More' }}
+                </span>
+
+              </td>
+              <td>{{activity.qty}}</td>
+              <td>{{activity.activityBOQQty.toFixed(2)}}</td>
+              <td>{{activity.system}}</td>
+              <td>{{activity.divisions}}</td>
+              <td>{{activity.uuuP6PlannedStart | date:'d MMM y'}}</td>
+              <td>{{activity.uuuP6PlannedFinish | date:'d MMM y'}}</td>
+
+            </tr>
+            <tr *ngIf="paginatedActData.length === 0">
+              <td colspan="12" class="text-center">No data found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-start align-items-center mb-3 " *ngIf="paginatedActData.length > 0">
+        <div class="d-flex align-items-center">
+          <label for="pageSize" class="mt-2 mb-0">Show</label>
+          <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+            (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+          <button class="btn btn-outline-secondary" (click)="prevPage()"
+            [disabled]="currentPage === 1">Previous</button>
+          <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+          <button class="btn btn-outline-secondary" (click)="nextPage()"
+            [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngSwitchCase="'Activity_Submission'">
+    <div class="container mt-5">
+      <div class="d-flex">
+        <h5 class="fw-bold">Activity Submission Details</h5>
+      </div>
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="mb-0">Activity Submission Count : {{filteredActSubData.length}}</h6>
+        </div>
+        <div class="d-flex">
+          <input type="text" class="form-control border-none" placeholder="Search ..." [(ngModel)]="searchValue3"
+            (keyup)="globalSearch()">
+          <button class="btn" style="margin-left: 12px;" (click)="navigationBack('Activity')">Back</button>
+        </div>
+      </div>
+      <div class="table-responsive mt-3">
+        <table class="table table-hover mt-2">
+          <thead class="table-dark" style="z-index: 1 !important;">
+            <tr>
+              <th *ngFor="let header of actSubmissionHeaders" class="text-left custom-header"
+                (click)="sortData(header)">
+                {{ header }}
+                <span *ngIf="sortColumn === header"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let activity of paginatedActSubData; let i = index;" class="text-center justify-content-center">
+
+              <td>{{selectedBoqNo}}</td>
+              <td>{{activity.activityId}}</td>
+              <td>{{activity.executedQty}}</td>
+              <td>{{activity.createdAt | date:'d MMM y'}}</td>
+              <td>{{activity.siteEngineerName}}</td>
+              <td>{{activity.comments}}</td>
+            </tr>
+            <tr *ngIf="paginatedActSubData.length === 0">
+              <td colspan="12" class="text-center">No data found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-start align-items-center mb-3 " *ngIf="paginatedActSubData.length > 0">
+        <div class="d-flex align-items-center">
+          <label for="pageSize" class="mt-2 mb-0">Show</label>
+          <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+            (change)="updatePageSize(pageSize)">
+            <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+          </select>
+        </div>
+
+        <div class="ms-2 d-flex align-items-center">
+          <button class="btn btn-outline-secondary" (click)="prevPage()"
+            [disabled]="currentPage === 1">Previous</button>
+          <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+          <button class="btn btn-outline-secondary" (click)="nextPage()"
+            [disabled]="currentPage === totalPages()">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="container mt-5">
+    <div class="table-container table-bordered">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">Sn</th>
+            <th rowspan="2">Activity ID</th>
+            <th rowspan="2">BOQ Ref. No.</th>
+            <th rowspan="2">Description</th>
+            <th rowspan="2">Unit</th>
+            <th rowspan="2">Total Qty</th>
+            <th colspan="3" class="mir-header">MIR</th>
+            <th colspan="3" class="fir-header">FIR</th>
+          </tr>
+          <tr>
+            <th>Previous Qty</th>
+            <th>Current Qty</th>
+            <th>Cumulative Qty</th>
+            <th>Previous Qty</th>
+            <th>Current Qty</th>
+            <th>Cumulative Qty</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of tableData; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ row.activityId }}</td>
+            <td>{{ row.boqRef }}</td>
+            <td>{{ row.description }}</td>
+            <td>{{ row.unit }}</td>
+            <td>{{ row.totalQty }}</td>
+            <td>{{ row.mir.previousQty }}</td>
+            <td>{{ row.mir.currentQty }}</td>
+            <td>{{ row.mir.cumulativeQty }}</td>
+            <td>{{ row.fir.previousQty }}</td>
+            <td>{{ row.fir.currentQty }}</td>
+            <td>{{ row.fir.cumulativeQty }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+   </div> -->
+
+
+<!-- <div id="myRepeater">
+  <div class="repeater-header ">
+    <p class="mb-0"> <strong> {{boqTitle}} BOQ Count : {{filteredBoqData.length}}</strong></p>
+  </div>
+
+  <div class="repeater-viewport modern-table">
+    <table class="table table-hover mt-2">
+      <thead class="table-dark" style="z-index: 1 !important;">
+        <tr>
+          <th *ngFor="let header of actSubmissionHeaders" class="text-left custom-header" (click)="sortData(header)">
+            {{ header }}
+            <span *ngIf="sortColumn === header"> <i [ngClass]="{
+            'bi bi-caret-up-fill': sortDirection === 'asc',
+            'bi bi-caret-down-fill': sortDirection === 'desc'
+          }"></i></span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let activity of paginatedActSubData; let i = index;" class="text-center justify-content-center">
+
+          <td>{{selectedBoqNo}}</td>
+          <td>{{activity.activityId}}</td>
+          <td>{{activity.executedQty}}</td>
+          <td>{{activity.createdAt | date:'d MMM y'}}</td>
+          <td>{{activity.siteEngineerName}}</td>
+          <td>{{activity.comments}}</td>
+        </tr>
+        <tr *ngIf="paginatedActSubData.length === 0">
+          <td colspan="12" class="text-center">No data found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="repeater-footer">
+    <div class="repeater-footer-left">
+      <div class="d-flex align-items-center gap-1">
+        <input type="checkbox" [(ngModel)]="showPagination" (change)="switchPagination($event)" id="pagination"
+          class="large-checkbox btn">
+        <label for="pagination">Show Pagination</label>
+      </div>
+    </div>
+    <div class="repeater-footer-right">
+      <ng-container *ngIf="showPagination">
+        <div class="d-flex justify-content-start align-items-center mb-3 " *ngIf="paginatedActSubData.length > 0">
+          <div class="d-flex align-items-center">
+            <label for="pageSize" class="mt-2 mb-0">Show</label>
+            <select id="pageSize" class="form-select ms-2 mt-2" [(ngModel)]="pageSize"
+              (change)="updatePageSize(pageSize)">
+              <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+            </select>
+          </div>
+
+          <div class="ms-2 d-flex align-items-center">
+            <button class="btn btn-outline-secondary" (click)="prevPage()"
+              [disabled]="currentPage === 1">Previous</button>
+            <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+            <button class="btn btn-outline-secondary" (click)="nextPage()"
+              [disabled]="currentPage === totalPages()">Next</button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+</div> -->

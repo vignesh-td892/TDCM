@@ -1,0 +1,92 @@
+<div class="mt-5">
+  <div class="d-flex w-100">
+    <h5 class="fw-bold mb-0">Interim Payment Certificate</h5>
+  </div>
+  <div class="d-flex justify-content-between mt-3">
+    <h6><b>IPC NO : </b> {{currentIPCNumber || '-'}}</h6>
+    <div class="d-flex">
+      <button class="btn btn-success" style="margin-right: 12px;" [disabled]="flowStatus != 3"
+        (click)="generateIPC()">Generate</button>
+      <button class="btn btn-success" style="margin-right: 12px;" (click)="generateInvoice()"
+        [disabled]="flowStatus != 4">Generate Invoice</button>
+      <!-- [disabled]="!isFreezeGenerate" -->
+    </div>
+  </div>
+  <div class="table-responsive my-3">
+
+    <table class="table table-bordered text-center align-middle">
+      <thead class="thead-fixed">
+        <!-- Header Groups -->
+        <tr>
+          <th *ngFor="let group of headerGroups" [attr.colspan]="group.colspan > 0 ? group.colspan : null"
+            [attr.rowspan]="group.colspan === 0 ? 2 : null" class="text-center">
+            {{ group.title }}
+          </th>
+        </tr>
+
+        <!-- Sub Headers -->
+        <tr>
+          <!-- <th>
+            <input type="checkbox" [(ngModel)]="selectAll" (change)="toggleSelectAll()" />
+          </th> -->
+          <th *ngFor="let header of headers" class="">
+            {{ header }}
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of boqData">
+          <!-- <td>
+            <input type="checkbox" [(ngModel)]="item.selected" (change)="checkIfAllSelected()" />
+          </td> -->
+
+          <td>{{ item.boqno }}</td>
+          <td class="text-start">{{ item.boqDescription }}</td>
+          <td>{{ item.unit }}</td>
+
+          <td>{{ item.contractQty }}</td>
+          <td>{{ item.rate }}</td>
+          <td>{{ item.contractQty * item.rate }}</td>
+
+          <!-- <td>{{ item.ipcCummulativeQty }}</td> -->
+          <td>{{getFirCummulative(item.editableFirQty, item.ipcPreviousQty)}}</td>
+          <td>{{ getFirCummulative(item.editableFirQty, item.ipcPreviousQty) * item.rate }}</td>
+
+          <td>{{ item.ipcPreviousQty }}</td>
+          <td>{{ item.ipcPreviousQty * item.rate }}</td>
+
+          <td>
+            <!-- <input type="number" [min]="0" [max]="item.ipaCurrentQty" (ngModelChange)="onQtyChange(item)"
+              [style.width.px]="100" [(ngModel)]="item.editableFirQty" class="form-control text-end" /> -->
+            <!-- <input type="number" [min]="0" [max]="item.baseIpaCurrentQty" [style.width.px]="100"
+              class="form-control text-end" [(ngModel)]="item.editableFirQty" [disabled]="flowStatus != 3" (focus)="clearIfZero(item)"
+              (input)="restrictToBaseQty($event, item)" /> -->
+            <input type="number" [min]="0" [style.width.px]="100" class="form-control text-end"
+              [(ngModel)]="item.editableFirQty" [disabled]="flowStatus != 3" />
+          </td>
+          <td>{{ getTotalAmount(item) | number: '1.2-2' }}</td>
+          <td>{{item.variance}}</td>
+        </tr>
+      </tbody>
+      <tfoot class="tfoot-fixed">
+        <tr class="fw-bold">
+          <td colspan="5">Total</td>
+          <td colspan="1">{{boqAmount | number : '1.2-2'}}</td>
+          <!-- <td colspan="1" class="text-end">Cumulative Total</td> -->
+          <td colspan="1" class="text-end"></td>
+          <td>{{ getCumulativeTotal() | number: '1.2-2' }}</td>
+
+          <!-- <td colspan="1" class="text-end">Previous Total</td> -->
+          <td colspan="1" class="text-end"></td>
+          <td>{{ getPreviousTotal() | number: '1.2-2' }}</td>
+
+          <td colspan="1" class="text-end"></td>
+          <!-- <td colspan="2" class="text-end">Current Total</td> -->
+          <td>{{ getGrandTotal() | number: '1.2-2' }}</td>
+          <td colspan="1" class="text-end"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

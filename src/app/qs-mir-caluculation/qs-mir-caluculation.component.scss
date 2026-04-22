@@ -1,0 +1,13 @@
+button{
+    color: #ffffff !important;
+}
+
+.height-auto{
+    height: auto !important;
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto ;
+}
+.disabled-row {
+  pointer-events: none;
+}

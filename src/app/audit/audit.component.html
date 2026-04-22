@@ -1,0 +1,86 @@
+<div class="container mt-5">
+  <!-- Tab navigation -->
+  <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button"
+        role="tab" aria-controls="login" [ngClass]="{ 'active': activeTab === 'login' }" (click)="setActiveTab('login')">
+        Login Logs
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="error-tab" data-bs-toggle="tab" data-bs-target="#error" type="button"
+        role="tab" aria-controls="error" [ngClass]="{ 'active': activeTab === 'error' }" (click)="setActiveTab('error')">
+        Error Logs
+      </button>
+    </li>
+  </ul>
+
+  <!-- Tab content -->
+  <div class="tab-content mt-3">
+    <div class="tab-pane fade" [ngClass]="{'show active': activeTab === 'login'}" id="login" role="tabpanel">
+      <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+        <table class="table table-hover mt-2 customTable">
+          <thead class="table-header">
+            <tr>
+              <th class="text-left">S.No</th>
+              <th class="text-left">Login Information</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let log of getPaginatedData(), let i = index">
+              <tr>
+                <td class="text-left">{{ i + 1 }}</td>
+                <td class="text-left">{{ log }}</td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-pane fade" [ngClass]="{'show active': activeTab === 'error'}" id="error" role="tabpanel">
+      <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+        <table class="table table-hover mt-2 customTable">
+          <thead class="table-header">
+            <tr>
+              <th class="text-left">S.No</th>
+              <th class="text-left">Error Information</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngFor="let error of getPaginatedData(), let i = index">
+              <tr>
+                <td class="text-left">{{ i + 1 }}</td>
+                <td class="text-left">{{ error }}</td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div class="d-flex justify-content-start gap-3 mt-2" *ngIf="activeTab === 'login' || activeTab === 'error'">
+    <div class="form-group d-flex align-items-center">
+      <label for="entriesPerPage" class="me-2">Show</label>
+      <select id="entriesPerPage" class="form-select entrySelect d-inline" [(ngModel)]="pageSize" (change)="updatePageSize()">
+        <option *ngFor="let size of pageSizes" [value]="size" [selected]="size === pageSize">{{ size }}</option>
+      </select>
+    </div>
+
+    <ul class="pagination mb-0">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="prevPage()">Previous</button>
+      </li>
+
+      <li class="page-item" *ngFor="let page of [].constructor(totalPages()); let i = index" [class.active]="currentPage === (i + 1)">
+        <button class="page-link" (click)="setPage(i + 1)">{{ i + 1 }}</button>
+      </li>
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages()">
+        <button class="page-link" (click)="nextPage()">Next</button>
+      </li>
+    </ul>
+  </div>
+</div>

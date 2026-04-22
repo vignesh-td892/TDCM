@@ -1,0 +1,23 @@
+<div class="acc-deactivate">
+  <h4 class="title">Account Deactivate</h4>
+
+  <form [formGroup]="deactivateForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-row">
+      <label for="userId">User ID</label>
+      <input id="userId" type="text" formControlName="userId" />
+      <div class="error" *ngIf="submitted && f.userId.errors">
+        User ID is required
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" />
+      <div class="error" *ngIf="submitted && f.password.errors">
+        Password is required
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">Deactivate</button>
+  </form>
+</div>

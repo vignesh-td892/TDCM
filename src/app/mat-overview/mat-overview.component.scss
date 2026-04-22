@@ -1,0 +1,31 @@
+// .pull-right{
+//     margin-left: auto;
+// }
+// .pull-left{
+//    width: -webkit-fill-available;
+// }
+// th{
+//     position: relative !important;
+// }
+// .filter-div{
+//     justify-content: end;
+//     display: flex;
+//     font-size: 24px;
+//     margin-right: 44px;
+//     top: 13px;
+//     position: relative;
+// }
+// .filter-div.pull-right{
+//     top: auto;
+// }
+
+.iconfilter{
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.table-responsive{
+  height: auto !important;
+  min-height: 200px !important;
+  max-height: 55vh !important;
+}

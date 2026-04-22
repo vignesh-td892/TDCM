@@ -1,0 +1,237 @@
+<div class="container mt-5">
+  <h5 class="fw-bold">Issue Status</h5>
+  <div class="d-flex justify-content-between">
+    <p class="mt-2"><strong>Count : </strong> {{filteredEmployees.length}} </p>
+    <div class="d-flex align-items-center">
+      <input type="text" class="form-control w-100 h-100" placeholder="Search ..." [(ngModel)]="searchQuery">
+      <i class="bi bi-funnel iconfilter ms-2" (click)="toggleFilter()"></i>
+    </div>
+  </div>
+
+  <div class="d-flex mt-2">
+    <div class="card shadow-lg p-3" style="flex: 1;">
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead class="table-primary">
+            <tr>
+              <th (click)="sortData('empID')">Emp ID<span *ngIf="sortColumn === 'empID'"> <i [ngClass]="{
+                'bi bi-caret-up-fill': sortDirection === 'asc',
+                'bi bi-caret-down-fill': sortDirection === 'desc'
+              }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Emp ID']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('empName')">Emp Name<span *ngIf="sortColumn === 'empName'"> <i [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Emp Name']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('actId')">Activity Id<span *ngIf="sortColumn === 'actId'"> <i [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Act Id']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('position')">Position<span *ngIf="sortColumn === 'position'"> <i [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Position']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('location')">Location<span *ngIf="sortColumn === 'location'"> <i [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Location']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('reportingManager')">Reporting Manager<span
+                  *ngIf="sortColumn === 'reportingManager'"> <i [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Reporting Manager']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('issueRaisedBySiteEngineer')">Issue Description<span
+                  *ngIf="sortColumn === 'issueRaisedBySiteEngineer'"> <i [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Issue Description']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('issueId')">Issue ID<span *ngIf="sortColumn === 'issueId'"> <i [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+  'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Issue ID']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('issueType')">Issue Type<span *ngIf="sortColumn === 'issueType'"> <i [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Issue Type']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('issueDate')">Issue Date<span *ngIf="sortColumn === 'issueDate'"> <i [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Issue Date']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('reportingManagerResponce')">Reporting Manager Response<span
+                  *ngIf="sortColumn === 'reportingManagerResponce'"> <i [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Reporting Manager Response']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('responseDate')">Response Date<span *ngIf="sortColumn === 'responseDate'"> <i
+                    [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Response Date']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('currentStatus')">Current Status<span *ngIf="sortColumn === 'currentStatus'"> <i
+                    [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Current Status']" placeholder="Filter">
+              </th>
+
+              <th (click)="sortData('priorityLevel')">Priority<span *ngIf="sortColumn === 'priorityLevel'"> <i
+                    [ngClass]="{
+                         'bi bi-caret-up-fill': sortDirection === 'asc',
+                         'bi bi-caret-down-fill': sortDirection === 'desc'
+                       }"></i></span>
+                <input *ngIf="isShowFilter" type="text" class="form-control form-control-sm mt-1"
+                  [(ngModel)]="filters['Priority']" placeholder="Filter">
+              </th>
+
+              <th>Image</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let issue of filteredEmployees;">
+              <td>{{ issue.empID }}</td>
+              <td>{{ issue.empName }}</td>
+              <td>{{ issue.activityID }}</td>
+              <td>{{ issue.position }}</td>
+              <td>{{ issue.location }}</td>
+              <td>{{ issue.reportingManager }}</td>
+              <td>{{ issue.issueRaisedBySiteEngineer }}</td>
+              <td>{{ issue.issueId }}</td>
+              <td>{{ issue.issueType }}</td>
+              <td>{{ issue.issueDate | date : 'd MMM y, hh:mm a'}}</td>
+              <td>{{ issue.reportingManagerResponse }}</td>
+              <td>{{ issue.responseDate | date : 'd MMM y, hh:mm a' }}</td>
+              <td>{{ issue.currentStatus }}</td>
+              <td>{{issue.priorityLevel}}</td>
+              <td><img *ngIf="issue.issuePictureFilepath?.length" [src]="baseImageUrl + issue.issuePictureFilepath[0]"
+                  alt="Issue Image" width="100" height="100" style="object-fit: cover;" /></td>
+              <td class="">
+                <div class="d-flex align-items-center justify-content-center">
+                  <button *ngIf="!issue.isApprovedOrRejected" class="btn-link mt-3" ngbTooltip="Approve"
+                    (click)="openModal('approve', issue, statusModal)"> <i class="fas fa-check-circle"></i></button>
+                  <button *ngIf="!issue.isApprovedOrRejected" class="btn-link mt-3" ngbTooltip="Reject"
+                    (click)="openModal('reject', issue, statusModal)"><i class="fas fa-times-circle"></i></button>
+                  <span *ngIf="issue.isApprovedOrRejected">
+                    <i *ngIf="issue.isApprovedOrRejected === 'Approved'" class="fas fa-check-circle"></i> Approved
+                    <i *ngIf="issue.isApprovedOrRejected === 'Rejected'" class="fas fa-times-circle"></i> Rejected
+                  </span>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="filteredEmployees.length === 0">
+              <td class="text-center" colspan="15">No Data Found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="d-flex justify-content-start gap-3 mt-2" *ngIf="filteredIssues.length > 0">
+    <div class="form-group d-flex align-items-center">
+      <label for="entriesPerPage" class="me-2">Show</label>
+      <select id="entriesPerPage" class="form-select entrySelect d-inline" [(ngModel)]="pageSize"
+        (change)="updatePageSize()">
+        <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+      </select>
+    </div>
+
+    <!-- <ul class="pagination mb-0">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="prevPage()">Previous</button>
+      </li>
+      <li class="page-item" *ngFor="let page of [].constructor(totalPages()); let i = index" [class.active]="currentPage === (i + 1)">
+        <button class="page-link" (click)="setPage(i + 1)">{{ i + 1 }}</button>
+      </li>
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages()">
+        <button class="page-link" (click)="nextPage()">Next</button>
+      </li>
+    </ul> -->
+
+    <div class="d-flex align-items-center">
+      <button class="btn btn-secondary" [disabled]="currentPage === 1" (click)="prevPage()">Previous</button>
+
+      <span class="mx-2">Page {{ currentPage }} of {{ totalPages() }}</span>
+
+      <button class="btn btn-secondary" [disabled]="currentPage === totalPages()" (click)="nextPage()">Next</button>
+    </div>
+
+  </div>
+</div>
+<ng-template #statusModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title" id="exampleModalLabel"> {{ action === 'approve' ? 'Approve Issue' : 'Reject Issue' }}</h5>
+    <button type="button" class="btn" (click)="modal.dismiss('cross click')">X</button>
+  </div>
+  <div class="modal-body">
+    <div class="form-group">
+      <label for="status">Select Status<span class="text-danger">*</span></label>
+      <select id="status" [(ngModel)]="selectedStatus" class="form-select"
+        [ngClass]="{ 'is-invalid': showValidation && !selectedStatus }" required>
+        <option value="undefined" disabled>Select</option>
+        <option *ngFor="let status of issueStatuses" [value]="status.id">{{ status.statusType }}</option>
+      </select>
+      <div *ngIf="showValidation && !selectedStatus" class="text-danger mt-1">Status is required.</div>
+    </div>
+    <div class="form-group">
+      <label for="comments">Comments<span class="text-danger">*</span></label>
+      <textarea id="comments" [(ngModel)]="comments" class="form-control"
+        [ngClass]="{ 'is-invalid': showValidation && !comments }" rows="4" required></textarea>
+    </div>
+    <div *ngIf="showValidation && !comments" class="text-danger mt-1">Comments are required.</div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss('cancel click')">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="submitStatus(modal)">{{ action === 'approve' ? 'Approve'
+      :'Reject' }}</button>
+  </div>
+</ng-template>

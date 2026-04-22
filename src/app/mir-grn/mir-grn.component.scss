@@ -1,0 +1,47 @@
+.table-dark {
+  background-color: #381F59 !important;
+}
+
+.table {
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.custom-header {
+  // background-color: #381F59;
+  color: white;
+  cursor: pointer;
+}
+
+.size {
+  background: #381F59 !important;
+}
+
+.pull-right {
+  margin-left: auto !important;
+  // background-color: #381F59 !important;
+  border: none;
+  box-shadow: none !important;
+}
+
+.text-left {
+  text-align: left !important;
+}
+
+button {
+  box-shadow: none !important;
+}
+
+.iconfilter {
+  font-size: 25px;
+  cursor: pointer !important;
+  margin-left: 8px !important;
+}
+
+.table-responsive {
+  height: auto !important;
+  min-height: 200px !important;
+  max-height: 55vh !important;
+}

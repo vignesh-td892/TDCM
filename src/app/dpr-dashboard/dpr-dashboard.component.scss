@@ -1,0 +1,12 @@
+.card {
+  border-radius: 8px;
+  border: none;
+  .chart-container {
+    width: 100%;
+    max-width: 400px; // Adjust size similar to the provided image
+  }
+  select {
+    width: 100%;
+    max-width: 200px; // Ensures dropdown is properly placed
+  }
+}

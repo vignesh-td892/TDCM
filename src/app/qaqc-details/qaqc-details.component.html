@@ -1,0 +1,57 @@
+<div class="container mt-4">
+  <h3 style="    margin-top: 50px !important;
+">{{ (roleName == "Super Admin") ? 'Site Engineers List' : 'QAQC Details' }}</h3>
+
+  <!-- Global Search & Filter Toggle Icon -->
+  <div class="d-flex justify-content-end align-items-center mb-2 gap-3">
+    <input type="text" class="form-control w-25" placeholder="Search..."
+           [(ngModel)]="searchTerm" />
+    <i class="bi bi-funnel" style="cursor: pointer; font-size: 1.5rem;"
+       (click)="toggleAllFilters()"></i>
+  </div>
+
+  <table class="table table-bordered table-hover">
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th *ngFor="let header of headers" style="cursor: pointer;">
+          <div (click)="sortData(header.key)">
+            {{ header.label }}
+            <span *ngIf="sortColumn === header.key">
+              {{ sortDirection === 'asc' ? '▲' : '▼' }}
+            </span>
+          </div>
+
+          <input *ngIf="showFilters" type="text" class="form-control form-control-sm mt-1"
+                 placeholder="Filter"
+                 [(ngModel)]="columnFilters[header.key]"
+                 (focus)="isFiltering = true"
+                 (blur)="isFiltering = false" />
+        </th>
+
+        <th>Multiple Devices</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let project of filteredProjects; let i = index">
+          <td>{{ i + 1 }}</td>
+        <td *ngFor="let header of headers">{{ project[header.key] }}</td>
+
+        <td>
+          <input type="checkbox"
+                 [(ngModel)]="project.allowMultiUser" 
+                 (change)="onCheckboxChange(project)" />
+        </td>
+
+        <td>
+          <button class="btn btn-primary btn-sm"
+                  (click)="updateProject(project)">
+            Update
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

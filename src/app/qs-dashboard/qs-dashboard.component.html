@@ -1,0 +1,70 @@
+ <div class="col-md-4 d-flex align-items-center mt-5"
+    *ngIf="roleName === 'QS Manager'">
+    <label for="department" class="me-2 font-weight-bold fw-bold">Project:</label>
+    <select class="form-select" [(ngModel)]="selectedProject" (change)="onProjectChange(selectedProject)">
+      <option value="undefined" disabled selected>Select Project</option>
+      <option *ngFor="let option of projects" [value]="option.projectNumber">{{ option.projectName }}</option>
+    </select>
+  </div>
+
+<div class="row container mt-5 over-view mb-2" *ngIf="this.projectNumber">
+  <h4>Overview MIR</h4>
+  <div class="col-lg-6 col-md-6 col-12 mt-2">
+    <div class="card p-3 shadow d-flex">
+      <h6 class="text-start">MIR Quantified</h6>
+
+      <apx-chart class="pie-chart mt-2" [series]="mirbarchartSeries" [chart]="chartOptionsBar"
+        [labels]="mirbarchartLabels" [dataLabels]="dataLabels" [title]="title" [colors]="colors"
+        [plotOptions]="plotOptions" [legend]="legend">
+      </apx-chart>
+    </div>
+  </div>
+  <div class="col-lg-6 col-md-6 col-12 mt-2">
+    <div class="card p-3 shadow d-flex">
+      <h6 class="text-start">FIR Quantified</h6>
+
+      <apx-chart class="pie-chart mt-2" [series]="firbarchartSeries" [chart]="chartOptionsBar"
+        [labels]="firbarchartLabels" [dataLabels]="dataLabels" [title]="title" [colors]="fircolors"
+        [plotOptions]="plotOptions" [legend]="legend">
+      </apx-chart>
+    </div>
+  </div>
+  <div class="col-lg-6 col-md-6 col-12 mt-2">
+    <div class="card p-3 shadow d-flex">
+      <h6>MIR Breakdown</h6>
+      <apx-chart style="display: flex; justify-content: center; align-items: center;"
+        [chart]="assignedChartOptions.chart" [series]="assignedChartOptions.series"
+        [labels]="assignedChartOptions.labels" [title]="assignedChartOptions.title"
+        [tooltip]="assignedChartOptions.tooltip" [legend]="assignedChartOptions.legend"
+        [plotOptions]="assignedChartOptions.plotOptions" [dataLabels]="assignedChartOptions.dataLabels"
+        [fill]="assignedChartOptions.fill" [colors]="assignedChartOptions.colors">
+      </apx-chart>
+
+    </div>
+
+  </div>
+  <div class="col-lg-6 col-md-6 col-12 mt-2">
+    <div class="card p-3 shadow d-flex">
+      <h6>FIR Breakdown</h6>
+      <apx-chart style="display: flex; justify-content: center; align-items: center;"
+        [chart]="FIRassignedChartOptions.chart" [series]="FIRassignedChartOptions.series"
+        [labels]="FIRassignedChartOptions.labels" [title]="FIRassignedChartOptions.title"
+        [tooltip]="FIRassignedChartOptions.tooltip" [legend]="FIRassignedChartOptions.legend"
+        [plotOptions]="FIRassignedChartOptions.plotOptions" [dataLabels]="FIRassignedChartOptions.dataLabels"
+        [fill]="FIRassignedChartOptions.fill" [colors]="colors">
+      </apx-chart>
+
+    </div>
+
+  </div>
+  <div class="col-lg-6 col-md-6 col-12 mt-2">
+    <div class="card p-3 shadow d-flex">
+      <h6>IPC Amount vs BOQ Amount</h6>
+      <apx-chart class="pie-chart mt-2" [series]="barChartOptions.series" [dataLabels]="barChartOptions.dataLabels"
+        [chart]="barChartOptions.chart" [xaxis]="barChartOptions.xaxis" [yaxis]="barChartOptions.yaxis"
+        [legend]="barChartOptions.legend">
+      </apx-chart>
+    </div>
+
+  </div>
+</div>

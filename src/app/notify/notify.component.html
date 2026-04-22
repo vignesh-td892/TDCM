@@ -1,0 +1,34 @@
+<!-- notify.component.html -->
+<div class="modal-header">
+  <h5 class="modal-title">Notifications</h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+</div>
+<div class="modal-body">
+  <!-- Clear All button -->
+  <div class="d-flex justify-content-end mb-3" *ngIf="notifications.length > 0">
+    <button class="btn" (click)="clearNotify()">Clear All</button>
+  </div>
+
+  <!-- Notifications list -->
+  <div *ngIf="notifications.length > 0; else noData">
+    <div class="notification" (click)="route(notification)" *ngFor="let notification of notifications">
+      <div class="icon">
+        <!-- Show different icons based on readYN value -->
+        <span *ngIf="notification.readYN === 0" class="unread-icon">🔔</span>
+        <span *ngIf="notification.readYN === 1" class="read-icon">✔️</span>
+      </div>
+      <div class="details">
+        <p><strong>Description:</strong> {{ notification.description }}</p>
+          <span class="date-time">
+        {{ notification.date }}
+          </span>
+      </div>
+       
+    </div>
+  </div>
+
+  <!-- No data message -->
+  <ng-template #noData>
+    <p>No notifications found.</p>
+  </ng-template>
+</div>

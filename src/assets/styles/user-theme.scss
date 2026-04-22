@@ -1,0 +1,213 @@
+@mixin userTheme {
+  // Define color variables for better maintenance
+  $primary-gold: #808000; // Dark gold for primary elements
+  $secondary-gold: #6B6B00; // Lighter gold for accents and hover states
+  $hover-gold: #999900; // Lighter shade of gold for hover effects
+  $light-gold: #F6E5A5; // Soft, light gold for backgrounds
+  $white: #ffffff;
+
+
+  .form-sections-container {
+    border: 1px #808000 solid;
+  }
+
+  table tr th {
+    background-color: #808000;
+    color: white;
+
+  }
+
+
+  // Header and Footer
+  .header {
+    background-color: $primary-gold !important;
+    color: $white !important;
+  }
+
+  .footer {
+    background-color: $primary-gold !important;
+    height: auto;
+    color: $white;
+  }
+
+  // Table Header and Child Header
+  .table-header th {
+    background-color: $primary-gold !important;
+    color: $white;
+  }
+
+  .child-header {
+    text-align: left;
+    font-weight: normal;
+    padding-right: 10px;
+    color: $white;
+    font-weight: 500;
+    background-color: $primary-gold;
+  }
+
+  // Sidebar
+  .sidebar {
+    background-color: $secondary-gold !important;
+  }
+
+  // Active Submenu
+  .active-submenu {
+    background-color: $secondary-gold !important;
+    color: $white !important;
+  }
+
+  // Navigation Links
+  .nav-item .nav-link.active {
+    background-color: $secondary-gold;
+    color: $white;
+  }
+
+  .nav-item .nav-link:hover {
+    background-color: $hover-gold;
+    color: $white;
+    cursor: pointer;
+  }
+
+  // Buttons
+  .btn {
+    line-height: 1;
+    background-color: $secondary-gold;
+    color: $white;
+    border-color: $secondary-gold;
+
+    &:active {
+      background-color: $secondary-gold;
+    }
+
+    &:hover {
+      background-color: $hover-gold;
+      border-color: $hover-gold;
+    }
+  }
+
+  .btn-link {
+    color: $secondary-gold; // Gold for links
+  }
+
+  // Modal Header and Body
+  .modal-header {
+    background-color: $secondary-gold !important;
+    color: $white;
+  }
+
+  .modal-body {
+    background-color: $light-gold !important;
+  }
+
+  // Modal Footer
+  .modal-footer {
+    background-color: $light-gold !important;
+  }
+
+  // Tables
+  .table-dark {
+    background-color: $secondary-gold !important;
+  }
+
+  // Custom Header
+  .custom-header {
+    background-color: $secondary-gold;
+    color: $white;
+    cursor: pointer;
+  }
+
+  // Pagination
+  .page-item.active .page-link {
+    z-index: 3;
+    color: $white;
+    background-color: $secondary-gold;
+    border-color: $secondary-gold;
+  }
+
+  ngb-pagination .page-item.active .page-link {
+    background-color: $secondary-gold !important;
+    border-color: $secondary-gold !important;
+    color: $white !important;
+  }
+
+  // First Row in Tables
+  .first-page .first-row td {
+    background-color: #F9E4A1 !important; // Very light gold for the first row
+  }
+
+  // Filter Icon Hover
+  .filterIcon:hover {
+    background-color: $hover-gold;
+  }
+
+  // Tab Hover and Active States
+  .nav-tabs .nav-link:hover {
+    color: $secondary-gold;
+    background-color: #F9F7E8; // Light golden background on hover
+    border-color: $hover-gold;
+  }
+
+  .nav-tabs .nav-link.active:hover {
+    color: $white;
+    background-color: $hover-gold;
+  }
+
+  .nav-tabs .nav-link.active {
+    font-weight: bold;
+    color: $white;
+    background-color: $hover-gold;
+    border-radius: 5px 5px 0 0;
+    border: 1px solid $hover-gold;
+  }
+
+  .btn {
+    color: $white;
+    background-color: #808000;
+    border-color: #808000;
+
+    &:hover {
+      background-color: $hover-gold !important;
+    }
+  }
+
+  .btn-link {
+    background-color: transparent !important;
+    color: $hover-gold !important;
+    border: none;
+  }
+
+  td:hover {
+    color: $primary-gold !important;
+    animation: wobble 0.8s ease-in-out;
+  }
+
+  @keyframes wobble {
+    0% {
+      transform: translateX(0);
+    }
+
+    15% {
+      transform: translateX(-5px);
+    }
+
+    30% {
+      transform: translateX(5px);
+    }
+
+    45% {
+      transform: translateX(-5px);
+    }
+
+    60% {
+      transform: translateX(5px);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  // .custom-progress-chart {
+  //   background: conic-gradient($primary-gold 0% calc(var(--percent) * 1%), $light-gold calc(var(--percent) * 1%) 100%);
+  // }
+}

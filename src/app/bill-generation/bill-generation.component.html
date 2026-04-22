@@ -1,0 +1,49 @@
+<div class="bill-generation-wrapper">
+    <div [hidden]="isShowDrillDown">
+        <app-generate-bill (notifyBillGenerate)="getDrillBillDetails($event)" [showBillBtn]="false"></app-generate-bill>
+    </div>
+    <div [hidden]="!isShowDrillDown" [ngStyle]="{'visibility' : isShowDrillDown ? 'visible' : 'hidden' }">
+        <div class="container mt-5">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="text-start">
+                    <h5 class="fw-bold">Bill Generation Details for {{currentState}}</h5>
+                </div>
+                  <div class="me-4" style="width: 200px;">
+        <select class="form-select" [(ngModel)]="selectedType" (change)="onTypeChange()">
+            <option value="">Select</option>
+          <option value="All">All</option>
+          <option value="TD">TD</option>
+          <option value="Sub Contract">Sub-Contract</option>
+        </select>
+      </div>
+                <button class="back-btn btn" (click)="goBack()">Back</button>
+            </div>
+
+            <!-- If there is data, show table -->
+            <div *ngIf="filteredData.length > 0" class="shadow-lg mt-5">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th *ngFor="let header of tableHeaders">{{ header }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let data of filteredData">
+                            <td>{{data.boqNo}}</td>
+                            <td>{{data.uom}}</td>
+                            <td>{{data.system}}</td>
+                            <td>{{data.billQty}}</td>
+                            <td>{{data.createdAt | date:'d MMM y'}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- If no data, show message -->
+            <div class="d-flex justify-content-center align-items-center" *ngIf="filteredData.length == 0">
+                <span>No Data Found</span>
+            </div>
+
+        </div>
+    </div>
+</div>

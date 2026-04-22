@@ -1,0 +1,188 @@
+<div class="container mt-4">
+
+  <!-- 🔷 Header Bar -->
+  <div class="project-header-bar"
+       *ngIf="roleName == 'Super Admin' || roleName == 'QAQC Admin' || 
+              roleName == 'Project Director' || roleName == 'Operational Director'">
+
+    <div class="title">Drawing</div>
+
+    <div class="right-section">
+      <div class="project-select">
+   <select class="form-select"
+        [(ngModel)]="selectedProject"
+        (change)="onProjectChange(selectedProject)">
+
+  <!-- ✅ Placeholder -->
+  <option [ngValue]="null" disabled>
+    Select Project
+  </option>
+
+  <option *ngFor="let option of projects"
+          [ngValue]="option.projectNumber">
+    {{ option.projectName }}
+  </option>
+
+</select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔷 MAIN CARD -->
+  <div class="global-card mt-3">
+
+    <!-- 🔷 Card Header Actions -->
+    <div class="card-header-actions">
+
+      <h6 class="mb-0">
+        Count : {{ drawingDetails.length }}
+      </h6>
+
+      <div class="action-buttons">
+
+        <!-- Status Dropdown -->
+    <select class="form-select"
+        [(ngModel)]="drawing"
+        (change)="selectdrawing()">
+
+  <!-- ✅ Placeholder -->
+  <option [ngValue]="null" disabled>
+    Select Status
+  </option>
+
+  <!-- ✅ Options -->
+  <option *ngFor="let draw of drawingStatus"
+          [ngValue]="draw">
+    {{ draw | uppercase }}
+  </option>
+
+</select>
+
+        <!-- Search -->
+        <input type="text"
+               class="form-control"
+               placeholder="Search ..."
+               [(ngModel)]="searchQuery"
+               (keyup)="filterActivities()">
+
+        <!-- Export -->
+        <button class="app-btn success"
+                (click)="exportDrawingData()"
+                ngbTooltip="Export Data">
+          <i class="bi bi-download"></i>
+          Export
+        </button>
+
+        <!-- Filter Icon -->
+        <i class="bi bi-funnel filter-header-icon"
+           (click)="toggleFilter()"></i>
+
+      </div>
+    </div>
+
+    <!-- 🔷 TABLE -->
+    <div class="table-responsive mt-3">
+      <table class="global-table">
+
+        <thead>
+          <tr>
+            <th *ngFor="let header of drawingsHeader"
+                (click)="sortData(header)">
+
+              {{header}}
+
+              <span *ngIf="sortColumn === header">
+                <i [ngClass]="{
+                  'bi bi-caret-up-fill': sortDirection === 'asc',
+                  'bi bi-caret-down-fill': sortDirection === 'desc'
+                }"></i>
+              </span>
+
+              <input *ngIf="displayFilter"
+                     type="text"
+                     class="form-control form-control-sm mt-1"
+                     [(ngModel)]="filters[header]"
+                     (input)="applyFilter()"
+                     placeholder="Filter">
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let drawing of paginatedDetails">
+            <td>{{ drawing.drawingNo }}</td>
+            <td>{{ drawing.description }}</td>
+            <td>{{ drawing.discipline }}</td>
+            <td>{{drawing.designStage}}</td>
+            <td>{{drawing.floorSection}}</td>
+            <td>{{drawing.typeOfDrawing}}</td>
+            <td>{{drawing.ugenBuildingEQ}}</td>
+            <td>{{ drawing.approvalStatus }}</td>
+
+            <td>
+              <ng-container *ngIf="isArray(drawing.drawingFileLocation); else singlePath">
+                <ng-container *ngFor="let path of drawing.drawingFileLocation; let last = last">
+                  <ng-container *ngIf="!isDWGFile(path)">
+                    <span (click)="onFileClick(path)" class="file-link">
+                      {{ getFileName(path) }}
+                    </span>
+                    <span *ngIf="!last">, </span>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+
+              <ng-template #singlePath>
+                <ng-container *ngIf="!isDWGFile(drawing.drawingFileLocation)">
+                  <span (click)="onFileClick(drawing.drawingFileLocation)" class="file-link">
+                    {{ getFileName(drawing.drawingFileLocation) }}
+                  </span>
+                </ng-container>
+              </ng-template>
+            </td>
+          </tr>
+
+          <tr *ngIf="drawingDetails.length == 0">
+            <td colspan="9" class="text-center">No Data Found</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 🔷 PAGINATION CENTER -->
+    <div class="pagination-wrapper"
+         *ngIf="drawingDetails.length > 0">
+
+      <div class="page-size">
+        <label>Show</label>
+        <select class="form-select"
+                [(ngModel)]="pageSize"
+                (change)="updatePageSize(pageSize)">
+          <option *ngFor="let size of pageSizes"
+                  [value]="size">{{ size }}</option>
+        </select>
+      </div>
+
+      <div class="paginator-center">
+        <button class="app-btn secondary"
+                (click)="prevPage()"
+                [disabled]="currentPage === 1">
+          Previous
+        </button>
+
+        <span class="page-info">
+          Page {{ currentPage }} of {{ totalPages() }}
+        </span>
+
+        <button class="app-btn secondary"
+                (click)="nextPage()"
+                [disabled]="currentPage === totalPages()">
+          Next
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

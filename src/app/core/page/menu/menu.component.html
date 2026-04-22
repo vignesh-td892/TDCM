@@ -1,0 +1,234 @@
+<div class="menu-management-container">
+  <!-- Header -->
+
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading menus...</p>
+  </div>
+
+  <!-- Main Content -->
+  <div *ngIf="!isLoading" class="content-area">
+    <!-- Filter Controls -->
+    <div class="filter-section">
+      <button class="btn btn-add" (click)="openAddMenuModal()">
+        <span>+</span> Add Menu
+      </button>
+
+      <select class="filter-select" [(ngModel)]="selectedRoleId" (change)="onRoleChange(selectedRoleId)">
+        <option *ngFor="let role of roleOptions" [value]="role.id">{{ role.name }}</option>
+      </select>
+
+      <div class="search-container">
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="Search menu..." 
+          [(ngModel)]="searchText"
+        >
+        <button class="btn-clear" *ngIf="searchText" (click)="clearSearch()">Clear</button>
+      </div>
+    </div>
+
+    <!-- Table Section -->
+
+   
+    <div *ngIf="selectedRoleId" class="table-wrapper">
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th class="col-expand"></th>
+            <th class="col-sno">S.No</th>
+            <th class="col-name">Menu Name</th>
+            <th class="col-type">Menu Type</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let menu of getFilteredMenus(); let i = index" class="menu-row">
+            <td class="col-expand">
+              <button class="btn-expand" (click)="toggleMenuExpand(i)">
+                <span [class.expanded]="menu.isExpanded">›</span>
+              </button>
+            </td>
+            <td class="col-sno">{{ i + 1 }}</td>
+            <td class="col-name">{{ menu.name }}</td>
+            <td class="col-type">
+              <span class="badge badge-primary">Parent</span>
+            </td>
+            <td class="col-action">
+              <button class="action-btn btn-add-child" (click)="openAddChildMenuModal(menu)" title="Add Child">
+                <span>+</span>
+              </button>
+              <button class="action-btn btn-edit" (click)="openEditMenuModal(menu)" title="Edit">
+                <span>✎</span>
+              </button>
+              <button class="action-btn btn-delete" (click)="deleteMenu(menu)" title="Delete">
+                <span>🗑</span>
+              </button>
+            </td>
+          </tr>
+
+          <!-- Empty State -->
+          <tr *ngIf="getFilteredMenus().length === 0">
+            <td colspan="5" class="empty-state">
+              <p>No menus found</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div *ngIf="isModalOpen" class="modal-overlay" (click)="closeModal()">
+    <!-- Modal Content -->
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h2>{{ modalTitle }}</h2>
+        <button class="btn-close" (click)="closeModal()">✕</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <form [formGroup]="menuForm">
+          <!-- Module Name -->
+          <div class="form-group">
+            <label>Module Name <span class="required">*</span></label>
+            <select formControlName="moduleName" class="form-input">
+              <option *ngFor="let role of roleOptions" [value]="role.name">{{ role.name }}</option>
+            </select>
+            <small *ngIf="menuForm.get('moduleName')?.invalid && menuForm.get('moduleName')?.touched" 
+              class="error-text">Module is required</small>
+          </div>
+
+          <!-- Main Menu (Parent Mode Only) -->
+          <div *ngIf="!isChildMode" class="form-group">
+            <label>Main Menu <span class="required">*</span></label>
+            <input 
+              type="text" 
+              formControlName="mainMenu" 
+              class="form-input"
+              placeholder="Enter menu name"
+            >
+            <small *ngIf="menuForm.get('mainMenu')?.invalid && menuForm.get('mainMenu')?.touched" 
+              class="error-text">Menu name is required (min 3 characters)</small>
+          </div>
+
+          <!-- Sub Menu (Child Mode Only) -->
+          <div *ngIf="isChildMode" class="form-group">
+            <label>Sub Menu <span class="required">*</span></label>
+            <input 
+              type="text" 
+              formControlName="subMenu" 
+              class="form-input"
+              placeholder="Enter menu name"
+            >
+            <small *ngIf="menuForm.get('subMenu')?.invalid && menuForm.get('subMenu')?.touched" 
+              class="error-text">Menu name is required (min 3 characters)</small>
+          </div>
+
+          <!-- Router Link (MenuUrl) -->
+          <div class="form-group">
+            <label>Router Link (MenuUrl) <span class="required">*</span></label>
+            <input 
+              type="text" 
+              formControlName="routerLink" 
+              class="form-input"
+              placeholder="/uikit/example"
+            >
+            <small *ngIf="menuForm.get('routerLink')?.invalid && menuForm.get('routerLink')?.touched" 
+              class="error-text">Router link is required</small>
+          </div>
+
+          <!-- Icon Field (Child Mode Only) -->
+          <div *ngIf="isChildMode" class="form-group">
+            <label>Icon <span class="required">*</span></label>
+            <div class="icon-selector">
+              <input 
+                type="text" 
+                class="form-input icon-search"
+                placeholder="Search icon like: home, user, upload"
+                [(ngModel)]="iconSearchText"
+                [ngModelOptions]="{standalone: true}"
+              >
+              <button type="button" class="icon-dropdown-btn">
+                <i class="bi bi-chevron-down"></i>
+              </button>
+              <div class="icon-dropdown" *ngIf="iconSearchText">
+                <div class="icon-list">
+                  <button 
+                    type="button" 
+                    *ngFor="let icon of getFilteredIcons()" 
+                    class="icon-option"
+                    (click)="selectIcon(icon)"
+                  >
+                    <i [class]="'bi ' + icon"></i>
+                    <span>{{ icon }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="menuForm.get('icon')?.value" class="selected-icon">
+              <i [class]="'bi ' + menuForm.get('icon')?.value"></i>
+              {{ menuForm.get('icon')?.value }}
+            </div>
+            <small *ngIf="menuForm.get('icon')?.invalid && menuForm.get('icon')?.touched" 
+              class="error-text">Icon is required</small>
+          </div>
+
+          <!-- Menu Order (Only in Edit Mode) -->
+          <div *ngIf="editingMenuId" class="form-group">
+            <label>Menu Order</label>
+            <input 
+              type="number" 
+              formControlName="menuOrder" 
+              class="form-input"
+              min="1"
+            >
+          </div>
+
+          <!-- Is Active (Only in Edit Mode) -->
+          <div *ngIf="editingMenuId" class="form-group">
+            <label>Is Active? <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" formControlName="isActive" [value]="true">
+                Yes
+              </label>
+              <label class="radio-label">
+                <input type="radio" formControlName="isActive" [value]="false">
+                No
+              </label>
+            </div>
+          </div>
+
+          <!-- Delete (Only in Edit Mode) -->
+          <div *ngIf="editingMenuId" class="form-group">
+            <label>Delete</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" formControlName="deleteMenu" [value]="true">
+                Yes
+              </label>
+              <label class="radio-label">
+                <input type="radio" formControlName="deleteMenu" [value]="false" checked>
+                No
+              </label>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <button class="btn btn-cancel" (click)="closeModal()">Cancel</button>
+        <button class="btn btn-save" (click)="saveMenu()" [disabled]="isLoading">
+          {{ editingMenuId ? 'Update' : 'Save' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="row mt-5" *ngIf="this.state == 'manpower'">
+        <div class="col-md-6 card ch-div">
+          <h6>Manpower Details</h6>
+          <div class="ml-56">
+            <apx-chart [series]="donutChartOptions.series" [colors]="donutChartOptions.colors"
+              [chart]="donutChartOptions.chart" [labels]="donutChartOptions.labels"></apx-chart>
+          </div>
+        </div>
+        <div class="col-md-6 card ch-div">
+          <h6>Job Wise Details</h6>
+          <div class="ml-56">
+            <apx-chart [series]="donutjobOptions.series" [colors]="donutjobOptions.colors"
+              [chart]="donutjobOptions.chart" [plotOptions]="donutjobOptions.plotOptions" [labels]="donutjobOptions.labels"></apx-chart>
+          </div>
+        </div>
+  </div>
+
+    <div class="row mt-5" *ngIf="state == 'project'">
+          <div class="col-md-6 card" >
+            <h6>Schedule Completion</h6>
+            <apx-chart [series]="scheduleCompletionChart.series" [chart]="scheduleCompletionChart.chart"
+              [plotOptions]="scheduleCompletionChart.plotOptions" [labels]="scheduleCompletionChart.labels"
+              [fill]="scheduleCompletionChart.fill">
+            </apx-chart>
+          </div>
+          <div class="col-md-6 card">
+            <h6>Actual Completion</h6>
+            <apx-chart [series]="actualCompletionChart.series" [chart]="actualCompletionChart.chart"
+              [plotOptions]="actualCompletionChart.plotOptions" [labels]="actualCompletionChart.labels"
+              [fill]="actualCompletionChart.fill">
+            </apx-chart>
+          </div>
+        </div>

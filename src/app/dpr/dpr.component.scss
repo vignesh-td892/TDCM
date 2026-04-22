@@ -1,0 +1,655 @@
+.btn-space {
+  display: flex;
+  float: right;
+  gap: 10px;
+}
+
+.modalHeader {
+  color: white !important;
+}
+
+.cancelBtn {
+  background-color: orangered;
+  border-color: orangered;
+}
+
+// .table > :not(caption) > * > * {
+//   padding: 0px;
+// }
+
+label {
+  color: black;
+}
+
+.bg-lt {
+  background: #f8f9fa;
+  border-radius: 5px;
+}
+
+.m-t-2 {
+  margin-top: 2rem;
+}
+
+.btn-flx {
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.fixed-fields {
+  position: sticky;
+  top: 70px;
+  background-color: white;
+  z-index: 10;
+  padding: 10px;
+}
+
+.scrollable-sections {
+  margin-top: 20px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  /* Ensure it appears below the input */
+  left: 0;
+  right: 0;
+  /* Optional: use this if you want it to stretch full width */
+  z-index: 1050;
+  /* Ensures it appears above other elements */
+  display: block;
+  width: calc(100% - 1rem);
+  /* Ensure it is a block element */
+}
+
+.list-group-item {
+  cursor: pointer;
+  /* Show pointer on hover */
+  padding: 8px 12px;
+  /* Adjust padding for better click area */
+}
+
+.boqFields {
+  width: 95.6%;
+  margin-left: 1.2%;
+  margin-top: -2%;
+  border-radius: 0.375rem;
+}
+
+.staticBtn {
+  --bs-btn-line-height: 15.5px;
+  margin-top: -2%;
+}
+
+.col-md-2 {
+  flex: 0 0 auto;
+  width: 7.666667%;
+}
+
+.addBtn {
+  --bs-btn-line-height: 0.5px;
+  margin-top: -10px;
+}
+
+.form-sections-container {
+  max-height: 300px;
+  /* Adjust the height as needed */
+  overflow-y: auto;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.form-select,
+.form-control {
+  width: 80%;
+}
+
+.tab-pane {
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Remove underline from tabs */
+.nav-tabs {
+  border-bottom: 1px solid #ddd;
+  cursor: pointer;
+  padding-left: 0;
+  /* Remove default padding on the left side of the tabs container */
+}
+
+.nav-tabs .nav-item {
+  margin-right: 0;
+  /* Remove margin between tabs */
+}
+
+.nav-tabs .nav-link {
+  color: #495057;
+  background-color: transparent;
+  border: 1px solid #ddd;
+  border-radius: 5px 5px 0 0;
+  padding: 10px 15px;
+  text-transform: uppercase !important;
+  /* Adjust padding if needed to balance the space */
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: bold;
+  color: #fff;
+  // background-color: #381F59;
+  border-radius: 5px 5px 0 0;
+  // border: 1px solid #381F59;
+}
+
+.nav-tabs .nav-link:hover {
+  // color: #381F59;
+  // background-color: #f8f9fa;
+  // border-color: #381F59;
+}
+
+.nav-tabs .nav-link.active:hover {
+  color: #fff;
+  // background-color: #381F59;
+}
+
+
+
+/* Animation for the tab change */
+.tab-pane {
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  opacity: 0;
+  // transform: translateY(10px);
+}
+
+.tab-pane.show {
+  opacity: 1;
+  // transform: translateY(0);
+}
+
+.modal-right {
+  position: fixed;
+  right: 0;
+  top: 13%;
+  // transform: translateY(-50%);
+  margin: 0;
+}
+
+.modal {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.modal.show {
+  opacity: 1;
+  // transform: translate(0, 0);
+}
+
+.modal.fade {
+  opacity: 0;
+  /* Start hidden */
+}
+
+.modal.fade.show {
+  opacity: 1;
+  /* Fade in */
+}
+
+.table-responsive {
+  position: relative;
+  scrollbar-width: none;
+}
+
+.table-header th {
+  position: sticky;
+  top: 0;
+  background-color: #ffffff;
+  z-index: 2;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.table-scroll {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.table-scroll table {
+  margin: 0;
+}
+
+.custom-striped-row:nth-child(odd) {
+  background-color: #f9f9f9; /* Light background for odd rows */
+}
+
+.custom-striped-row:nth-child(even) {
+  background-color: #ffffff; /* White background for even rows */
+}
+
+
+/* Fade-in and fade-out keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* Loading overlay with animations */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.7);
+  /* semi-transparent white background */
+  backdrop-filter: blur(5px);
+  /* blurred background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  /* make sure it's above other elements */
+  opacity: 0;
+  /* Start hidden */
+  animation: fadeIn 0.3s forwards;
+  /* Fade in when shown */
+}
+
+.loading-overlay.hidden {
+  animation: fadeOut 0.3s forwards;
+  /* Fade out when hidden */
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Align child headers to the right */
+.child-header {
+  text-align: left;
+  font-weight: normal;
+  padding-right: 10px;
+  color: rgb(77, 74, 74);
+  font-weight: 500;
+}
+
+/* Optional: Reduce space between child headers by adjusting padding */
+.child-header {
+  padding: 10px 15px;
+}
+
+/* Optional: Remove margin or extra spacing in the child header row */
+table.table thead th {
+  margin: 0;
+  padding: 5px 10px;
+}
+
+/* Add a border around the entire child section */
+.child-row {
+  border-top: 1px solid #dee2e6;
+  /* Border for the top */
+  border-bottom: 1px solid #dee2e6;
+  /* Border for the bottom */
+}
+
+/* Add border to the child table */
+.child-table {
+  border: 1px solid #dee2e6;
+  border-collapse: collapse;
+}
+
+.child-table td {
+  border: 1px solid #dee2e6;
+}
+
+.child-table th {
+  color: white !important;
+  border: 1px solid #dee2e6;
+}
+
+.table {
+  border-radius: 8px;
+  border-collapse: separate;
+  /* Keeps border-radius working */
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.truncate-cell {
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Container for transition animation */
+.transition-container {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.6s ease-out;
+}
+
+/* When row is expanded, set max-height to a large enough value */
+.expanded-row .transition-container {
+  max-height: 500px;
+  transition: max-height 0.6s ease-in;
+  padding: 12px !important;
+}
+
+.p-0 {
+  padding: 0px !important;
+}
+
+.modal-content.ng-tns-c368158611-0.ng-trigger.ng-trigger-modalAnimation.ng-star-inserted {
+  margin-left: -10rem;
+  width: 100% !important;
+}
+
+.is-invalid {
+  border-color: #dc3545 !important;
+  /* Red border color */
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.8);
+  /* Red glowing effect */
+}
+
+/* Valid state with glowing green border */
+.is-valid {
+  border-color: #28a745 !important;
+  /* Green border color */
+  box-shadow: 0 0 10px rgba(40, 167, 69, 0.8);
+  /* Green glowing effect */
+}
+
+.createBtn {
+  line-height: 1;
+  // background-color: #381F59;
+  color: white;
+  // border-color: #381F59;
+}
+
+.createBtn:active {
+  background-color: #381F59;
+}
+
+.btn-link {
+  // color: #381F59;
+}
+
+
+// .modal-header {
+//   background-color: #381F59 !important;
+//   color: white;
+// }
+
+
+// .modal-body {
+//   background-color: #855bbb71 !important;
+// }
+
+// .modal-footer {
+//   background-color: #855bbb71 !important;
+// }
+
+.cancelBtn {
+  background-color: orangered;
+  border-color: orangered;
+}
+
+/* Define the fade-in animation for the "Please wait" text */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Style for the separate table */
+.separate-table {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  // margin-top: 20px;
+  padding: 15px;
+}
+
+.separate-table th {
+  font-weight: bold;
+  /* Make header text bold */
+  // background-color: #007bff;
+  /* Blue background for headers */
+  color: white;
+  /* White text color for headers */
+}
+
+.separate-table td {
+  padding: 10px;
+  /* Add padding to cells */
+}
+
+.separate-table .child-header {
+  // background-color: #f1f1f1;
+  font-weight: bold;
+  color: black;
+}
+
+/* Optional: Add space between this table and other content */
+.separate-table+.table {
+  margin-top: 30px;
+}
+
+.activity-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 10px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-dot.progress {
+  background-color: orangered;
+}
+
+.status-dot.approved {
+  background-color: green;
+}
+
+.status-dot.pending {
+  background-color: blue;
+}
+
+.status-dot.rejected {
+  background-color: red;
+}
+
+// .table-dark {
+//   background-color: #381F59 !important;
+// }
+
+
+.bsb-timeline-1 {
+  --bsb-tl-color: var(--bs-primary-bg-subtle);
+  --bsb-tl-circle-color: var(--bs-primary);
+  --bsb-tl-circle-size: 18px;
+  --bsb-tl-circle-offset: 9px;
+}
+
+.fixed-back-button {
+  position: fixed;
+  z-index: 1000;
+  /* Ensure it's above other content */
+}
+
+.custom-modal-width {
+  max-width: 100%;
+  /* Adjust the width as needed */
+}
+
+.bsb-timeline-1::before {
+  border-color: red !important;
+}
+
+// .custom-header {
+//   background-color: #381F59;
+//   color: white;
+//   cursor: pointer;
+// }
+
+:host {
+  display: block;
+  height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  padding-right: 20px;
+  // scrollbar-width: none;
+}
+
+/* Apply border to the table cells */
+.table td {
+  border-right: 1px solid #ddd;
+  /* Light gray vertical lines between columns */
+}
+
+/* Remove border from the last column */
+.table td:last-child,
+.table th:last-child {
+  border-right: none;
+}
+
+/* Optional: Add padding to make the columns more spacious */
+.table th,
+.table td {
+  padding: 10px;
+}
+
+.custom-row {
+  padding: 12px;
+  cursor: pointer;
+}
+
+// .page-item.active .page-link {
+//   z-index: 3;
+//   color: #fff;
+//   background-color: #381F59;
+//   border-color: #381F59;
+// }
+
+.filterIcon {
+  font-size: 18px;
+}
+
+// .filterIcon:hover {
+//   background-color: #381F59;
+// }
+
+// .first-page .first-row td {
+//   background-color: #E4CAFA !important; /* Light blue for the first row */
+// }
+
+.entry-select {
+  line-height: 1.7rem
+}
+
+// .page-item.active .page-link {
+//   background-color: #381F59; /* Example custom color */
+//   color: white;
+// }
+
+// ngb-pagination .page-item.active .page-link {
+//   background-color: #381F59 !important; /* Change to your desired color */
+//   border-color: #381F59 !important;    /* Match the border to the background */
+//   color: white !important;             /* Text color */
+// }
+
+.textArea {
+  width: 92%;
+}
+
+.headerTop {
+  margin-top: -15px;
+}
+
+.lineItemTop {
+  margin-top: -15px;
+}
+
+.boqItemTop {
+  margin-top: -10px;
+}
+
+::ng-deep .tooltip-inner {
+  background-color: #333 !important; /* Change background color */
+  color: #fff !important; /* Change text color */
+  font-size: 14px; /* Optional: Change font size */
+}
+
+::ng-deep .tooltip-arrow {
+  display: none !important; /* Hide the arrow */
+}
+
+/* Invalid textarea (red border) */
+textarea.is-invalid {
+  border-color: red !important;
+  box-shadow: 0 0 5px rgba(255, 0, 0, 0.5) !important;
+}
+
+/* Valid textarea (green border) */
+textarea.is-valid {
+  border-color: green !important;
+  box-shadow: 0 0 5px rgba(0, 255, 0, 0.5) !important;
+}
+
+/* Optional: When the textarea is touched but invalid */
+textarea.ng-touched.is-invalid {
+  background-color: #f8d7da;
+}
+
+.table-responsive .table tbody tr:hover {
+  background-color: #f1f1f1 !important; /* Light gray background on hover */
+  cursor: pointer;
+}
+
+.w-unset{
+  width: unset !important;
+}
+.max-width{
+  width: max-content !important;
+}
+// /* Glowing effect when a field is empty */
+// .glowing-border {
+//   border: 2px solid red;
+//   box-shadow: 0 0 10px red;
+//   transition: all 0.3s ease;
+// }
+
+// input.ng-invalid, select.ng-invalid {
+//   border-color: red;
+//   box-shadow: 0 0 10px red;
+// }
+
+
+
+

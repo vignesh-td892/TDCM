@@ -1,0 +1,114 @@
+.notification {
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: #f1f1f1;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .notification p {
+    margin: 5px 0;
+  }
+  
+  .notification strong {
+    font-weight: bold;
+  }
+  .notification {
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: #f1f1f1;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  
+  .icon {
+    margin-right: 10px;
+    font-size: 20px;
+  }
+  
+  .unread-icon {
+    color: red;
+  }
+  
+  .read-icon {
+    color: green;
+  }
+  
+  .details {
+    flex-grow: 1;
+  }
+  
+  .notification p {
+    margin: 5px 0;
+  }
+  .notification{
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    
+  }
+  
+  .notification strong {
+    font-weight: bold;
+  }
+  
+  /* Modal Styles */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .modal {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 500px;
+  }
+  
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }  
+  .modal-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: none !important;
+  }
+  ::ng-deep.modal-dialog.modal-dialog-centered {
+    margin-right: auto !important;
+}
+.modal-header{
+  background-color: #381F59 !important;
+  color: #ffffff;
+}
+.modal-body{
+  background-color:rgba(133, 91, 187, 0.4431372549) !important;
+}
+::ng-deep.btn-close:focus{
+  box-shadow: none !important;
+}
+.margin-top{
+  margin-top: 2rem !important;
+  align-items: center !important;
+  justify-content: center;
+  text-align: center;
+}

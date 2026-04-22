@@ -1,0 +1,20 @@
+.float-right{
+    float: inline-start;
+}
+.iconfilter{
+    font-size: 25px;
+    cursor: pointer;
+}
+.align-end{
+    justify-self: end !important;
+    margin-left: auto !important;
+    gap: 10px;
+    min-width: 30vw !important;
+}
+.scroll-none{
+    scrollbar-width: none !important;
+}
+.left-auto{
+    margin-left: auto !important;
+    min-width: fit-content !important;
+}

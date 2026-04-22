@@ -1,0 +1,27 @@
+<div class="mt-5">
+    <div>
+        <h4 class="fw-bold">User Guide</h4>
+    </div>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th *ngFor="let header of tableHeaders">{{ header }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of tableData; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ 'User Manual' }}</td>
+                <td>
+                    <ul class="list-unstyled mb-0">
+                        <li>
+                            <a (click)="onFileClick(row.userManualPath)" class="file-link">
+                                {{ row.userManualPath.split('/').pop() }}
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,174 @@
+header {
+  height: 60px;
+  background: #fff;
+}
+
+.navbar.bg-light {
+  background: #F2F7FB !important;
+  height: 60px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-bottom: 2px solid #c3d9ed;
+  ;
+  z-index: 999;
+}
+
+.listIcon {
+  border: none;
+  font-size: 22px;
+  color: #1976d2 !important;
+  background: transparent !important;
+}
+
+.navbar-brand {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333 !important;
+}
+
+.bi-bell-fill,
+.bi-person-fill {
+  color: #1976d2 !important;
+}
+
+.dropdown-item:hover {
+  background: #e3f2fd !important;
+  color: #1976d2 !important;
+}
+
+/* Make header icons small without changing design */
+.icon-btn {
+  padding: 4px 6px !important;
+  // background: #C3D9ED;
+}
+
+.header-icon {
+  font-size: 16px !important;
+  /* SMALL SIZE */
+}
+
+/* keep badge position correct */
+.dropdown.position-relative {
+  position: relative;
+}
+
+.profile-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1976d2;
+  cursor: pointer;
+}
+
+.upload-photo {
+  cursor: pointer;
+  font-size: 13px;
+  color: #1976d2;
+}
+
+.upload-photo i {
+  margin-right: 6px;
+}
+
+/* Header button - very small */
+.profile-img-small {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1976d2;
+}
+
+/* Dropdown preview - medium */
+.profile-img-large {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1976d2;
+}
+
+/* Header button - NO background card */
+.icon-btn {
+  padding: 2px 4px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Small profile image in header */
+.profile-img-small {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1976d2;
+}
+
+/* Dropdown preview image (little bigger) */
+.profile-img-large {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1976d2;
+}
+
+/* 🔔 Bell icon with card */
+.bell-btn {
+  padding: 6px 8px !important;
+  background: #C3D9ED;
+  border-radius: 6px;
+  border: none;
+  position: relative;
+}
+
+.bell-icon {
+  font-size: 16px;
+  color: #1976d2;
+}
+
+/* 👤 Profile image WITHOUT card */
+.icon-btn {
+  padding: 2px 4px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.profile-img-small {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1976d2;
+}
+
+/* 🔔 Bell small card */
+.bell-btn {
+  padding: 5px 7px !important;
+  background: #C3D9ED;
+  border-radius: 6px;
+  border: none;
+}
+
+.bell-icon {
+  font-size: 15px;
+  color: #1976d2;
+}
+
+/* 👤 Profile no card */
+.icon-btn {
+  padding: 2px 4px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.page-title {
+  position: relative;
+  left: 19px;
+  font-size: 19px;
+  width: -webkit-fill-available;
+}

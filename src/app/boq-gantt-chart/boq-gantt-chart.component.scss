@@ -1,0 +1,271 @@
+#GanttChartDIV {
+    width: 100% !important;
+    min-width: 800px;
+    /* optional for very wide charts */
+    overflow-x: auto;
+}
+
+
+/* Modern card container */
+.gantt-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    //   box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+    border: 1px solid #e5e7eb;
+}
+
+/* Title */
+.gantt-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.gantt-subtitle {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 4px;
+    margin-bottom: 16px;
+}
+
+/* Timeline cells */
+.gantt_hdr {
+    font-size: 14px !important;
+    background: #f9fafb !important;
+    color: #374151 !important;
+    padding: 8px !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* PROJECT */
+::ng-deep .gantt-wrapper .project-task {
+    background: #1976d2 !important;
+    border-color: #1565c0 !important;
+}
+
+/* BOQ */
+::ng-deep .gantt-wrapper .boq-task {
+    background: #6b86c4 !important;
+    border: 1px solid #5a74ad !important;
+    border-radius: 4px;
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ACTIVITY */
+::ng-deep .gantt-wrapper .activity-task {
+    background: #6fbfa8 !important;
+    border: 1px solid #5aa890 !important;
+    border-radius: 4px;
+
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+::ng-deep .gantt-wrapper .gantt_task_line {
+    transition: box-shadow 0.2s ease;
+}
+
+::ng-deep .gantt-wrapper .gantt_task_line:hover {
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* GRID ROW COLORS */
+.gantt-wrapper .grid-project {
+    background-color: #e3f2fd;
+}
+
+.gantt-wrapper .grid-boq {
+    background-color: #e8f5e9;
+}
+
+.gantt-wrapper .grid-activity {
+    background-color: #fff3e0;
+}
+
+.gantt-wrapper .gantt_task_line {
+    border-radius: 6px;
+}
+
+/* ---------- FONT SIZE ---------- */
+
+::ng-deep .gantt-wrapper .gantt_grid_head_cell {
+    font-size: 12px !important;
+}
+
+::ng-deep .gantt-wrapper .gantt_container,
+::ng-deep .gantt-wrapper .gantt_grid,
+::ng-deep .gantt-wrapper .gantt_scale_cell,
+::ng-deep .gantt-wrapper .gantt_scale_line,
+::ng-deep .gantt-wrapper .gantt_grid_head_text {
+    font-size: 12px;
+}
+
+::ng-deep .gantt-wrapper .gantt_task_content {
+    font-size: 11px;
+}
+
+::ng-deep .gantt-wrapper .gantt_row,
+::ng-deep .gantt-wrapper .gantt_task_row {
+    height: 32px;
+}
+
+/* ---------- BOQ TASK ---------- */
+::ng-deep .gantt-wrapper .boq-task {
+    background: #6b86c4 !important;
+    border: 1px solid #5a74ad !important;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- ACTIVITY TASK ---------- */
+::ng-deep .gantt-wrapper .activity-task {
+    background: #6fbfa8 !important;
+    border: 1px solid #5aa890 !important;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- TOOLTIP ---------- */
+::ng-deep .gantt-tooltip {
+    max-width: 280px;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* Label + value layout */
+::ng-deep .gantt-tooltip .tt-row {
+    margin-bottom: 4px;
+}
+
+/* Long text field */
+::ng-deep .gantt-tooltip .tt-value {
+    display: inline-block;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Reset stays LEFT */
+.extra-btn {
+  background: #6b86c4 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #e2e8f0;
+  text-transform: capitalize !important;
+}
+
+/* Push zoom group to RIGHT */
+.zoom-toolbar {
+  margin-left: auto;        /* 👈 key line */
+  display: inline-flex;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Shared button styles */
+.zoom-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #475569;
+  transition: all 0.2s ease;
+}
+
+.zoom-btn:hover {
+  background: #e2e8f0;
+}
+
+.zoom-btn.active {
+  background: #6b86c4;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+
+/* Chart Section */
+.charts-container {
+  margin-top: 16px;
+}
+
+.charts-container h5 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 14px;
+}
+
+/*  Chart Wrapper Grid */
+.dash-chart-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 992px) {
+  .dash-chart-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*  Chart Container */
+.chart-container {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  padding: 18px 20px;
+  transition: all 0.3s ease;
+  min-height: 350px;
+}
+
+
+/* Chart Title */
+.chart-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e6ebf2;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Chart Region */
+.chart-region {
+  flex: 1;
+}
+
+
+
+
+.inline-progress {
+  display: flex;
+  gap: 20px;
+  font-size: 15px;
+}
+
+.inline-progress .planned b {
+  color: #2563eb;
+}
+
+.inline-progress .actual b {
+  color: #dc2626;
+}
